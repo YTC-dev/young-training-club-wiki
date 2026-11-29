@@ -1855,3 +1855,72 @@
   .birthday-burst { display: none; }
 }
 
+
+
+/* ===== BIRTHDAY POLISH: glass banner + layered fireworks ===== */
+.profile-hero .birthday-celebration {
+  isolation: isolate;
+  width: min(680px, calc(100% - 24px));
+  min-height: 78px;
+  margin: 22px auto 0;
+  padding: 14px 22px 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.52);
+  border-radius: 24px;
+  background: linear-gradient(110deg, rgba(255,255,255,.24), rgba(255,255,255,.08) 42%, rgba(255,211,92,.2)), linear-gradient(135deg, rgba(106,45,184,.82), rgba(224,66,147,.78) 55%, rgba(255,156,76,.72));
+  box-shadow: 0 16px 38px rgba(49,12,105,.28), inset 0 1px 0 rgba(255,255,255,.42);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  animation: birthday-pop-in .8s cubic-bezier(.16,1,.3,1) both, birthday-glow 3.2s ease-in-out .8s infinite;
+}
+
+.birthday-celebration::before,
+.birthday-celebration::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.birthday-celebration::before { width: 210px; height: 210px; left: -100px; top: -160px; background: radial-gradient(circle, rgba(126,232,255,.4), transparent 68%); }
+.birthday-celebration::after { width: 260px; height: 260px; right: -150px; bottom: -210px; background: radial-gradient(circle, rgba(255,224,102,.3), transparent 67%); }
+
+.birthday-celebration__icon {
+  position: relative;
+  z-index: 2;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  padding: 5px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255,255,255,.32), rgba(255,255,255,.08));
+  box-shadow: 0 7px 18px rgba(58,15,92,.24), inset 0 1px 0 rgba(255,255,255,.45);
+}
+
+.birthday-celebration__copy strong { font-size: clamp(1rem, 2.4vw, 1.22rem); text-shadow: 0 2px 12px rgba(61,12,96,.32); }
+.birthday-celebration__copy span { color: rgba(255,255,255,.94); }
+.birthday-celebration__confetti span { width: 6px; height: 16px; opacity: .92; box-shadow: 0 0 8px currentColor; animation-duration: 3.1s; }
+.birthday-celebration__confetti span:nth-child(odd) { width: 8px; height: 8px; border-radius: 50%; }
+
+.birthday-burst { contain: strict; filter: saturate(1.15); }
+.birthday-burst::before,
+.birthday-burst::after,
+.birthday-burst i { left: var(--burst-x, 50%); top: var(--burst-y, 42%); }
+.birthday-burst::before { box-shadow: 0 0 34px 12px rgba(255,224,102,.35), 0 0 90px 22px rgba(126,232,255,.18); }
+.birthday-burst::after { box-shadow: 0 0 0 18px rgba(126,232,255,.12), 0 0 0 38px rgba(255,157,210,.08), 0 0 70px rgba(255,224,102,.24); }
+.birthday-burst i { width: 8px; height: 25px; border-radius: 999px 999px 3px 3px; box-shadow: 0 0 9px currentColor, 0 0 18px rgba(255,255,255,.45); transform-origin: 50% 155px; animation-duration: 1.7s; }
+.birthday-burst--left { --burst-x: 20%; --burst-y: 39%; }
+.birthday-burst--right { --burst-x: 80%; --burst-y: 35%; }
+
+@keyframes birthday-ray { 0% { opacity: 0; transform: translate(-50%,-50%) rotate(calc(var(--i) * 15deg)) translateY(-12px) scale(.4); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,-50%) rotate(calc(var(--i) * 15deg)) translateY(-280px) scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-burst, .birthday-celebration { animation: none; }
+  .birthday-burst { display: none; }
+}

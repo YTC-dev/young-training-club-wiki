@@ -627,12 +627,22 @@ function initBirthdayCelebration() {
 }
 
 function playBirthdayBurst() {
-  const burst = document.createElement('div');
-  burst.className = 'birthday-burst';
-  burst.setAttribute('aria-hidden', 'true');
-  burst.innerHTML = Array.from({ length: 24 }, (_, index) => `<i style="--i:${index}"></i>`).join('');
-  document.body.appendChild(burst);
-  window.setTimeout(() => burst.remove(), 4200);
+  const bursts = [
+    { className: '', delay: 0 },
+    { className: 'birthday-burst--left', delay: 280 },
+    { className: 'birthday-burst--right', delay: 520 }
+  ];
+
+  bursts.forEach(({ className, delay }) => {
+    window.setTimeout(() => {
+      const burst = document.createElement('div');
+      burst.className = `birthday-burst ${className}`.trim();
+      burst.setAttribute('aria-hidden', 'true');
+      burst.innerHTML = Array.from({ length: 32 }, (_, index) => `<i style="--i:${index}"></i>`).join('');
+      document.body.appendChild(burst);
+      window.setTimeout(() => burst.remove(), 4200);
+    }, delay);
+  });
 }
 
 initBirthdayCelebration();
