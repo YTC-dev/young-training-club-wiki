@@ -1440,7 +1440,7 @@
           tdMeta.dataset.label = labels.meta;
           const pill = document.createElement('span');
           pill.className = 'rank-category-pill';
-          pill.textContent = item.meta;
+          pill.textContent = item.meta || 'Thành viên CLB';
           tdMeta.appendChild(pill);
           tr.appendChild(tdMeta);
 
@@ -1470,53 +1470,162 @@
       renderRankingTable('tbody-events', WIKI_STATS_DATA.rankings.events, { name: 'Sự kiện', meta: 'Thời gian' });
       renderRankingTable('tbody-articles', WIKI_STATS_DATA.rankings.articles, { name: 'Bài viết', meta: 'Nhóm nội dung' });
 
-      async function fetchHitsReadOnly(trackUrl) {
+      const CACHE_KEY = 'ytc_wiki_stats_cache_v1';
+      const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+      function readStatsCache() {
         try {
-          const res = await fetch(
-            `https://hitscounter.dev/api/history?url=${encodeURIComponent(trackUrl)}`,
-            { cache: 'no-store' }
-          );
-          if (!res.ok) return 0;
-          const data = await res.json();
-          const hits = Number(data.total_hits);
-          return Number.isFinite(hits) ? hits : 0;
+          const raw = localStorage.getItem(CACHE_KEY);
+          return raw ? JSON.parse(raw) : null;
         } catch (_) {
-          return 0;
+          return null;
         }
       }
 
-      async function fetchGroupHits(list) {
-        const items = await Promise.all(
-          list.map(async item => ({ ...item, views: await fetchHitsReadOnly(item.trackUrl) }))
-        );
-        return items.sort((a, b) => b.views - a.views);
+      function writeStatsCache(payload) {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+        } catch (_) {}
+      }
+
+      // Khởi tạo từ cache nếu có (tránh nhấp nháy hoặc tụt về 0 khi mạng chậm)
+      const initialCache = readStatsCache();
+      if (initialCache && typeof initialCache === 'object') {
+        if (Number.isFinite(initialCache.visitors)) {
+          document.getElementById('kpi-visitors').textContent = formatNum(initialCache.visitors);
+        }
+        if (Number.isFinite(initialCache.totalViews) && initialCache.totalViews > 0) {
+          document.getElementById('kpi-total-views').textContent = formatNum(initialCache.totalViews);
+        }
+        if (Array.isArray(initialCache.profiles) && initialCache.profiles.length) {
+          renderRankingTable('tbody-profiles', initialCache.profiles.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Thành viên', meta: 'Lớp' });
+        }
+        if (Array.isArray(initialCache.contests) && initialCache.contests.length) {
+          renderRankingTable('tbody-contests', initialCache.contests.slice(0, 3).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Cuộc thi', meta: 'Chuyên mục' });
+        }
+        if (Array.isArray(initialCache.events) && initialCache.events.length) {
+          renderRankingTable('tbody-events', initialCache.events.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Sự kiện', meta: 'Thời gian' });
+        }
+        if (Array.isArray(initialCache.articles) && initialCache.articles.length) {
+          renderRankingTable('tbody-articles', initialCache.articles.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Bài viết', meta: 'Nhóm nội dung' });
+        }
+      }
+
+      async function fetchHitsReadOnly(trackUrl, retries = 1) {
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+          try {
+            const res = await fetch(
+              `https://hitscounter.dev/api/history?url=${encodeURIComponent(trackUrl)}`,
+              { cache: 'no-store', signal: controller ? controller.signal : undefined }
+            );
+            if (timer) clearTimeout(timer);
+            if (!res.ok) {
+              if (attempt < retries) {
+                await sleep(450 * (attempt + 1));
+                continue;
+              }
+              return null;
+            }
+            const data = await res.json();
+            const hits = Number(data.total_hits);
+            return Number.isFinite(hits) && hits >= 0 ? hits : null;
+          } catch (_) {
+            if (timer) clearTimeout(timer);
+            if (attempt < retries) {
+              await sleep(450 * (attempt + 1));
+              continue;
+            }
+            return null;
+          }
+        }
+        return null;
+      }
+
+      // Gọi theo từng batch nhỏ (4 request/lần) để tránh bị hitscounter.dev rate-limit
+      async function fetchGroupHits(list, cachedList) {
+        const cachedMap = new Map((cachedList || []).map(item => [item.trackUrl, item.views]));
+        const items = [];
+        const BATCH_SIZE = 4;
+
+        for (let i = 0; i < list.length; i += BATCH_SIZE) {
+          const batch = list.slice(i, i + BATCH_SIZE);
+          const batchResults = await Promise.all(
+            batch.map(async item => {
+              const liveHits = await fetchHitsReadOnly(item.trackUrl, 1);
+              return { item, liveHits };
+            })
+          );
+          for (const { item, liveHits } of batchResults) {
+            const fallback = cachedMap.has(item.trackUrl) ? cachedMap.get(item.trackUrl) : null;
+            items.push({
+              ...item,
+              views: liveHits !== null ? liveHits : fallback,
+              _ok: liveHits !== null
+            });
+          }
+          if (i + BATCH_SIZE < list.length) await sleep(110);
+        }
+
+        const okCount = items.filter(x => x._ok).length;
+        if (okCount === 0) return null;
+
+        return items
+          .map(({ _ok, ...rest }) => ({ ...rest, views: Number.isFinite(rest.views) ? rest.views : 0 }))
+          .sort((a, b) => b.views - a.views);
       }
 
       async function syncAllLiveStats() {
-        const [visitors, profiles, contests, articles, events] = await Promise.all([
-          fetchHitsReadOnly(`${CANONICAL_BASE}/?metric=unique_visitors`),
-          fetchGroupHits(PROFILE_TRACKING_LIST),
-          fetchGroupHits(CONTEST_TRACKING_LIST),
-          fetchGroupHits(ARTICLE_TRACKING_LIST),
-          fetchGroupHits(EVENT_TRACKING_LIST)
-        ]);
+        const cache = readStatsCache() || {};
+
+        const visitorsLive = await fetchHitsReadOnly(`${CANONICAL_BASE}/?metric=unique_visitors`, 1);
+        const profiles = await fetchGroupHits(PROFILE_TRACKING_LIST, cache.profiles);
+        const contests = await fetchGroupHits(CONTEST_TRACKING_LIST, cache.contests);
+        const articles = await fetchGroupHits(ARTICLE_TRACKING_LIST, cache.articles);
+        const events = await fetchGroupHits(EVENT_TRACKING_LIST, cache.events);
+
+        const nextCache = {
+          visitors: visitorsLive !== null ? visitorsLive : cache.visitors,
+          profiles: profiles || cache.profiles || WIKI_STATS_DATA.rankings.profiles,
+          contests: contests || cache.contests || WIKI_STATS_DATA.rankings.contests,
+          articles: articles || cache.articles || WIKI_STATS_DATA.rankings.articles,
+          events: events || cache.events || WIKI_STATS_DATA.rankings.events
+        };
+
+        if (Number.isFinite(nextCache.visitors)) {
+          document.getElementById('kpi-visitors').textContent = formatNum(nextCache.visitors);
+        }
 
         // Tránh cộng trùng các trang vừa nằm trong EVENT vừa nằm trong ARTICLE
         const seenUrls = new Set();
         let totalViews = 0;
-        for (const item of [...profiles, ...contests, ...articles, ...events]) {
-          if (seenUrls.has(item.trackUrl)) continue;
-          seenUrls.add(item.trackUrl);
-          totalViews += item.views;
+        for (const item of [...nextCache.profiles, ...nextCache.contests, ...nextCache.articles, ...nextCache.events]) {
+          const key = item.trackUrl || item.url;
+          if (seenUrls.has(key)) continue;
+          seenUrls.add(key);
+          totalViews += Number(item.views) || 0;
         }
 
-        document.getElementById('kpi-visitors').textContent = formatNum(visitors);
-        document.getElementById('kpi-total-views').textContent = formatNum(totalViews);
+        if (totalViews > 0) {
+          nextCache.totalViews = totalViews;
+          document.getElementById('kpi-total-views').textContent = formatNum(totalViews);
+        }
 
-        renderRankingTable('tbody-profiles', profiles.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Thành viên', meta: 'Lớp' });
-        renderRankingTable('tbody-contests', contests.slice(0, 3).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Cuộc thi', meta: 'Chuyên mục' });
-        renderRankingTable('tbody-events', events.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Sự kiện', meta: 'Thời gian' });
-        renderRankingTable('tbody-articles', articles.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Bài viết', meta: 'Nhóm nội dung' });
+        if (profiles) {
+          renderRankingTable('tbody-profiles', profiles.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Thành viên', meta: 'Lớp' });
+        }
+        if (contests) {
+          renderRankingTable('tbody-contests', contests.slice(0, 3).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Cuộc thi', meta: 'Chuyên mục' });
+        }
+        if (events) {
+          renderRankingTable('tbody-events', events.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Sự kiện', meta: 'Thời gian' });
+        }
+        if (articles) {
+          renderRankingTable('tbody-articles', articles.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Bài viết', meta: 'Nhóm nội dung' });
+        }
+
+        writeStatsCache(nextCache);
       }
 
       syncAllLiveStats();
