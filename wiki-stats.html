@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thống kê số liệu Wiki - CLB Đào tạo Kỹ năng Trẻ</title>
+  <meta name="description" content="Thống kê số liệu Wiki, thông báo cập nhật và bảng xếp hạng nội dung - CLB Đào tạo Kỹ năng Trẻ | Young Training Club (YTC)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Young Training Club (YTC)">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Thống kê số liệu Wiki - CLB Đào tạo Kỹ năng Trẻ">
+  <meta property="og:description" content="Thông báo cập nhật, tổng quan vận hành và xếp hạng nội dung nổi bật trên YTC Wiki.">
+  <meta property="og:url" content="https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html">
+  <meta property="og:image" content="https://ytc-dev.github.io/young-training-club-wiki/Image/YTC_SocialPreview.jpg">
+  <meta property="og:image:secure_url" content="https://ytc-dev.github.io/young-training-club-wiki/Image/YTC_SocialPreview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Young Training Club (YTC)">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Link CSS hệ thống -->
+  <link rel="stylesheet" href="Asset/style.css">
+  <link rel="icon" type="image/png" href="Image/YTC-Favicon.png">
+
+  <style>
+    /* ===== PAGE BACKGROUND & AMBIENT AURORA ===== */
+    body {
+      background:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0, 240, 255, 0.18), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 85% 15%, rgba(9, 131, 254, 0.2), transparent 60%),
+        radial-gradient(ellipse 70% 60% at 10% 45%, rgba(4, 0, 107, 0.1), transparent 50%),
+        radial-gradient(ellipse 80% 50% at 90% 75%, rgba(0, 212, 255, 0.16), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(9, 131, 254, 0.15), transparent 50%),
+        linear-gradient(180deg, #f0f7ff 0%, #e9f4ff 30%, #e4f0fc 70%, #ecf5ff 100%) !important;
+      background-attachment: fixed !important;
+      min-height: 100vh;
+    }
+
+    /* ===== HERO BADGE ===== */
+    .hero-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(161, 227, 255, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #e0f7ff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      margin-bottom: 14px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00f0ff;
+      box-shadow: 0 0 10px #00f0ff;
+    }
+
+    /* ===== BREADCRUMB / BACK NAV ===== */
+    .wiki-backnav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 22px 16px 0;
+    }
+
+    .wiki-backnav a,
+    .wiki-backnav span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(0, 212, 255, 0.38);
+      border-radius: 9999px;
+      padding: 7px 18px;
+      box-shadow: 0 4px 16px rgba(9, 131, 254, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .wiki-backnav a:hover {
+      color: #0077e6;
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(9, 131, 254, 0.65);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(9, 131, 254, 0.16);
+    }
+
+    .wiki-backnav span.wiki-current {
+      color: #ffffff;
+      background: linear-gradient(135deg, #04006b 0%, #0983fe 100%);
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(9, 131, 254, 0.28);
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .wiki-section {
+      padding: 38px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .section-header .section-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      background: linear-gradient(135deg, #04006b 0%, #0950c4 40%, #0983fe 75%, #00b4d8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      margin-bottom: 10px;
+      position: relative;
+      filter: drop-shadow(0 2px 10px rgba(9, 131, 254, 0.18));
+    }
+
+    .section-header .section-title::after {
+      content: "";
+      display: block;
+      width: 58px;
+      height: 4px;
+      background: linear-gradient(90deg, #04006b 0%, #0983fe 50%, #00f0ff 100%);
+      border-radius: 9999px;
+      margin: 12px auto 0;
+      box-shadow: 0 2px 12px rgba(0, 212, 255, 0.5);
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .section-header:hover .section-title::after {
+      width: 86px;
+    }
+
+    .section-header .section-desc {
+      font-size: 0.98rem;
+      color: #475569;
+      font-weight: 500;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ===== GLASS CARD BASE ===== */
+    .stats-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(161, 227, 255, 0.55);
+      border-radius: 22px;
+      box-shadow: 0 12px 34px rgba(4, 0, 107, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+      padding: 28px;
+    }
+
+    /* ===== 1. UPDATE NOTICE & UPCOMING ===== */
+    .update-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .update-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(9, 131, 254, 0.14);
+    }
+
+    .update-card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #04006b;
+      margin: 0;
+    }
+
+    .update-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #04006b, #0983fe);
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(9, 131, 254, 0.25);
+    }
+
+    .update-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+    }
+
+    .update-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .update-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(240, 248, 255, 0.78);
+      border: 1px solid rgba(81, 194, 242, 0.24);
+      line-height: 1.55;
+      color: #1e293b;
+      font-size: 0.95rem;
+    }
+
+    .update-bullet {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(9, 131, 254, 0.12);
+      color: #0983fe;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .update-item a {
+      color: #0950c4;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(9, 80, 196, 0.45);
+    }
+
+    .update-item a:hover {
+      color: #0983fe;
+      border-bottom-style: solid;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+
+    .status-tag--wip {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .status-tag--beta {
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+    }
+
+    .inline-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid rgba(9, 131, 254, 0.35);
+      background: #ffffff;
+      color: #0950c4;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .inline-action-btn:hover {
+      background: #0983fe;
+      color: #ffffff;
+      border-color: #0983fe;
+    }
+
+    .upcoming-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(235, 246, 255, 0.9));
+    }
+
+    .upcoming-card .update-card-icon {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+    }
+
+    .upcoming-note {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(4, 0, 107, 0.05), rgba(0, 212, 255, 0.09));
+      border: 1px dashed rgba(9, 131, 254, 0.35);
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    /* ===== QR & FEATURED UI SHOWCASE ===== */
+    .qr-showcase {
+      margin-top: 24px;
+    }
+
+    .qr-showcase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .qr-showcase-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #04006b;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qr-showcase-sub {
+      font-size: 0.88rem;
+      color: #475569;
+      margin: 0;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border: 1.5px solid rgba(161, 227, 255, 0.6);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(4, 0, 107, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .qr-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(9, 131, 254, 0.55);
+      box-shadow: 0 14px 28px rgba(9, 131, 254, 0.14);
+    }
+
+    .qr-member-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .qr-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #bae6fd;
+      flex-shrink: 0;
+    }
+
+    .qr-member-meta {
+      text-align: left;
+    }
+
+    .qr-member-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #04006b;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .qr-member-class {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0983fe;
+      margin: 2px 0 0;
+    }
+
+    .qr-frame {
+      padding: 10px;
+      background: #f8fbff;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-img {
+      width: 152px;
+      height: 152px;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .qr-dept {
+      font-size: 0.82rem;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .qr-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #04006b, #0983fe);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .qr-link:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .review-spotlight {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #04006b 0%, #0b47a1 55%, #0983fe 100%);
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 12px 26px rgba(4, 0, 107, 0.22);
+    }
+
+    .review-spotlight__info h4 {
+      margin: 0 0 4px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .review-spotlight__info p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: rgba(224, 247, 255, 0.92);
+    }
+
+    .review-spotlight__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      background: #ffffff;
+      color: #04006b;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .review-spotlight__btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ===== 2. WIKI OVERVIEW KPI GRID ===== */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(161, 227, 255, 0.58);
+      border-radius: 20px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 10px 26px rgba(4, 0, 107, 0.07);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(9, 131, 254, 0.14);
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #04006b, #0983fe, #00d4ff);
+    }
+
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      color: #04006b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .kpi-value {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #04006b;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    .overview-breakdown {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(161, 227, 255, 0.55);
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .overview-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .overview-pill {
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* ===== 3. CONTENT RANKING (TABS + RESPONSIVE TABLE) ===== */
+    .ranking-shell {
+      padding: 24px 26px;
+    }
+
+    .ranking-tablist {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1.5px solid rgba(9, 131, 254, 0.16);
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      scroll-snap-type: inline proximity;
+    }
+
+    .ranking-tablist::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ranking-tab {
+      flex: none;
+      scroll-snap-align: start;
+      position: relative;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 10px 16px 12px;
+      border-radius: 10px 10px 0 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ranking-tab:hover {
+      color: #0950c4;
+      background: rgba(9, 131, 254, 0.06);
+    }
+
+    .ranking-tab[aria-selected="true"] {
+      color: #04006b;
+      background: rgba(9, 131, 254, 0.09);
+    }
+
+    /* Non-color indicator (WCAG 1.4.1) using border on pseudo-element */
+    .ranking-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0;
+      border-block-end: 3px solid #0983fe;
+    }
+
+    .ranking-tab-badge {
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: rgba(9, 131, 254, 0.12);
+      color: #0950c4;
+    }
+
+    .ranking-tab[aria-selected="true"] .ranking-tab-badge {
+      background: #0983fe;
+      color: #ffffff;
+    }
+
+    .ranking-panel {
+      outline: none;
+    }
+
+    .ranking-panel-box {
+      padding: 4px 0 0;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 75vh);
+      container-type: inline-size;
+      border-radius: 16px;
+      border: 1px solid rgba(161, 227, 255, 0.55);
+      background: #ffffff;
+    }
+
+    .ranking-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    .ranking-table caption {
+      text-align: left;
+      padding: 14px 18px 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #475569;
+      background: #f8fbff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .ranking-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: #eff6ff;
+    }
+
+    .ranking-table thead th {
+      padding: 13px 16px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #1e3a8a;
+      border-bottom: 1.5px solid #bfdbfe;
+      white-space: nowrap;
+      background: #eff6ff;
+    }
+
+    .ranking-table tbody th,
+    .ranking-table tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #eef2f7;
+      vertical-align: middle;
+      color: #1e293b;
+    }
+
+    .ranking-table tbody tr:last-child th,
+    .ranking-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ranking-table tbody tr:hover th,
+    .ranking-table tbody tr:hover td {
+      background: #f8fbff;
+    }
+
+    .ranking-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: #ffffff;
+      font-weight: 700;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .rank-badge--1 {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #451a03;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.28);
+    }
+
+    .rank-badge--2 {
+      background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+      color: #0f172a;
+    }
+
+    .rank-badge--3 {
+      background: linear-gradient(135deg, #fed7aa, #d97706);
+      color: #431407;
+    }
+
+    .rank-item-link {
+      color: #04006b;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rank-item-link:hover {
+      color: #0983fe;
+      text-decoration: underline;
+    }
+
+    .rank-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #bae6fd;
+      flex-shrink: 0;
+    }
+
+    .rank-category-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .rank-views {
+      font-weight: 800;
+      color: #04006b;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .rank-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: #eff6ff;
+      color: #0950c4;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .rank-action-link:hover {
+      background: #0983fe;
+      color: #ffffff;
+    }
+
+    /* Responsive stacked cards inside @container */
+    @container (width < 600px) {
+      .ranking-table,
+      .ranking-table thead,
+      .ranking-table tbody,
+      .ranking-table tr,
+      .ranking-table th,
+      .ranking-table td {
+        display: block;
+      }
+
+      .ranking-table thead {
+        display: none;
+      }
+
+      .ranking-table tbody tr {
+        margin: 12px;
+        border: 1px solid #dbeafe;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #ffffff;
+        box-shadow: 0 4px 12px rgba(4, 0, 107, 0.05);
+      }
+
+      .ranking-table tbody th {
+        position: static;
+        background: #eff6ff;
+        border-bottom: 1px solid #dbeafe;
+      }
+
+      .ranking-table tbody td {
+        padding: 10px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .ranking-table td:nth-child(2)::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: #64748b;
+        font-size: 0.82rem;
+      }
+
+      .ranking-table td:nth-child(3)::before,
+      .ranking-table td:nth-child(4)::before,
+      .ranking-table td:nth-child(5)::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: #64748b;
+        font-size: 0.82rem;
+      }
+    }
+
+    /* ===== RESPONSIVE BREAKPOINTS ===== */
+    @media (max-width: 1024px) {
+      .overview-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .update-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .qr-grid {
+        grid-template-columns: 1fr;
+      }
+      .overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stats-card,
+      .ranking-shell {
+        padding: 20px 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge-pill">
+        <span class="hero-badge-dot"></span>
+        <span>YTC WIKI • ANALYTICS &amp; CHANGELOG</span>
+      </div>
+      <h1>Thống kê số liệu Wiki</h1>
+      <p class="hero-subtitle">Cập nhật hệ thống, tổng quan vận hành và bảng xếp hạng nội dung nổi bật trên Young Training Club Wiki</p>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <nav class="wiki-backnav" aria-label="Điều hướng trang con Giới thiệu">
+    <a href="about.html"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg> Quay lại trang Giới thiệu</a>
+    <a href="wiki.html"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg> Tổng quan về Wiki</a>
+    <span class="wiki-current"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Thống kê số liệu Wiki</span>
+  </nav>
+
+  <!-- 1. THÔNG BÁO CẬP NHẬT -->
+  <section class="wiki-section" id="thong-bao-cap-nhat">
+    <div class="container fade-in">
+      <div class="section-header">
+        <h2 class="section-title">1. Thông báo cập nhật</h2>
+        <p class="section-desc">Nhật ký nâng cấp hệ thống, các tính năng vừa ra mắt và định hướng phát triển sắp tới của YTC Wiki</p>
+      </div>
+
+      <div class="update-grid">
+        <!-- Nội dung cập nhật -->
+        <article class="stats-card">
+          <div class="update-card-head">
+            <h3 class="update-card-title">
+              <span class="update-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              </span>
+              Nội dung cập nhật
+            </h3>
+            <span class="update-date-pill">Ngày 28/11/2026</span>
+          </div>
+
+          <ul class="update-list">
+            <li class="update-item">
+              <span class="update-bullet" aria-hidden="true">+</span>
+              <div>
+                Thêm trang: <a href="ReviewYTC2026.html">Review YTC 2026 - Nhìn lại 2026 của YTC</a>
+                <span class="status-tag status-tag--wip">Đang cập nhật</span>
+              </div>
+            </li>
+            <li class="update-item">
+              <span class="update-bullet" aria-hidden="true">+</span>
+              <div>
+                Tối ưu trang <a href="news.html">Hoạt động</a>, <a href="member.html">Profile Thành viên</a>, <a href="index.html">Trang chủ</a>...
+              </div>
+            </li>
+            <li class="update-item">
+              <span class="update-bullet" aria-hidden="true">+</span>
+              <div>
+                Thêm tìm kiếm nội bộ: Có thể tìm kiếm tên thành viên, hoạt động, cuộc thi
+                <span class="status-tag status-tag--beta">Trong quá trình thử nghiệm</span>
+                <div>
+                  <button type="button" class="inline-action-btn" id="open-wiki-search-btn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                    Thử tìm kiếm nội bộ ngay
+                  </button>
+                </div>
+              </div>
+            </li>
+            <li class="update-item">
+              <span class="update-bullet" aria-hidden="true">+</span>
+              <div>
+                Profile thành viên:
+                <a href="Member/LeThanhPhu_DHTN20A2HN.html">Lê Thanh Phú</a>,
+                <a href="Member/NguyenThiQuynhNhu_DHMK19A2HN.html">Nguyễn Thị Quỳnh Như</a>,
+                <a href="Member/VuNgocHuyen_DHQT19A1HN.html">Vũ Ngọc Huyền</a>
+                <em>(mã QR ở bên dưới)</em>
+              </div>
+            </li>
+            <li class="update-item">
+              <span class="update-bullet" aria-hidden="true">+</span>
+              <div>Nâng cao giao diện, tối ưu bộ nhớ trong hệ thống wiki</div>
+            </li>
+            <li class="update-item">
+              <span class="update-bullet" aria-hidden="true">+</span>
+              <div>Cập nhật ảnh design mới nhất, tin tức, chuỗi sự kiện...</div>
+            </li>
+            <li class="update-item">
+              <span class="update-bullet" aria-hidden="true">+</span>
+              <div>Sửa một số lỗi hiển thị và điều hướng...</div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Cập nhật sắp tới -->
+        <aside class="stats-card upcoming-card">
+          <div class="update-card-head">
+            <h3 class="update-card-title">
+              <span class="update-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              Cập nhật sắp tới
+            </h3>
+            <span class="update-date-pill">Lộ trình tiếp theo</span>
+          </div>
+
+          <ul class="update-list">
+            <li class="update-item">
+              <span class="update-bullet" aria-hidden="true">→</span>
+              <div>Đề xuất làm thêm profile cho nhiều thành viên, thêm thành tựu và lời giới thiệu của từng thành viên</div>
+            </li>
+            <li class="update-item">
+              <span class="update-bullet" aria-hidden="true">→</span>
+              <div>Tin tức, sự kiện, hoạt động, cuộc thi đang cập nhật thường lệ…</div>
+            </li>
+          </ul>
+
+          <div class="upcoming-note">
+            <strong>Gợi ý đóng góp:</strong> Các YTC-er có thể gửi ảnh cá nhân, thành tích và lời giới thiệu cho Ban Kỹ thuật - Vận hành để được bổ sung hồ sơ trong các đợt cập nhật kế tiếp.
+          </div>
+        </aside>
+      </div>
+
+      <!-- Giao diện & Mã QR bên dưới -->
+      <div class="stats-card qr-showcase" id="giao-dien-moi">
+        <div class="qr-showcase-head">
+          <h3 class="qr-showcase-title">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+            Mã QR Profile Thành viên mới &amp; Giao diện nổi bật
+          </h3>
+          <p class="qr-showcase-sub">Quét mã QR để mở nhanh trang hồ sơ cá nhân của 3 thành viên vừa cập nhật</p>
+        </div>
+
+        <div class="qr-grid">
+          <div class="qr-card">
+            <div class="qr-member-head">
+              <img class="qr-avatar" src="Member/Profile/LeThanhPhuDHTN20A2HN.jpg" alt="Lê Thanh Phú" loading="lazy">
+              <div class="qr-member-meta">
+                <h4 class="qr-member-name">Lê Thanh Phú</h4>
+                <p class="qr-member-class">DHTN20A2HN</p>
+              </div>
+            </div>
+            <div class="qr-frame">
+              <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;margin=8&amp;color=04006b&amp;bgcolor=ffffff&amp;data=https%3A%2F%2Fytc-dev.github.io%2Fyoung-training-club-wiki%2FMember%2FLeThanhPhu_DHTN20A2HN.html" alt="Mã QR hồ sơ Lê Thanh Phú" loading="lazy">
+            </div>
+            <span class="qr-dept">Ban MC - Lễ tân</span>
+            <a class="qr-link" href="Member/LeThanhPhu_DHTN20A2HN.html">Mở hồ sơ →</a>
+          </div>
+
+          <div class="qr-card">
+            <div class="qr-member-head">
+              <img class="qr-avatar" src="Member/Profile/NguyenThiQuynhNhuDHMK19A2HN.jpg" alt="Nguyễn Thị Quỳnh Như" loading="lazy">
+              <div class="qr-member-meta">
+                <h4 class="qr-member-name">Nguyễn Thị Quỳnh Như</h4>
+                <p class="qr-member-class">DHMK19A2HN</p>
+              </div>
+            </div>
+            <div class="qr-frame">
+              <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;margin=8&amp;color=04006b&amp;bgcolor=ffffff&amp;data=https%3A%2F%2Fytc-dev.github.io%2Fyoung-training-club-wiki%2FMember%2FNguyenThiQuynhNhu_DHMK19A2HN.html" alt="Mã QR hồ sơ Nguyễn Thị Quỳnh Như" loading="lazy">
+            </div>
+            <span class="qr-dept">Ban Nhân sự - Hậu cần</span>
+            <a class="qr-link" href="Member/NguyenThiQuynhNhu_DHMK19A2HN.html">Mở hồ sơ →</a>
+          </div>
+
+          <div class="qr-card">
+            <div class="qr-member-head">
+              <img class="qr-avatar" src="Member/Profile/VuNgocHuyenDHQT19A1HN.jpg" alt="Vũ Ngọc Huyền" loading="lazy">
+              <div class="qr-member-meta">
+                <h4 class="qr-member-name">Vũ Ngọc Huyền</h4>
+                <p class="qr-member-class">DHQT19A1HN</p>
+              </div>
+            </div>
+            <div class="qr-frame">
+              <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;margin=8&amp;color=04006b&amp;bgcolor=ffffff&amp;data=https%3A%2F%2Fytc-dev.github.io%2Fyoung-training-club-wiki%2FMember%2FVuNgocHuyen_DHQT19A1HN.html" alt="Mã QR hồ sơ Vũ Ngọc Huyền" loading="lazy">
+            </div>
+            <span class="qr-dept">Ban MC - Lễ tân</span>
+            <a class="qr-link" href="Member/VuNgocHuyen_DHQT19A1HN.html">Mở hồ sơ →</a>
+          </div>
+        </div>
+
+        <div class="review-spotlight">
+          <div class="review-spotlight__info">
+            <h4>✨ Giao diện mới: Review YTC 2026 - Nhìn lại 2026 của YTC</h4>
+            <p>Trang tổng kết hành trình, dấu ấn hoạt động và những khoảnh khắc đáng nhớ của CLB trong năm 2026 (đang tiếp tục cập nhật).</p>
+          </div>
+          <a href="ReviewYTC2026.html" class="review-spotlight__btn">Khám phá Review YTC 2026 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WIKI OVERVIEW -->
+  <section class="wiki-section" id="wiki-overview">
+    <div class="container fade-in">
+      <div class="section-header">
+        <h2 class="section-title">2. Wiki Overview</h2>
+        <p class="section-desc">Các chỉ số vận hành cốt lõi của Young Training Club Wiki kể từ ngày chính thức ra mắt</p>
+      </div>
+
+      <div class="overview-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <span class="kpi-label">Số ngày vận hành</span>
+          <span class="kpi-value" id="kpi-operating-days">—</span>
+          <span class="kpi-sub">Tính từ ngày ra mắt đến hiện tại</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <span class="kpi-label">Ngày ra mắt</span>
+          <span class="kpi-value" id="kpi-launch-date">13/08/2026</span>
+          <span class="kpi-sub">Phiên bản YTC Wiki chính thức</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </div>
+          <span class="kpi-label">Tổng lượt xem</span>
+          <span class="kpi-value" id="kpi-total-views">—</span>
+          <span class="kpi-sub" id="kpi-views-sub">Tổng hợp live từ toàn bộ trang Wiki</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span class="kpi-label">Người truy cập</span>
+          <span class="kpi-value" id="kpi-visitors">—</span>
+          <span class="kpi-sub">Độc giả &amp; thành viên ghé thăm (live)</span>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </div>
+          <span class="kpi-label">Tổng nội dung</span>
+          <span class="kpi-value" id="kpi-total-content">—</span>
+          <span class="kpi-sub">Trang &amp; mục dữ liệu đã xuất bản</span>
+        </div>
+      </div>
+
+      <div class="overview-breakdown">
+        <span><strong>Cơ cấu nội dung hiện có:</strong></span>
+        <div class="overview-pills">
+          <span class="overview-pill">81 trang HTML</span>
+          <span class="overview-pill">42 Profile thành viên</span>
+          <span class="overview-pill">8 trang Cuộc thi</span>
+          <span class="overview-pill">50+ Sự kiện &amp; Hoạt động</span>
+          <span class="overview-pill">188 mục tìm kiếm nội bộ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CONTENT RANKING -->
+  <section class="wiki-section" id="content-ranking">
+    <div class="container fade-in">
+      <div class="section-header">
+        <h2 class="section-title">3. Content Ranking</h2>
+        <p class="section-desc">Bảng xếp hạng những hồ sơ, cuộc thi, sự kiện và bài viết được quan tâm, xem nhiều nhất trên YTC Wiki</p>
+      </div>
+
+      <div class="stats-card ranking-shell">
+        <div class="ranking-tablist" role="tablist" aria-label="Bảng xếp hạng nội dung Wiki">
+          <button type="button" role="tab" class="ranking-tab" id="tab-profiles" aria-selected="true" tabindex="0">
+            Top 5 Profile <span class="ranking-tab-badge">5</span>
+          </button>
+          <button type="button" role="tab" class="ranking-tab" id="tab-contests" aria-selected="false" tabindex="-1">
+            Top 3 Cuộc thi <span class="ranking-tab-badge">3</span>
+          </button>
+          <button type="button" role="tab" class="ranking-tab" id="tab-events" aria-selected="false" tabindex="-1">
+            Top 5 Sự kiện <span class="ranking-tab-badge">5</span>
+          </button>
+          <button type="button" role="tab" class="ranking-tab" id="tab-articles" aria-selected="false" tabindex="-1">
+            Top 5 Bài viết <span class="ranking-tab-badge">5</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Top 5 Profile -->
+        <div role="tabpanel" class="ranking-panel" id="panel-profiles" aria-labelledby="tab-profiles" tabindex="0">
+          <div class="ranking-panel-box">
+            <div tabindex="0" role="region" aria-labelledby="caption-profiles" class="table-wrapper">
+              <table class="ranking-table">
+                <caption id="caption-profiles">Top 5 Profile thành viên được xem nhiều nhất</caption>
+                <thead>
+                  <tr>
+                    <th>Hạng</th>
+                    <th>Thành viên</th>
+                    <th>Ban / Lớp</th>
+                    <th>Lượt xem</th>
+                    <th>Liên kết</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-profiles"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Top 3 Cuộc thi -->
+        <div role="tabpanel" class="ranking-panel" id="panel-contests" aria-labelledby="tab-contests" hidden="until-found">
+          <div class="ranking-panel-box">
+            <div tabindex="0" role="region" aria-labelledby="caption-contests" class="table-wrapper">
+              <table class="ranking-table">
+                <caption id="caption-contests">Top 3 Cuộc thi được xem nhiều nhất</caption>
+                <thead>
+                  <tr>
+                    <th>Hạng</th>
+                    <th>Cuộc thi</th>
+                    <th>Chuyên mục</th>
+                    <th>Lượt xem</th>
+                    <th>Liên kết</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-contests"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Top 5 Sự kiện -->
+        <div role="tabpanel" class="ranking-panel" id="panel-events" aria-labelledby="tab-events" hidden="until-found">
+          <div class="ranking-panel-box">
+            <div tabindex="0" role="region" aria-labelledby="caption-events" class="table-wrapper">
+              <table class="ranking-table">
+                <caption id="caption-events">Top 5 Sự kiện được xem nhiều nhất</caption>
+                <thead>
+                  <tr>
+                    <th>Hạng</th>
+                    <th>Sự kiện</th>
+                    <th>Thời gian</th>
+                    <th>Lượt xem</th>
+                    <th>Liên kết</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-events"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Top 5 Bài viết -->
+        <div role="tabpanel" class="ranking-panel" id="panel-articles" aria-labelledby="tab-articles" hidden="until-found">
+          <div class="ranking-panel-box">
+            <div tabindex="0" role="region" aria-labelledby="caption-articles" class="table-wrapper">
+              <table class="ranking-table">
+                <caption id="caption-articles">Top 5 Bài viết được xem nhiều nhất</caption>
+                <thead>
+                  <tr>
+                    <th>Hạng</th>
+                    <th>Bài viết / Trang</th>
+                    <th>Nhóm nội dung</th>
+                    <th>Lượt xem</th>
+                    <th>Liên kết</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-articles"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div id="footer-placeholder"></div>
+  </footer>
+
+  <script src="Asset/script.js"></script>
+  <script>
+    (() => {
+      const PROFILE_TRACKING_LIST = [{"name":"Bùi Quang Minh","meta":"DHDT19A3HN","avatar":"Member/Profile/BuiQuangMinhDHDT19A3HN.jpg","url":"Member/BuiQuangMinh_DHDT19A3HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/BuiQuangMinh_DHDT19A3HN.html"},{"name":"Chu Hương Lan","meta":"DHMK19A3HN","avatar":"Member/Profile/ChuHuongLanDHMK19A3HN.jpg","url":"Member/ChuHuongLan_DHMK19A3HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/ChuHuongLan_DHMK19A3HN.html"},{"name":"Cô Nguyễn Thị Thảo Mai","meta":"","avatar":"Member/Teacher/CoNguyenThiThaoMai.jpg","url":"Member/CoNguyenThiThaoMai.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/CoNguyenThiThaoMai.html"},{"name":"Đặng Mỹ Uyên","meta":"DHKT18A5HN","avatar":"Member/Profile/DangMyUyenDHKT18A5HN.jpg","url":"Member/DangMyUyen_DHKT18A5HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/DangMyUyen_DHKT18A5HN.html"},{"name":"Đặng Thị Phương Linh","meta":"DHTM19A1CL","avatar":"Member/Profile/DangThiPhuongLinhDHTM19A1CL.jpg","url":"Member/DangThiPhuongLinh_DHTM19A1CL.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/DangThiPhuongLinh_DHTM19A1CL.html"},{"name":"Đào Thị Thu Hằng","meta":"DHMA19A3HN","avatar":"Member/Profile/DaoThiThuHangDHMA19A3HN.jpg","url":"Member/DaoThiThuHang_DHMA19A3HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/DaoThiThuHang_DHMA19A3HN.html"},{"name":"Đỗ Thái Duy","meta":"DHDT19A3HN","avatar":"Member/Profile/DoThaiDuyDHDT19A3HN.jpg","url":"Member/DoThaiDuy_DHDT19A3HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/DoThaiDuy_DHDT19A3HN.html"},{"name":"Dương Minh Dũng","meta":"DHCK17A1CL","avatar":"Member/Profile/DuongMinhDungDHCK17A1CL.jpg","url":"Member/DuongMinhDung_DHCK17A1CL.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/DuongMinhDung_DHCK17A1CL.html"},{"name":"Hoàng Thị Hoàng Linh","meta":"DHKT19A1HN","avatar":"Member/Profile/HoangThiHaLinhDHKT19A1HN.jpg","url":"Member/HoangThiHaLinh_DHKT19A1HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/HoangThiHaLinh_DHKT19A1HN.html"},{"name":"Hoàng Thị Huyền Trang","meta":"DHKT17A6HN","avatar":"Member/Profile/HoangThiHuyenTrangDHKT17A6HN.jpg","url":"Member/HoangThiHuyenTrang_DHKT17A6HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/HoangThiHuyenTrang_DHKT17A6HN.html"},{"name":"Lại Mạnh Tú","meta":"DHMT17A2HN","avatar":"Member/Profile/LaiManhTuDHMT17A2HN.jpg","url":"Member/LaiManhTu_DHMT17A2HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/LaiManhTu_DHMT17A2HN.html"},{"name":"Lê Chí Minh Thông","meta":"DHCK17A1CL","avatar":"Member/Profile/LeChiMinhThongDHCK17A1CL.jpg","url":"Member/LeChiMinhThong_DHCK17A1CL.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/LeChiMinhThong_DHCK17A1CL.html"},{"name":"Lê Huyền Đoan Trang","meta":"DHLQ18A3HN","avatar":"Member/Profile/LeHuyenDoanTrangDHLQ18A3HN.jpg","url":"Member/LeHuyenDoanTrang_DHLQ18A3HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/LeHuyenDoanTrang_DHLQ18A3HN.html"},{"name":"Lê Quốc Việt","meta":"DHTD18A1HN","avatar":"Member/Profile/LeQuocVietDHTD18A1HN.jpg","url":"Member/LeQuocViet_DHTD18A1HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/LeQuocViet_DHTD18A1HN.html"},{"name":"Lê Thanh Phú","meta":"DHTN20A2HN","avatar":"Member/Profile/LeThanhPhuDHTN20A2HN.jpg","url":"Member/LeThanhPhu_DHTN20A2HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/LeThanhPhu_DHTN20A2HN.html?v=1"},{"name":"Lê Thị Phương Anh","meta":"DHKMT19A1HN","avatar":"Member/Profile/LeThiPhuongAnhDHKMT19A1HN.jpg","url":"Member/LeThiPhuongAnh_DHKMT19A1HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/LeThiPhuongAnh_DHKMT19A1HN.html"},{"name":"Lương Thị Thu Trang","meta":"","avatar":"Member/Profile/LuongThiThuTrangDHQT16A5HN.jpg","url":"Member/LuongThiThuTrang_DHQT16A5HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/LuongThiThuTrang_DHQT16A5HN.html"},{"name":"Nguyễn Hoài Anh","meta":"DHMK18A2HN","avatar":"Member/Profile/NguyenHoaiAnhDHMK18A2HN.jpg","url":"Member/NguyenHoaiAnh_DHMK18A2HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenHoaiAnh_DHMK18A2HN.html"},{"name":"Nguyễn Hồng Thanh","meta":"DHMK18A1HN","avatar":"Member/Profile/NguyenHongThanhDHMK18A1HN.jpg","url":"Member/NguyenHongThanh_DHMK18A1HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenHongThanh_DHMK18A1HN.html"},{"name":"Nguyễn Minh Ánh","meta":"DHQT19A1HN","avatar":"Member/Profile/NguyenMinhAnhDHQT19A1HN.jpg","url":"Member/NguyenMinhAnh_DHQT19A1HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenMinhAnh_DHQT19A1HN.html"},{"name":"Nguyễn Ngọc Bình Minh","meta":"DHKT18A2HN","avatar":"Member/Profile/NguyenNgocBinhMinhDHKT18A2HN.jpg","url":"Member/NguyenNgocBinhMinh_DHKT18A2HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenNgocBinhMinh_DHKT18A2HN.html"},{"name":"Nguyễn Ngọc Trà My","meta":"DHTN19A1CL","avatar":"Member/Profile/NguyenNgocTraMyDHTN19A1CL.jpg","url":"Member/NguyenNgocTraMy_DHTN19A1CL.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenNgocTraMy_DHTN19A1CL.html"},{"name":"Nguyễn Phương Anh","meta":"DHTM18A2HN","avatar":"Member/Profile/NguyenPhuongAnhDHTM18A2HN.jpg","url":"Member/NguyenPhuongAnh_DHTM18A2HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenPhuongAnh_DHTM18A2HN.html"},{"name":"Nguyễn Thanh Lan","meta":"DHLQ17A1HN","avatar":"Member/Profile/NguyenThanhLanDHLQ17A1HN.jpg","url":"Member/NguyenThanhLan_DHLQ17A1HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThanhLan_DHLQ17A1HN.html"},{"name":"Nguyễn Thị Quỳnh Như","meta":"DHMK19A2HN","avatar":"Member/Profile/NguyenThiQuynhNhuDHMK19A2HN.jpg","url":"Member/NguyenThiQuynhNhu_DHMK19A2HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThiQuynhNhu_DHMK19A2HN.html"},{"name":"Nguyễn Thuỳ Trang","meta":"DHMK18A1CL","avatar":"Member/Profile/NguyenThuyTrangDHMK18A1CL.jpg","url":"Member/NguyenThuyTrang_DHMK18A1CL.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThuyTrang_DHMK18A1CL.html"},{"name":"Phạm Linh Hương","meta":"DHKT17A5HN","avatar":"Member/Profile/PhamLinhHuongDHKT17A5HN.jpg","url":"Member/PhamLinhHuong_DHKT17A5HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/PhamLinhHuong_DHKT17A5HN.html"},{"name":"Phạm Thị Thảo Anh","meta":"DHMA19A2HN","avatar":"Member/Profile/PhamThiThaoAnhDHMA19A2HN.jpg","url":"Member/PhamThiThaoAnh_DHMA19A2HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/PhamThiThaoAnh_DHMA19A2HN.html"},{"name":"Quách Lê Bình","meta":"DHTN20A2HN","avatar":"Member/Profile/QuangLeBinhDHTN20A2HN.jpg","url":"Member/QuachLeBinh_DHTN20A2HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/QuachLeBinh_DHTN20A2HN.html"},{"name":"Thầy Giáp Văn Dương","meta":"","avatar":"Member/Teacher/ThayGiapVanDuong.jpg","url":"Member/ThayGiapVanDuong.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/ThayGiapVanDuong.html"},{"name":"Thầy Lê Mạnh Thắng","meta":"","avatar":"Member/Teacher/ThayLeManhThang.jpg","url":"Member/ThayLeManhThang.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/ThayLeManhThang.html"},{"name":"Thầy Phạm Văn Giảng","meta":"","avatar":"Member/Teacher/ThayPhamVanGiang.jpg","url":"Member/ThayPhamVanGiang.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/ThayPhamVanGiang.html"},{"name":"Tô Thu Trang","meta":"DHTN19A3HN","avatar":"Member/Profile/ToThuTrangDHTN19A3HN.jpg","url":"Member/ToThuTrang_DHTN19A3HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/ToThuTrang_DHTN19A3HN.html"},{"name":"Trần Biên Cương","meta":"DHTI20A1HN","avatar":"Member/Profile/TranBienCuongDHTI20A1HN.jpg","url":"Member/TranBienCuong_DHTI20A1HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/TranBienCuong_DHTI20A1HN.html"},{"name":"Trần Đặng Bình Minh","meta":"DHTI18A1CL","avatar":"Member/Profile/TranDangBinhMinhDHTI18A1CL.jpg","url":"Member/TranDangBinhMinh_DHTI18A1CL.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/TranDangBinhMinh_DHTI18A1CL.html"},{"name":"Trần Mạnh Dũng","meta":"DHMK18A2HN","avatar":"Member/Profile/TranManhDungDHMK18A2HN.jpg","url":"Member/TranManhDung_DHMK18A2HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/TranManhDung_DHMK18A2HN.html"},{"name":"Trần Thị Thu Hồng","meta":"DHQT13A3HN","avatar":"Member/Profile/TranThiThuHongDHQT13A3HN.jpg","url":"Member/TranThiThuHong_DHQT13A3HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/TranThiThuHong_DHQT13A3HN.html"},{"name":"Trần Văn Quang","meta":"DHTI18A1CL","avatar":"Member/Profile/TranVanQuangDHTI18A1CL.jpg","url":"Member/TranVanQuang_DHTI18A1CL.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/TranVanQuang_DHTI18A1CL.html"},{"name":"Trần Xuân Uyên","meta":"DHDL18A2HN","avatar":"Member/Profile/TranXuanUyenDHDL18A2HN.jpg","url":"Member/TranXuanUyen_DHDL18A2HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/TranXuanUyen_DHDL18A2HN.html"},{"name":"Vũ Mai Hoa (Vũ Thị Hoa)","meta":"DHDL18A1HN","avatar":"Member/Profile/VuMaiHoaDHDL18A1HN.jpg","url":"Member/VuMaiHoa_DHDL18A1HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/VuMaiHoa_DHDL18A1HN.html"},{"name":"Vũ Ngọc Huyền","meta":"DHQT19A1HN","avatar":"Member/Profile/VuNgocHuyenDHQT19A1HN.jpg","url":"Member/VuNgocHuyen_DHQT19A1HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/VuNgocHuyen_DHQT19A1HN.html"},{"name":"Vũ Xuân Nhật Minh","meta":"DHMK18A1HN","avatar":"Member/Profile/VuXuanNhatMinhDHMK18A1HN.jpg","url":"Member/VuXuanNhatMinh_DHMK18A1HN.html","trackUrl":"https://ytc-dev.github.io/young-training-club-wiki/Member/VuXuanNhatMinh_DHMK18A1HN.html"}];
+
+      const CANONICAL_BASE = 'https://ytc-dev.github.io/young-training-club-wiki';
+
+      const CONTEST_TRACKING_LIST = [
+        { name: 'RISING VOICE 2025 - The MC Talent Hunt', meta: 'MC - Giọng nói toàn trường', url: 'Contest/RisingVoice2025/RisingVoice2025.html' },
+        { name: 'Cuộc thi ONE-TAKE 2026', meta: 'Podcast & Phim ngắn', url: 'Contest/Podcast/OneTake.html' },
+        { name: 'Cuộc thi Rewrite Destiny 2025', meta: 'Podcast & Phim ngắn', url: 'Contest/Podcast/RewriteDestiny.html' },
+        { name: 'Cuộc thi Voice Your Mind 2025', meta: 'Podcast & Phim ngắn', url: 'Contest/Podcast/VoiceYourMind.html' },
+        { name: 'Cuộc thi YTC Podcast Challenge 2024', meta: 'Podcast & Phim ngắn', url: 'Contest/Podcast/YTCPodcastChallenge.html' },
+        { name: 'Cuộc thi Suy nghĩ trong tôi 2024', meta: 'Podcast & Phim ngắn', url: 'Contest/Podcast/SuyNghiTrongToi.html' },
+        { name: 'Nét đẹp ẩm thực Việt', meta: 'Podcast & Phim ngắn', url: 'Contest/Podcast/NetDepAmThucViet.html' },
+        { name: 'Rising Voice (Upcoming)', meta: 'MC - Giọng nói toàn trường', url: 'Contest/RisingVoice2025/Upcoming.html' }
+      ].map(item => ({ ...item, trackUrl: `${CANONICAL_BASE}/${item.url}` }));
+
+      const ARTICLE_TRACKING_LIST = [
+        { name: 'Trang chủ Young Training Club', meta: 'Trang chính', url: 'index.html' },
+        { name: 'Tham gia YTC - Tuyển thành viên Gen 15.1', meta: 'Tuyển thành viên', url: 'joinus.html' },
+        { name: 'Giới thiệu CLB Đào tạo Kỹ năng Trẻ (YTC)', meta: 'Giới thiệu', url: 'about.html' },
+        { name: 'Review YTC 2026 - Những khoảnh khắc đáng nhớ', meta: 'Tổng kết năm 2026', url: 'ReviewYTC2026.html' },
+        { name: 'Tổng quan về Young Training Club Wiki', meta: 'Hệ thống Wiki', url: 'wiki.html' },
+        { name: 'Nhật ký hoạt động YTC 2026', meta: 'Tin tức & Hoạt động', url: 'news.html' },
+        { name: 'Cuộc thi & Sự kiện YTC', meta: 'Cuộc thi & Sự kiện', url: 'contest_event.html' },
+        { name: 'Thành viên CLB Young Training Club', meta: 'Thành viên', url: 'member.html' },
+        { name: 'Thống kê số liệu Wiki', meta: 'Hệ thống Wiki', url: 'wiki-stats.html' }
+      ].map(item => ({ ...item, trackUrl: `${CANONICAL_BASE}/${item.url}` }));
+
+      const EVENT_TRACKING_LIST = [
+        { name: 'Góc Vàng Vinh Danh - Sinh viên UNETI Tiêu biểu', meta: '15–16/10/2026', url: 'GocVangVinhDanh.html', trackUrl: `${CANONICAL_BASE}/GocVangVinhDanh.html` },
+        { name: 'Nhật ký hoạt động & Chuỗi sự kiện YTC 2026', meta: 'Cập nhật thường xuyên', url: 'news.html', trackUrl: `${CANONICAL_BASE}/news.html` },
+        { name: 'Review YTC 2026 - Nhìn lại hành trình năm 2026', meta: 'Năm 2026', url: 'ReviewYTC2026.html', trackUrl: `${CANONICAL_BASE}/ReviewYTC2026.html` },
+        { name: 'Tổng hợp Cuộc thi & Sự kiện YTC', meta: 'Chuỗi sự kiện', url: 'contest_event.html', trackUrl: `${CANONICAL_BASE}/contest_event.html` },
+        { name: 'Tuyển thành viên Gen 15.1 "THE KEY IS YOU"', meta: 'Sự kiện tuyển quân', url: 'joinus.html', trackUrl: `${CANONICAL_BASE}/joinus.html` }
+      ];
+
+      // Snapshot dự phòng khi offline
+      const WIKI_STATS_DATA = {
+        launchDate: '2026-08-13',
+        totalViewsSnapshot: 285,
+        visitorsSnapshot: 0,
+        totalContent: 188,
+        rankings: {
+          profiles: [
+            { rank: 1, name: 'Tô Thu Trang', meta: 'DHTN19A3HN', views: 40, url: 'Member/ToThuTrang_DHTN19A3HN.html', avatar: 'Member/Profile/ToThuTrangDHTN19A3HN.jpg' },
+            { rank: 2, name: 'Nguyễn Minh Ánh', meta: 'DHQT19A1HN', views: 26, url: 'Member/NguyenMinhAnh_DHQT19A1HN.html', avatar: 'Member/Profile/NguyenMinhAnhDHQT19A1HN.jpg' },
+            { rank: 3, name: 'Nguyễn Hồng Thanh', meta: 'DHMK18A1HN', views: 21, url: 'Member/NguyenHongThanh_DHMK18A1HN.html', avatar: 'Member/Profile/NguyenHongThanhDHMK18A1HN.jpg' },
+            { rank: 4, name: 'Trần Biên Cương', meta: 'DHTI20A1HN', views: 18, url: 'Member/TranBienCuong_DHTI20A1HN.html', avatar: 'Member/Profile/TranBienCuongDHTI20A1HN.jpg' },
+            { rank: 5, name: 'Trần Đặng Bình Minh', meta: 'DHTI18A1CL', views: 18, url: 'Member/TranDangBinhMinh_DHTI18A1CL.html', avatar: 'Member/Profile/TranDangBinhMinhDHTI18A1CL.jpg' }
+          ],
+          contests: CONTEST_TRACKING_LIST.slice(0, 3).map((c, i) => ({ rank: i + 1, ...c, views: 0 })),
+          events: EVENT_TRACKING_LIST.slice(0, 5).map((e, i) => ({ rank: i + 1, ...e, views: 0 })),
+          articles: ARTICLE_TRACKING_LIST.slice(0, 5).map((a, i) => ({ rank: i + 1, ...a, views: 0 }))
+        }
+      };
+
+      const formatNum = n => new Intl.NumberFormat('vi-VN').format(n);
+
+      function getOperatingDays(launchIso) {
+        const [y, m, d] = launchIso.split('-').map(Number);
+        const launchUtc = Date.UTC(y, m - 1, d);
+        const nowParts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Ho_Chi_Minh',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(new Date()).split('-').map(Number);
+        const todayUtc = Date.UTC(nowParts[0], nowParts[1] - 1, nowParts[2]);
+        return Math.max(1, Math.floor((todayUtc - launchUtc) / 86400000));
+      }
+
+      document.getElementById('kpi-operating-days').textContent = `${formatNum(getOperatingDays(WIKI_STATS_DATA.launchDate))} ngày`;
+      document.getElementById('kpi-total-views').textContent = formatNum(WIKI_STATS_DATA.totalViewsSnapshot);
+      document.getElementById('kpi-visitors').textContent = formatNum(WIKI_STATS_DATA.visitorsSnapshot);
+      document.getElementById('kpi-total-content').textContent = formatNum(WIKI_STATS_DATA.totalContent);
+
+      function renderRankingTable(tbodyId, items, labels) {
+        const tbody = document.getElementById(tbodyId);
+        if (!tbody) return;
+        tbody.textContent = '';
+
+        for (const item of items) {
+          const tr = document.createElement('tr');
+
+          const th = document.createElement('th');
+          th.scope = 'row';
+          const badge = document.createElement('span');
+          badge.className = `rank-badge ${item.rank <= 3 ? `rank-badge--${item.rank}` : ''}`;
+          badge.textContent = `#${item.rank}`;
+          th.appendChild(badge);
+          tr.appendChild(th);
+
+          const tdName = document.createElement('td');
+          tdName.dataset.label = labels.name;
+          const link = document.createElement('a');
+          link.className = 'rank-item-link';
+          link.href = item.url;
+          if (item.avatar) {
+            const img = document.createElement('img');
+            img.className = 'rank-avatar';
+            img.src = item.avatar;
+            img.alt = item.name;
+            img.loading = 'lazy';
+            link.appendChild(img);
+          }
+          const spanText = document.createElement('span');
+          spanText.textContent = item.name;
+          link.appendChild(spanText);
+          tdName.appendChild(link);
+          tr.appendChild(tdName);
+
+          const tdMeta = document.createElement('td');
+          tdMeta.dataset.label = labels.meta;
+          const pill = document.createElement('span');
+          pill.className = 'rank-category-pill';
+          pill.textContent = item.meta;
+          tdMeta.appendChild(pill);
+          tr.appendChild(tdMeta);
+
+          const tdViews = document.createElement('td');
+          tdViews.dataset.label = 'Lượt xem';
+          const viewsSpan = document.createElement('span');
+          viewsSpan.className = 'rank-views';
+          viewsSpan.textContent = `${formatNum(item.views || 0)} lượt`;
+          tdViews.appendChild(viewsSpan);
+          tr.appendChild(tdViews);
+
+          const tdAction = document.createElement('td');
+          tdAction.dataset.label = 'Liên kết';
+          const actionLink = document.createElement('a');
+          actionLink.className = 'rank-action-link';
+          actionLink.href = item.url;
+          actionLink.textContent = 'Xem chi tiết →';
+          tdAction.appendChild(actionLink);
+          tr.appendChild(tdAction);
+
+          tbody.appendChild(tr);
+        }
+      }
+
+      renderRankingTable('tbody-profiles', WIKI_STATS_DATA.rankings.profiles, { name: 'Thành viên', meta: 'Lớp' });
+      renderRankingTable('tbody-contests', WIKI_STATS_DATA.rankings.contests, { name: 'Cuộc thi', meta: 'Chuyên mục' });
+      renderRankingTable('tbody-events', WIKI_STATS_DATA.rankings.events, { name: 'Sự kiện', meta: 'Thời gian' });
+      renderRankingTable('tbody-articles', WIKI_STATS_DATA.rankings.articles, { name: 'Bài viết', meta: 'Nhóm nội dung' });
+
+      async function fetchHitsReadOnly(trackUrl) {
+        try {
+          const res = await fetch(
+            `https://hitscounter.dev/api/history?url=${encodeURIComponent(trackUrl)}`,
+            { cache: 'no-store' }
+          );
+          if (!res.ok) return 0;
+          const data = await res.json();
+          const hits = Number(data.total_hits);
+          return Number.isFinite(hits) ? hits : 0;
+        } catch (_) {
+          return 0;
+        }
+      }
+
+      async function fetchGroupHits(list) {
+        const items = await Promise.all(
+          list.map(async item => ({ ...item, views: await fetchHitsReadOnly(item.trackUrl) }))
+        );
+        return items.sort((a, b) => b.views - a.views);
+      }
+
+      async function syncAllLiveStats() {
+        const [visitors, profiles, contests, articles, events] = await Promise.all([
+          fetchHitsReadOnly(`${CANONICAL_BASE}/?metric=unique_visitors`),
+          fetchGroupHits(PROFILE_TRACKING_LIST),
+          fetchGroupHits(CONTEST_TRACKING_LIST),
+          fetchGroupHits(ARTICLE_TRACKING_LIST),
+          fetchGroupHits(EVENT_TRACKING_LIST)
+        ]);
+
+        // Tránh cộng trùng các trang vừa nằm trong EVENT vừa nằm trong ARTICLE
+        const seenUrls = new Set();
+        let totalViews = 0;
+        for (const item of [...profiles, ...contests, ...articles, ...events]) {
+          if (seenUrls.has(item.trackUrl)) continue;
+          seenUrls.add(item.trackUrl);
+          totalViews += item.views;
+        }
+
+        document.getElementById('kpi-visitors').textContent = formatNum(visitors);
+        document.getElementById('kpi-total-views').textContent = formatNum(totalViews);
+
+        renderRankingTable('tbody-profiles', profiles.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Thành viên', meta: 'Lớp' });
+        renderRankingTable('tbody-contests', contests.slice(0, 3).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Cuộc thi', meta: 'Chuyên mục' });
+        renderRankingTable('tbody-events', events.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Sự kiện', meta: 'Thời gian' });
+        renderRankingTable('tbody-articles', articles.slice(0, 5).map((x, i) => ({ rank: i + 1, ...x })), { name: 'Bài viết', meta: 'Nhóm nội dung' });
+      }
+
+      syncAllLiveStats();
+
+      // Accessible Tabs + Arrow Navigation + hidden="until-found" sync
+      const tablist = document.querySelector('.ranking-tablist');
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function selectTab(selectedTab, moveFocus = false) {
+        tabs.forEach((tab, idx) => {
+          const isSelected = tab === selectedTab;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+
+          const panel = panels[idx];
+          if (panel) {
+            if (isSelected) {
+              panel.removeAttribute('hidden');
+              panel.tabIndex = 0;
+            } else {
+              panel.hidden = 'until-found';
+              panel.removeAttribute('tabindex');
+            }
+          }
+        });
+
+        selectedTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        if (moveFocus) selectedTab.focus();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectTab(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+
+          if (nextIdx !== null) {
+            e.preventDefault();
+            selectTab(tabs[nextIdx], true);
+          }
+        });
+      });
+
+      panels.forEach((panel, idx) => {
+        panel.addEventListener('beforematch', () => {
+          if (tabs[idx]) selectTab(tabs[idx], false);
+        });
+      });
+
+      // Nút mở hộp tìm kiếm nội bộ từ thông báo cập nhật
+      const searchBtn = document.getElementById('open-wiki-search-btn');
+      if (searchBtn) {
+        searchBtn.addEventListener('click', () => {
+          const trigger = document.querySelector('.global-search-trigger');
+          if (trigger) trigger.click();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

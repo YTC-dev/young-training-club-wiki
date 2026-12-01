@@ -64,6 +64,7 @@ const navHTML = `
         <button type="button" class="dropdown-toggle" aria-label="Mở menu Giới thiệu" aria-expanded="false"></button>
         <ul class="dropdown">
           <li><a href="${BASE}/wiki.html">Tổng quan về Wiki</a></li>
+          <li><a href="${BASE}/wiki-stats.html">Thống kê số liệu Wiki</a></li>
         </ul>
       </li>
       <li class="has-dropdown">
@@ -495,3 +496,51 @@ if (fadeInEls.length) {
   );
   fadeInEls.forEach(el => fadeInObserver.observe(el));
 }
+
+// ----- Auto Hitscounter Tracking (non-Member pages + Unique Visitors) -----
+(() => {
+  const isLocalEnv =
+    window.location.protocol === "file:" ||
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1";
+  if (isLocalEnv) return;
+
+  const CANONICAL_BASE = "https://ytc-dev.github.io/young-training-club-wiki";
+  const tz = "Asia/Ho_Chi_Minh";
+
+  const sendHit = targetUrl => {
+    const endpoint =
+      "https://hitscounter.dev/api/hit?url=" +
+      encodeURIComponent(targetUrl) +
+      "&output=json&tz=" +
+      encodeURIComponent(tz);
+    fetch(endpoint, { mode: "cors", cache: "no-store" }).catch(() => {});
+  };
+
+  // 1. Đếm người truy cập duy nhất (1 lần / trình duyệt)
+  const visitorKey = "ytc_wiki_unique_visitor_v1";
+  try {
+    if (!localStorage.getItem(visitorKey)) {
+      localStorage.setItem(visitorKey, "1");
+      sendHit(`${CANONICAL_BASE}/?metric=unique_visitors`);
+    }
+  } catch (_) {}
+
+  // 2. Đếm lượt xem từng trang (bỏ qua Member/* vì đã có profile-view-counter.js)
+  if (document.querySelector("[data-profile-view-counter]")) return;
+
+  let relPath = window.location.pathname || "/";
+  if (BASE && relPath.startsWith(BASE)) {
+    relPath = relPath.slice(BASE.length);
+  }
+  relPath = relPath.replace(/^\/+/, "");
+  if (!relPath) relPath = "index.html";
+
+  const pageSessionKey = "ytc_page_hit_seen_" + relPath;
+  try {
+    if (sessionStorage.getItem(pageSessionKey) === "1") return;
+    sessionStorage.setItem(pageSessionKey, "1");
+  } catch (_) {}
+
+  sendHit(`${CANONICAL_BASE}/${relPath}`);
+})();
