@@ -19,6 +19,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 DEFAULT_OUTPUT = Path("Asset/analytics-current.json")
 DEFAULT_LEGACY = Path("Asset/analytics-legacy.json")
@@ -30,6 +31,14 @@ def now_utc() -> datetime:
 
 def iso_hour(value: datetime) -> str:
     return value.astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def vietnam_yesterday_params() -> dict[str, str]:
+    vietnam_now = now_utc().astimezone(ZoneInfo("Asia/Ho_Chi_Minh"))
+    yesterday = (vietnam_now - timedelta(days=1)).date()
+    start_local = datetime(yesterday.year, yesterday.month, yesterday.day, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh"))
+    end_local = start_local + timedelta(days=1)
+    return {"start": iso_hour(start_local), "end": iso_hour(end_local)}
 
 
 def number(value, default=0):
@@ -148,6 +157,7 @@ def main() -> int:
         "start": iso_hour(start),
         "end": iso_hour(end),
     }
+    yesterday_params = vietnam_yesterday_params()
     hits_params = {
         "start": iso_hour(start),
         "end": iso_hour(end),
@@ -160,6 +170,7 @@ def main() -> int:
         # Validate the credential before requesting the larger statistics payloads.
         api_get(base, token, "/me")
         total_payload = api_get(base, token, "/stats/total", total_params)
+        yesterday_payload = api_get(base, token, "/stats/total", yesterday_params)
         hits_payload = api_get(base, token, "/stats/hits", hits_params)
     except RuntimeError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -170,7 +181,7 @@ def main() -> int:
         hits = []
 
     total_pageviews = sum(hit_pageviews(item) for item in hits if isinstance(item, dict))
-    total_visitors = number(total_payload.get("total"))
+    total_visitors = number(yesterday_payload.get("total"))
     event_items = [
         item for item in hits
         if isinstance(item, dict) and hit_path(item).startswith("/event/")
@@ -185,9 +196,16 @@ def main() -> int:
         "source": "goatcounter",
         "updatedAt": now_utc().astimezone().isoformat(timespec="seconds"),
         "period": {"from": start.date().isoformat(), "to": end.date().isoformat()},
+        "yesterday": {
+            "date": yesterday_params["start"][:10],
+            "from": yesterday_params["start"],
+            "to": yesterday_params["end"],
+        },
         "metrics": {
             "pageviews": total_pageviews,
             "visitors": total_visitors,
+            "visitorsYesterday": total_visitors,
+            "visitorsPeriod": number(total_payload.get("total")),
             "sourceTotal": total_payload.get("total"),
             "sourceTotalEvents": total_payload.get("total_events"),
         },
@@ -195,7 +213,7 @@ def main() -> int:
         "rankings": build_rankings(legacy, [item for item in hits if isinstance(item, dict)]),
         "notes": [
             "GoatCounter statistics for the configured date range.",
-            "Visitors are taken from GoatCounter total and must not be added to legacy visitors.",
+            "The visitors KPI is the GoatCounter total for the previous Vietnam calendar day.",
             "The API token is not stored in this file.",
         ],
     }
