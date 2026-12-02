@@ -1,0 +1,45 @@
+name: Update legacy analytics snapshot
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 00:15 UTC = 07:15 Asia/Ho_Chi_Minh
+    - cron: '15 0 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-legacy-analytics
+  cancel-in-progress: false
+
+jobs:
+  update-analytics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch and merge hitscounter history
+        run: >-
+          python migrate_hitscounter_to_legacy.py
+          --daily
+          --output Asset/analytics-legacy.json
+          --workers 2
+          --retries 2
+          --timeout 8
+          --delay 0.8
+          --no-backup
+
+      - name: Commit changed analytics snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Asset/analytics-legacy.json
+          git diff --cached --quiet || git commit -m "chore: update legacy analytics snapshot"
+          git push

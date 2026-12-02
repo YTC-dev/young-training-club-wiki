@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Fetch GoatCounter statistics and write Asset/analytics-current.json.
+
+Required environment variables:
+  GOATCOUNTER_SITE       Example: ytcwiki.goatcounter.com
+  GOATCOUNTER_API_TOKEN  API key from GoatCounter account -> API
+
+The token is never written to the output file.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+DEFAULT_OUTPUT = Path("Asset/analytics-current.json")
+DEFAULT_LEGACY = Path("Asset/analytics-legacy.json")
+
+
+def now_utc() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def iso_hour(value: datetime) -> str:
+    return value.astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def number(value, default=0):
+    try:
+        result = int(value)
+        return result if result >= 0 else default
+    except (TypeError, ValueError):
+        return default
+
+
+def api_get(base: str, token: str, path: str, params: dict[str, str | int] | None = None) -> dict:
+    query = urlencode(params or {})
+    url = f"{base.rstrip('/')}{path}" + (f"?{query}" if query else "")
+    request = Request(
+        url,
+        headers={
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {token}",
+            "User-Agent": "YTC-Wiki-GoatCounter-Sync/1.0",
+        },
+    )
+    try:
+        with urlopen(request, timeout=20) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+    except HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")[:500]
+        raise RuntimeError(f"GoatCounter API HTTP {exc.code}: {body}") from exc
+    except (URLError, TimeoutError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"GoatCounter API request failed: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise RuntimeError(f"Unexpected GoatCounter response for {path}")
+    return payload
+
+
+def relative_path(url: str) -> str:
+    value = url.split("?", 1)[0].split("#", 1)[0]
+    marker = "/young-training-club-wiki/"
+    if marker in value:
+        value = value.split(marker, 1)[1]
+    return "/" + value.lstrip("/")
+
+
+def hit_path(item: dict) -> str:
+    return str(item.get("path") or item.get("name") or "")
+
+
+def hit_pageviews(item: dict) -> int:
+    return number(
+        item.get("pageviews", item.get("views", item.get("count", item.get("total", 0))))
+    )
+
+
+def hit_visitors(item: dict) -> int:
+    return number(item.get("visitors", item.get("unique_visitors", 0)))
+
+
+def build_rankings(legacy: dict, hits: list[dict]) -> dict[str, list[dict]]:
+    by_path = {}
+    for item in hits:
+        path = hit_path(item)
+        if path:
+            by_path[path.rstrip("/")] = item
+
+    def map_group(group: str) -> list[dict]:
+        output = []
+        for item in legacy.get("rankings", {}).get(group, []):
+            url = item.get("url", "")
+            path = relative_path(url).rstrip("/")
+            stat = by_path.get(path, {})
+            output.append({
+                key: item[key]
+                for key in ("name", "meta", "url", "avatar", "trackUrl")
+                if key in item
+            })
+            output[-1]["views"] = hit_pageviews(stat)
+            output[-1]["visitors"] = hit_visitors(stat)
+        return sorted(output, key=lambda value: value.get("views", 0), reverse=True)
+
+    return {
+        "profiles": map_group("profiles"),
+        "contests": map_group("contests"),
+        "events": map_group("events"),
+        "articles": map_group("articles"),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--legacy", type=Path, default=DEFAULT_LEGACY)
+    parser.add_argument("--days", type=int, default=30, help="GoatCounter date range; default: 30")
+    args = parser.parse_args()
+
+    site = os.environ.get("GOATCOUNTER_SITE", "").strip()
+    token = os.environ.get("GOATCOUNTER_API_TOKEN", "").strip()
+    if not site or not token:
+        print("ERROR: set GOATCOUNTER_SITE and GOATCOUNTER_API_TOKEN", file=sys.stderr)
+        return 2
+    if args.days < 1 or args.days > 3650:
+        print("ERROR: --days must be between 1 and 3650", file=sys.stderr)
+        return 2
+    if not args.legacy.exists():
+        print(f"ERROR: legacy file not found: {args.legacy}", file=sys.stderr)
+        return 2
+
+    try:
+        legacy = json.loads(args.legacy.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"ERROR: cannot read legacy JSON: {exc}", file=sys.stderr)
+        return 2
+
+    end = now_utc()
+    start = end - timedelta(days=args.days)
+    total_params = {
+        "start": iso_hour(start),
+        "end": iso_hour(end),
+    }
+    hits_params = {
+        "start": iso_hour(start),
+        "end": iso_hour(end),
+        "limit": 500,
+        "path_by_name": "true",
+    }
+    base = f"https://{site}/api/v0"
+
+    try:
+        # Validate the credential before requesting the larger statistics payloads.
+        api_get(base, token, "/me")
+        total_payload = api_get(base, token, "/stats/total", total_params)
+        hits_payload = api_get(base, token, "/stats/hits", hits_params)
+    except RuntimeError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    hits = hits_payload.get("stats") or hits_payload.get("hits") or []
+    if not isinstance(hits, list):
+        hits = []
+
+    total_pageviews = sum(hit_pageviews(item) for item in hits if isinstance(item, dict))
+    total_visitors = number(total_payload.get("total"))
+    event_items = [
+        item for item in hits
+        if isinstance(item, dict) and hit_path(item).startswith("/event/")
+    ]
+    events = {}
+    for item in event_items:
+        name = hit_path(item).removeprefix("/event/") or "unknown"
+        events[name] = events.get(name, 0) + hit_pageviews(item)
+
+    document = {
+        "schemaVersion": 1,
+        "source": "goatcounter",
+        "updatedAt": now_utc().astimezone().isoformat(timespec="seconds"),
+        "period": {"from": start.date().isoformat(), "to": end.date().isoformat()},
+        "metrics": {
+            "pageviews": total_pageviews,
+            "visitors": total_visitors,
+            "sourceTotal": total_payload.get("total"),
+            "sourceTotalEvents": total_payload.get("total_events"),
+        },
+        "events": events,
+        "rankings": build_rankings(legacy, [item for item in hits if isinstance(item, dict)]),
+        "notes": [
+            "GoatCounter statistics for the configured date range.",
+            "Visitors are taken from GoatCounter total and must not be added to legacy visitors.",
+            "The API token is not stored in this file.",
+        ],
+    }
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = args.output.with_name(f".{args.output.name}.tmp")
+    temporary.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(args.output)
+    print(f"Wrote {args.output} ({len(hits)} paths, {total_pageviews} pageviews)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

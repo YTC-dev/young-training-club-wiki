@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "source": "hitscounter.dev",
+  "capturedAt": "2026-12-02T07:40:20+07:00",
+  "period": {
+    "from": "2026-08-13",
+    "to": "2026-12-02"
+  },
+  "metrics": {
+    "totalHits": 299,
+    "fetchedUniqueHits": 299,
+    "fetchComplete": true,
+    "uniqueVisitors": 3
+  },
+  "pages": {
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/ToThuTrang_DHTN19A3HN.html": 42,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenMinhAnh_DHQT19A1HN.html": 26,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenHongThanh_DHMK18A1HN.html": 21,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/TranDangBinhMinh_DHTI18A1CL.html": 19,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/TranBienCuong_DHTI20A1HN.html": 18,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/BuiQuangMinh_DHDT19A3HN.html": 16,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/LeThanhPhu_DHTN20A2HN.html?v=1": 15,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenHoaiAnh_DHMK18A2HN.html": 15,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/TranXuanUyen_DHDL18A2HN.html": 11,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/TranThiThuHong_DHQT13A3HN.html": 10,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/VuNgocHuyen_DHQT19A1HN.html": 9,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/LeThiPhuongAnh_DHKMT19A1HN.html": 7,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThanhLan_DHLQ17A1HN.html": 7,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThiQuynhNhu_DHMK19A2HN.html": 7,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/LeChiMinhThong_DHCK17A1CL.html": 6,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/DangThiPhuongLinh_DHTM19A1CL.html": 6,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/QuachLeBinh_DHTN20A2HN.html": 5,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/VuXuanNhatMinh_DHMK18A1HN.html": 5,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/ChuHuongLan_DHMK19A3HN.html": 4,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/HoangThiHaLinh_DHKT19A1HN.html": 4,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/LeHuyenDoanTrang_DHLQ18A3HN.html": 4,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/LuongThiThuTrang_DHQT16A5HN.html": 4,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenNgocTraMy_DHTN19A1CL.html": 4,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/PhamThiThaoAnh_DHMA19A2HN.html": 4,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/DoThaiDuy_DHDT19A3HN.html": 4,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThuyTrang_DHMK18A1CL.html": 3,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/TranManhDung_DHMK18A2HN.html": 2,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/DaoThiThuHang_DHMA19A3HN.html": 2,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/DangMyUyen_DHKT18A5HN.html": 2,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/CoNguyenThiThaoMai.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/DuongMinhDung_DHCK17A1CL.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/HoangThiHuyenTrang_DHKT17A6HN.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/LeQuocViet_DHTD18A1HN.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/LaiManhTu_DHMT17A2HN.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenNgocBinhMinh_DHKT18A2HN.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenPhuongAnh_DHTM18A2HN.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/PhamLinhHuong_DHKT17A5HN.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/ThayGiapVanDuong.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/ThayLeManhThang.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/ThayPhamVanGiang.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/TranVanQuang_DHTI18A1CL.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/VuMaiHoa_DHDL18A1HN.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/OneTake.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/RewriteDestiny.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/SuyNghiTrongToi.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/VoiceYourMind.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/YTCPodcastChallenge.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/NetDepAmThucViet.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Contest/RisingVoice2025/RisingVoice2025.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Contest/RisingVoice2025/Upcoming.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html": 6,
+    "https://ytc-dev.github.io/young-training-club-wiki/index.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/wiki.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/contest_event.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/about.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/news.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/ReviewYTC2026.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/joinus.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/member.html": 0
+  },
+  "rankings": {
+    "profiles": [
+      {
+        "name": "Tô Thu Trang",
+        "meta": "DHTN19A3HN",
+        "avatar": "Member/Profile/ToThuTrangDHTN19A3HN.jpg",
+        "url": "Member/ToThuTrang_DHTN19A3HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/ToThuTrang_DHTN19A3HN.html",
+        "views": 42,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nguyễn Minh Ánh",
+        "meta": "DHQT19A1HN",
+        "avatar": "Member/Profile/NguyenMinhAnhDHQT19A1HN.jpg",
+        "url": "Member/NguyenMinhAnh_DHQT19A1HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenMinhAnh_DHQT19A1HN.html",
+        "views": 26,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nguyễn Hồng Thanh",
+        "meta": "DHMK18A1HN",
+        "avatar": "Member/Profile/NguyenHongThanhDHMK18A1HN.jpg",
+        "url": "Member/NguyenHongThanh_DHMK18A1HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenHongThanh_DHMK18A1HN.html",
+        "views": 21,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Trần Đặng Bình Minh",
+        "meta": "DHTI18A1CL",
+        "avatar": "Member/Profile/TranDangBinhMinhDHTI18A1CL.jpg",
+        "url": "Member/TranDangBinhMinh_DHTI18A1CL.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/TranDangBinhMinh_DHTI18A1CL.html",
+        "views": 19,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Trần Biên Cương",
+        "meta": "DHTI20A1HN",
+        "avatar": "Member/Profile/TranBienCuongDHTI20A1HN.jpg",
+        "url": "Member/TranBienCuong_DHTI20A1HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/TranBienCuong_DHTI20A1HN.html",
+        "views": 18,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Bùi Quang Minh",
+        "meta": "DHDT19A3HN",
+        "avatar": "Member/Profile/BuiQuangMinhDHDT19A3HN.jpg",
+        "url": "Member/BuiQuangMinh_DHDT19A3HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/BuiQuangMinh_DHDT19A3HN.html",
+        "views": 16,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Lê Thanh Phú",
+        "meta": "DHTN20A2HN",
+        "avatar": "Member/Profile/LeThanhPhuDHTN20A2HN.jpg",
+        "url": "Member/LeThanhPhu_DHTN20A2HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/LeThanhPhu_DHTN20A2HN.html?v=1",
+        "views": 15,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nguyễn Hoài Anh",
+        "meta": "DHMK18A2HN",
+        "avatar": "Member/Profile/NguyenHoaiAnhDHMK18A2HN.jpg",
+        "url": "Member/NguyenHoaiAnh_DHMK18A2HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenHoaiAnh_DHMK18A2HN.html",
+        "views": 15,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Trần Xuân Uyên",
+        "meta": "DHDL18A2HN",
+        "avatar": "Member/Profile/TranXuanUyenDHDL18A2HN.jpg",
+        "url": "Member/TranXuanUyen_DHDL18A2HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/TranXuanUyen_DHDL18A2HN.html",
+        "views": 11,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Trần Thị Thu Hồng",
+        "meta": "DHQT13A3HN",
+        "avatar": "Member/Profile/TranThiThuHongDHQT13A3HN.jpg",
+        "url": "Member/TranThiThuHong_DHQT13A3HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/TranThiThuHong_DHQT13A3HN.html",
+        "views": 10,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Vũ Ngọc Huyền",
+        "meta": "DHQT19A1HN",
+        "avatar": "Member/Profile/VuNgocHuyenDHQT19A1HN.jpg",
+        "url": "Member/VuNgocHuyen_DHQT19A1HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/VuNgocHuyen_DHQT19A1HN.html",
+        "views": 9,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Lê Thị Phương Anh",
+        "meta": "DHKMT19A1HN",
+        "avatar": "Member/Profile/LeThiPhuongAnhDHKMT19A1HN.jpg",
+        "url": "Member/LeThiPhuongAnh_DHKMT19A1HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/LeThiPhuongAnh_DHKMT19A1HN.html",
+        "views": 7,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nguyễn Thanh Lan",
+        "meta": "DHLQ17A1HN",
+        "avatar": "Member/Profile/NguyenThanhLanDHLQ17A1HN.jpg",
+        "url": "Member/NguyenThanhLan_DHLQ17A1HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThanhLan_DHLQ17A1HN.html",
+        "views": 7,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nguyễn Thị Quỳnh Như",
+        "meta": "DHMK19A2HN",
+        "avatar": "Member/Profile/NguyenThiQuynhNhuDHMK19A2HN.jpg",
+        "url": "Member/NguyenThiQuynhNhu_DHMK19A2HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThiQuynhNhu_DHMK19A2HN.html",
+        "views": 7,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Lê Chí Minh Thông",
+        "meta": "DHCK17A1CL",
+        "avatar": "Member/Profile/LeChiMinhThongDHCK17A1CL.jpg",
+        "url": "Member/LeChiMinhThong_DHCK17A1CL.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/LeChiMinhThong_DHCK17A1CL.html",
+        "views": 6,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Đặng Thị Phương Linh",
+        "meta": "DHTM19A1CL",
+        "avatar": "Member/Profile/DangThiPhuongLinhDHTM19A1CL.jpg",
+        "url": "Member/DangThiPhuongLinh_DHTM19A1CL.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/DangThiPhuongLinh_DHTM19A1CL.html",
+        "views": 6,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Quách Lê Bình",
+        "meta": "DHTN20A2HN",
+        "avatar": "Member/Profile/QuangLeBinhDHTN20A2HN.jpg",
+        "url": "Member/QuachLeBinh_DHTN20A2HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/QuachLeBinh_DHTN20A2HN.html",
+        "views": 5,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Vũ Xuân Nhật Minh",
+        "meta": "DHMK18A1HN",
+        "avatar": "Member/Profile/VuXuanNhatMinhDHMK18A1HN.jpg",
+        "url": "Member/VuXuanNhatMinh_DHMK18A1HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/VuXuanNhatMinh_DHMK18A1HN.html",
+        "views": 5,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Chu Hương Lan",
+        "meta": "DHMK19A3HN",
+        "avatar": "Member/Profile/ChuHuongLanDHMK19A3HN.jpg",
+        "url": "Member/ChuHuongLan_DHMK19A3HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/ChuHuongLan_DHMK19A3HN.html",
+        "views": 4,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Hoàng Thị Hoàng Linh",
+        "meta": "DHKT19A1HN",
+        "avatar": "Member/Profile/HoangThiHaLinhDHKT19A1HN.jpg",
+        "url": "Member/HoangThiHaLinh_DHKT19A1HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/HoangThiHaLinh_DHKT19A1HN.html",
+        "views": 4,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Lê Huyền Đoan Trang",
+        "meta": "DHLQ18A3HN",
+        "avatar": "Member/Profile/LeHuyenDoanTrangDHLQ18A3HN.jpg",
+        "url": "Member/LeHuyenDoanTrang_DHLQ18A3HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/LeHuyenDoanTrang_DHLQ18A3HN.html",
+        "views": 4,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Lương Thị Thu Trang",
+        "meta": "",
+        "avatar": "Member/Profile/LuongThiThuTrangDHQT16A5HN.jpg",
+        "url": "Member/LuongThiThuTrang_DHQT16A5HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/LuongThiThuTrang_DHQT16A5HN.html",
+        "views": 4,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nguyễn Ngọc Trà My",
+        "meta": "DHTN19A1CL",
+        "avatar": "Member/Profile/NguyenNgocTraMyDHTN19A1CL.jpg",
+        "url": "Member/NguyenNgocTraMy_DHTN19A1CL.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenNgocTraMy_DHTN19A1CL.html",
+        "views": 4,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Phạm Thị Thảo Anh",
+        "meta": "DHMA19A2HN",
+        "avatar": "Member/Profile/PhamThiThaoAnhDHMA19A2HN.jpg",
+        "url": "Member/PhamThiThaoAnh_DHMA19A2HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/PhamThiThaoAnh_DHMA19A2HN.html",
+        "views": 4,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Đỗ Thái Duy",
+        "meta": "DHDT19A3HN",
+        "avatar": "Member/Profile/DoThaiDuyDHDT19A3HN.jpg",
+        "url": "Member/DoThaiDuy_DHDT19A3HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/DoThaiDuy_DHDT19A3HN.html",
+        "views": 4,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nguyễn Thuỳ Trang",
+        "meta": "DHMK18A1CL",
+        "avatar": "Member/Profile/NguyenThuyTrangDHMK18A1CL.jpg",
+        "url": "Member/NguyenThuyTrang_DHMK18A1CL.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThuyTrang_DHMK18A1CL.html",
+        "views": 3,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Trần Mạnh Dũng",
+        "meta": "DHMK18A2HN",
+        "avatar": "Member/Profile/TranManhDungDHMK18A2HN.jpg",
+        "url": "Member/TranManhDung_DHMK18A2HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/TranManhDung_DHMK18A2HN.html",
+        "views": 2,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Đào Thị Thu Hằng",
+        "meta": "DHMA19A3HN",
+        "avatar": "Member/Profile/DaoThiThuHangDHMA19A3HN.jpg",
+        "url": "Member/DaoThiThuHang_DHMA19A3HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/DaoThiThuHang_DHMA19A3HN.html",
+        "views": 2,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Đặng Mỹ Uyên",
+        "meta": "DHKT18A5HN",
+        "avatar": "Member/Profile/DangMyUyenDHKT18A5HN.jpg",
+        "url": "Member/DangMyUyen_DHKT18A5HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/DangMyUyen_DHKT18A5HN.html",
+        "views": 2,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Cô Nguyễn Thị Thảo Mai",
+        "meta": "",
+        "avatar": "Member/Teacher/CoNguyenThiThaoMai.jpg",
+        "url": "Member/CoNguyenThiThaoMai.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/CoNguyenThiThaoMai.html",
+        "views": 1,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Dương Minh Dũng",
+        "meta": "DHCK17A1CL",
+        "avatar": "Member/Profile/DuongMinhDungDHCK17A1CL.jpg",
+        "url": "Member/DuongMinhDung_DHCK17A1CL.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/DuongMinhDung_DHCK17A1CL.html",
+        "views": 1,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Hoàng Thị Huyền Trang",
+        "meta": "DHKT17A6HN",
+        "avatar": "Member/Profile/HoangThiHuyenTrangDHKT17A6HN.jpg",
+        "url": "Member/HoangThiHuyenTrang_DHKT17A6HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/HoangThiHuyenTrang_DHKT17A6HN.html",
+        "views": 1,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Lê Quốc Việt",
+        "meta": "DHTD18A1HN",
+        "avatar": "Member/Profile/LeQuocVietDHTD18A1HN.jpg",
+        "url": "Member/LeQuocViet_DHTD18A1HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/LeQuocViet_DHTD18A1HN.html",
+        "views": 1,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Lại Mạnh Tú",
+        "meta": "DHMT17A2HN",
+        "avatar": "Member/Profile/LaiManhTuDHMT17A2HN.jpg",
+        "url": "Member/LaiManhTu_DHMT17A2HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/LaiManhTu_DHMT17A2HN.html",
+        "views": 1,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nguyễn Ngọc Bình Minh",
+        "meta": "DHKT18A2HN",
+        "avatar": "Member/Profile/NguyenNgocBinhMinhDHKT18A2HN.jpg",
+        "url": "Member/NguyenNgocBinhMinh_DHKT18A2HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenNgocBinhMinh_DHKT18A2HN.html",
+        "views": 1,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nguyễn Phương Anh",
+        "meta": "DHTM18A2HN",
+        "avatar": "Member/Profile/NguyenPhuongAnhDHTM18A2HN.jpg",
+        "url": "Member/NguyenPhuongAnh_DHTM18A2HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenPhuongAnh_DHTM18A2HN.html",
+        "views": 1,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Phạm Linh Hương",
+        "meta": "DHKT17A5HN",
+        "avatar": "Member/Profile/PhamLinhHuongDHKT17A5HN.jpg",
+        "url": "Member/PhamLinhHuong_DHKT17A5HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/PhamLinhHuong_DHKT17A5HN.html",
+        "views": 1,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Thầy Giáp Văn Dương",
+        "meta": "",
+        "avatar": "Member/Teacher/ThayGiapVanDuong.jpg",
+        "url": "Member/ThayGiapVanDuong.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/ThayGiapVanDuong.html",
+        "views": 1,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Thầy Lê Mạnh Thắng",
+        "meta": "",
+        "avatar": "Member/Teacher/ThayLeManhThang.jpg",
+        "url": "Member/ThayLeManhThang.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/ThayLeManhThang.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Thầy Phạm Văn Giảng",
+        "meta": "",
+        "avatar": "Member/Teacher/ThayPhamVanGiang.jpg",
+        "url": "Member/ThayPhamVanGiang.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/ThayPhamVanGiang.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Trần Văn Quang",
+        "meta": "DHTI18A1CL",
+        "avatar": "Member/Profile/TranVanQuangDHTI18A1CL.jpg",
+        "url": "Member/TranVanQuang_DHTI18A1CL.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/TranVanQuang_DHTI18A1CL.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Vũ Mai Hoa (Vũ Thị Hoa)",
+        "meta": "DHDL18A1HN",
+        "avatar": "Member/Profile/VuMaiHoaDHDL18A1HN.jpg",
+        "url": "Member/VuMaiHoa_DHDL18A1HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/VuMaiHoa_DHDL18A1HN.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      }
+    ],
+    "contests": [
+      {
+        "name": "Cuộc thi ONE-TAKE 2026",
+        "meta": "Podcast & Phim ngắn",
+        "url": "Contest/Podcast/OneTake.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/OneTake.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Cuộc thi Rewrite Destiny 2025",
+        "meta": "Podcast & Phim ngắn",
+        "url": "Contest/Podcast/RewriteDestiny.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/RewriteDestiny.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Cuộc thi Suy nghĩ trong tôi 2024",
+        "meta": "Podcast & Phim ngắn",
+        "url": "Contest/Podcast/SuyNghiTrongToi.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/SuyNghiTrongToi.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Cuộc thi Voice Your Mind 2025",
+        "meta": "Podcast & Phim ngắn",
+        "url": "Contest/Podcast/VoiceYourMind.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/VoiceYourMind.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Cuộc thi YTC Podcast Challenge 2024",
+        "meta": "Podcast & Phim ngắn",
+        "url": "Contest/Podcast/YTCPodcastChallenge.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/YTCPodcastChallenge.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nét đẹp ẩm thực Việt",
+        "meta": "Podcast & Phim ngắn",
+        "url": "Contest/Podcast/NetDepAmThucViet.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/NetDepAmThucViet.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "RISING VOICE 2025 - The MC Talent Hunt",
+        "meta": "MC - Giọng nói toàn trường",
+        "url": "Contest/RisingVoice2025/RisingVoice2025.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Contest/RisingVoice2025/RisingVoice2025.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Rising Voice (Upcoming)",
+        "meta": "MC - Giọng nói toàn trường",
+        "url": "Contest/RisingVoice2025/Upcoming.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Contest/RisingVoice2025/Upcoming.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      }
+    ],
+    "articles": [
+      {
+        "name": "Thống kê số liệu Wiki",
+        "meta": "Hệ thống Wiki",
+        "url": "wiki-stats.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html",
+        "views": 6,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Trang chủ Young Training Club",
+        "meta": "Trang chính",
+        "url": "index.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/index.html",
+        "views": 1,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Tổng quan về Young Training Club Wiki",
+        "meta": "Hệ thống Wiki",
+        "url": "wiki.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki.html",
+        "views": 1,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Cuộc thi & Sự kiện YTC",
+        "meta": "Cuộc thi & Sự kiện",
+        "url": "contest_event.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/contest_event.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Giới thiệu CLB Đào tạo Kỹ năng Trẻ (YTC)",
+        "meta": "Giới thiệu",
+        "url": "about.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/about.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nhật ký hoạt động YTC 2026",
+        "meta": "Tin tức & Hoạt động",
+        "url": "news.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/news.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Review YTC 2026 - Những khoảnh khắc đáng nhớ",
+        "meta": "Tổng kết năm 2026",
+        "url": "ReviewYTC2026.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/ReviewYTC2026.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Tham gia YTC - Tuyển thành viên Gen 15.1",
+        "meta": "Tuyển thành viên",
+        "url": "joinus.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/joinus.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Thành viên CLB Young Training Club",
+        "meta": "Thành viên",
+        "url": "member.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/member.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      }
+    ],
+    "events": []
+  },
+  "migration": {
+    "htmlSource": "wiki-stats.html",
+    "trackedItems": 59,
+    "uniqueTrackedUrls": 59,
+    "fetchLive": true,
+    "failedRequests": [],
+    "visitorRequestError": null,
+    "compatibilityWarnings": [
+      "events: found 0 item(s), expected at least 1; check the JavaScript list name/format in wiki-stats.html"
+    ]
+  },
+  "legacySnapshotFromHtml": {
+    "launchDate": "2026-08-13",
+    "totalViewsSnapshot": 285,
+    "visitorsSnapshot": 0,
+    "totalContent": 188,
+    "rankings": {
+      "profiles": []
+    }
+  },
+  "notes": [
+    "Historical snapshot migrated from hitscounter.dev.",
+    "Do not add these values to GoatCounter visitors; the measurement methods differ.",
+    "A null views value means the live history request failed or was not fetched."
+  ],
+  "dailyHistory": [
+    {
+      "date": "2026-12-02",
+      "capturedAt": "2026-12-02T07:40:20+07:00",
+      "totalHits": 299,
+      "fetchedUniqueHits": 299,
+      "uniqueVisitors": 3,
+      "fetchComplete": true,
+      "failedRequests": 0
+    }
+  ]
+}
