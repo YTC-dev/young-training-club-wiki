@@ -1666,7 +1666,46 @@
         }
       }
 
-      loadStaticAnalytics();
+      async function loadLivePageViews() {
+        const apiBase = String(window.YTC_PAGE_VIEWS_API_BASE_URL || '').replace(/\/+$/, '');
+        if (!apiBase) return;
+        try {
+          const [summaryResponse, topResponse] = await Promise.all([
+            fetch(`${apiBase}/api/page-views?all=1`, { cache: 'no-store' }),
+            fetch(`${apiBase}/api/page-views?top=200`, { cache: 'no-store' })
+          ]);
+          if (!summaryResponse.ok || !topResponse.ok) throw new Error('Page views API unavailable');
+          const summary = await summaryResponse.json();
+          const topPayload = await topResponse.json();
+          const viewsByPage = new Map(
+            (Array.isArray(topPayload.views) ? topPayload.views : [])
+              .map(item => [normalisePath(item.page), Number(item.hits) || 0])
+          );
+          const liveTotal = Number(summary.total_hits);
+          if (Number.isFinite(liveTotal) && liveTotal >= 0) {
+            document.getElementById('kpi-total-views').textContent = formatNum(liveTotal);
+            document.getElementById('kpi-views-sub').textContent = 'Live từ collection page_views trên MongoDB Atlas';
+          }
+
+          const groups = ['profiles', 'contests', 'events', 'articles'];
+          for (const group of groups) {
+            const source = Array.isArray(WIKI_STATS_DATA.rankings[group]) ? WIKI_STATS_DATA.rankings[group] : [];
+            const ranked = source
+              .map(item => ({ ...item, views: viewsByPage.get(normalisePath(item.url)) || 0 }))
+              .sort((a, b) => b.views - a.views || String(a.name).localeCompare(String(b.name), 'vi'))
+              .map((item, index) => ({ ...item, rank: index + 1 }));
+            const limit = group === 'contests' ? 3 : 5;
+            renderRankingTable(`tbody-${group}`, ranked.slice(0, limit), {
+              name: group === 'profiles' ? 'Thành viên' : group === 'contests' ? 'Cuộc thi' : group === 'events' ? 'Sự kiện' : 'Bài viết',
+              meta: group === 'profiles' ? 'Lớp' : group === 'contests' ? 'Chuyên mục' : group === 'events' ? 'Thời gian' : 'Nhóm nội dung'
+            });
+          }
+        } catch (_) {
+          // Giữ dữ liệu snapshot/static nếu API chưa được cấu hình hoặc tạm thời lỗi.
+        }
+      }
+
+      loadStaticAnalytics().then(loadLivePageViews);
 
       // Accessible Tabs + Arrow Navigation + hidden="until-found" sync
       const tablist = document.querySelector('.ranking-tablist');

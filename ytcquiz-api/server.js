@@ -4,12 +4,45 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const { rateLimit } = require('express-rate-limit');
+const { createClient } = require('redis');
+const promClient = require('prom-client');
 const GameResult = require('./models/GameResult');
 const PlayerProgress = require('./models/PlayerProgress');
+const createPageViewModel = require('./models/PageView');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
+const API_RATE_LIMIT = Number(process.env.API_RATE_LIMIT) > 0 ? Number(process.env.API_RATE_LIMIT) : 120;
+const PAGE_VIEWS_FLUSH_INTERVAL_MS = Number(process.env.PAGE_VIEWS_FLUSH_INTERVAL_MS) > 0 ? Number(process.env.PAGE_VIEWS_FLUSH_INTERVAL_MS) : 5000;
 const allowedOrigins = (process.env.CORS_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+const pageViewsConnection = mongoose.createConnection();
+const PageView = createPageViewModel(pageViewsConnection);
+const redisClient = process.env.REDIS_URL ? createClient({ url: process.env.REDIS_URL }) : null;
+let redisReady = false;
+promClient.collectDefaultMetrics({ prefix: 'ytc_' });
+const httpRequestsTotal = new promClient.Counter({
+  name: 'ytc_http_requests_total',
+  help: 'Total number of HTTP requests handled by the API.',
+  labelNames: ['method', 'status_code']
+});
+const httpRequestDuration = new promClient.Histogram({
+  name: 'ytc_http_request_duration_seconds',
+  help: 'HTTP request duration in seconds.',
+  labelNames: ['method', 'status_code'],
+  buckets: [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2, 5]
+});
+const redisReadyGauge = new promClient.Gauge({
+  name: 'ytc_redis_ready',
+  help: 'Whether the Redis page-view buffer is connected (1 or 0).'
+});
+const pageViewFlushesTotal = new promClient.Counter({
+  name: 'ytc_pageview_flushes_total',
+  help: 'Number of page-view batches flushed from Redis to MongoDB.'
+});
+redisReadyGauge.set(0);
+const REDIS_COUNTER_KEY = 'ytc:pageviews:v1:counters';
+const REDIS_DIRTY_KEY = 'ytc:pageviews:v1:dirty';
+const REDIS_LAST_VIEWED_KEY = 'ytc:pageviews:v1:last-viewed';
 
 app.disable('x-powered-by');
 app.use(helmet());
@@ -19,9 +52,163 @@ app.use(cors({ origin(origin, callback) {
   return callback(new Error('Origin is not allowed by CORS'));
 } }));
 app.use(express.json({ limit: '16kb' }));
-app.use('/api/', rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false }));
+app.use('/api/', rateLimit({ windowMs: 60 * 1000, limit: API_RATE_LIMIT, standardHeaders: 'draft-7', legacyHeaders: false }));
 
-app.get('/health', (_req, res) => res.json({ ok: true, database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected' }));
+app.use((req, res, next) => {
+  if (req.path === '/metrics') return next();
+  const startedAt = process.hrtime.bigint();
+  res.on('finish', () => {
+    const statusCode = String(res.statusCode);
+    const labels = { method: req.method, status_code: statusCode };
+    httpRequestsTotal.inc(labels);
+    httpRequestDuration.observe(labels, Number(process.hrtime.bigint() - startedAt) / 1e9);
+  });
+  return next();
+});
+
+app.get('/health', (_req, res) => {
+  const database = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected';
+  const pageViewsDatabase = pageViewsConnection.readyState === 1 ? 'connected' : 'disconnected';
+  const redis = redisReady ? 'connected' : 'disabled-or-disconnected';
+  const ok = database === 'connected' && pageViewsDatabase === 'connected' && (!redisClient || redis === 'connected');
+  return res.status(ok ? 200 : 503).json({ ok, database, pageViewsDatabase, redis });
+});
+app.get('/metrics', async (_req, res, next) => {
+  try {
+    res.set('Content-Type', promClient.register.contentType);
+    return res.end(await promClient.register.metrics());
+  } catch (error) { return next(error); }
+});
+
+function normalizePage(value) {
+  const page = String(value || '').trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  if (!page || page.length > 240 || page.includes('..') || !/^[A-Za-z0-9._~%/?=&-]+$/.test(page)) return null;
+  return page;
+}
+
+async function getPendingCounters() {
+  if (!redisReady) return new Map();
+  const counters = await redisClient.hGetAll(REDIS_COUNTER_KEY);
+  return new Map(Object.entries(counters).map(([page, hits]) => [page, Number(hits) || 0]));
+}
+
+async function incrementPageView(page) {
+  if (!redisReady) {
+    const view = await PageView.findOneAndUpdate(
+      { page },
+      { $inc: { hits: 1 }, $set: { lastViewedAt: new Date() }, $setOnInsert: { page } },
+      { upsert: true, new: true, setDefaultsOnInsert: true, lean: true }
+    );
+    return { total: view.hits, buffered: false };
+  }
+
+  try {
+    await redisClient.multi()
+      .hIncrBy(REDIS_COUNTER_KEY, page, 1)
+      .sAdd(REDIS_DIRTY_KEY, page)
+      .hSet(REDIS_LAST_VIEWED_KEY, page, String(Date.now()))
+      .exec();
+  } catch (error) {
+    redisReady = false;
+    console.error('Redis page views write lỗi; fallback MongoDB:', error.message);
+    const view = await PageView.findOneAndUpdate(
+      { page },
+      { $inc: { hits: 1 }, $set: { lastViewedAt: new Date() }, $setOnInsert: { page } },
+      { upsert: true, new: true, setDefaultsOnInsert: true, lean: true }
+    );
+    return { total: view.hits, buffered: false };
+  }
+
+  try {
+    const [persisted, pending] = await Promise.all([
+      PageView.findOne({ page }, { _id: 0, hits: 1 }).lean(),
+      redisClient.hGet(REDIS_COUNTER_KEY, page)
+    ]);
+    return { total: (persisted ? Number(persisted.hits) : 0) + (Number(pending) || 0), buffered: true };
+  } catch (error) {
+    console.error('Redis page views read lỗi sau khi đã buffer hit:', error.message);
+    return { total: null, buffered: true };
+  }
+}
+
+const TAKE_COUNTER_SCRIPT = `
+  local value = redis.call('HGET', KEYS[1], ARGV[1]) or '0'
+  local lastViewed = redis.call('HGET', KEYS[3], ARGV[1]) or ''
+  redis.call('HDEL', KEYS[1], ARGV[1])
+  redis.call('HDEL', KEYS[3], ARGV[1])
+  redis.call('SREM', KEYS[2], ARGV[1])
+  return { value, lastViewed }
+`;
+
+async function flushPageViewCounters() {
+  if (!redisReady) return;
+  const pages = await redisClient.sMembers(REDIS_DIRTY_KEY);
+  for (const page of pages) {
+    const result = await redisClient.eval(TAKE_COUNTER_SCRIPT, {
+      keys: [REDIS_COUNTER_KEY, REDIS_DIRTY_KEY, REDIS_LAST_VIEWED_KEY],
+      arguments: [page]
+    });
+    const delta = Number(result && result[0]) || 0;
+    if (!delta) continue;
+    try {
+      await PageView.findOneAndUpdate(
+        { page },
+        { $inc: { hits: delta }, $set: { lastViewedAt: result[1] ? new Date(Number(result[1])) : new Date() }, $setOnInsert: { page } },
+        { upsert: true, new: true, setDefaultsOnInsert: true }
+      );
+    } catch (error) {
+      await redisClient.multi()
+        .hIncrBy(REDIS_COUNTER_KEY, page, delta)
+        .sAdd(REDIS_DIRTY_KEY, page)
+        .hSet(REDIS_LAST_VIEWED_KEY, page, result[1] || String(Date.now()))
+        .exec();
+      throw error;
+    }
+    pageViewFlushesTotal.inc();
+  }
+}
+
+// Page views use a separate Atlas database/connection from quiz data.
+app.post('/api/page-views', async (req, res, next) => {
+  try {
+    const page = normalizePage(req.body && req.body.page);
+    if (!page) return res.status(400).json({ error: 'page không hợp lệ.' });
+    const result = await incrementPageView(page);
+    return res.status(201).json({ ok: true, page, total_hits: result.total, buffered: result.buffered });
+  } catch (error) { return next(error); }
+});
+
+app.get('/api/page-views', async (req, res, next) => {
+  try {
+    if (req.query.all === '1') {
+      const [summary] = await PageView.aggregate([{ $group: { _id: null, total_hits: { $sum: '$hits' } } }]);
+      const pending = await getPendingCounters();
+      const pendingTotal = Array.from(pending.values()).reduce((total, value) => total + value, 0);
+      return res.json({ total_hits: (summary ? summary.total_hits : 0) + pendingTotal, buffered: redisReady });
+    }
+    if (req.query.top) {
+      const limit = Math.min(Math.max(parseInt(req.query.top, 10) || 50, 1), 200);
+      const views = await PageView.find({}, { _id: 0, page: 1, hits: 1, lastViewedAt: 1 })
+        .sort({ hits: -1, lastViewedAt: -1, page: 1 })
+        .limit(Math.max(limit, redisReady ? limit * 2 : limit))
+        .lean();
+      const pending = await getPendingCounters();
+      const pendingTimes = redisReady ? await redisClient.hGetAll(REDIS_LAST_VIEWED_KEY) : {};
+      const merged = new Map(views.map(view => [view.page, { ...view, hits: Number(view.hits) || 0 }]));
+      for (const [page, delta] of pending) {
+        const existing = merged.get(page) || { page, hits: 0, lastViewedAt: null };
+        merged.set(page, { ...existing, hits: existing.hits + delta, lastViewedAt: pendingTimes[page] ? new Date(Number(pendingTimes[page])) : existing.lastViewedAt });
+      }
+      return res.json({ views: Array.from(merged.values()).sort((a, b) => b.hits - a.hits || String(a.page).localeCompare(String(b.page))).slice(0, limit), buffered: redisReady });
+    }
+    const page = normalizePage(req.query.page);
+    if (!page) return res.status(400).json({ error: 'page không hợp lệ.' });
+    const view = await PageView.findOne({ page }, { _id: 0, page: 1, hits: 1, lastViewedAt: 1 }).lean();
+    const pending = redisReady ? Number(await redisClient.hGet(REDIS_COUNTER_KEY, page)) || 0 : 0;
+    const pendingLastViewed = redisReady ? await redisClient.hGet(REDIS_LAST_VIEWED_KEY, page) : null;
+    return res.json({ page, total_hits: (view ? view.hits : 0) + pending, lastViewedAt: pendingLastViewed ? new Date(Number(pendingLastViewed)) : (view ? view.lastViewedAt : null), buffered: redisReady });
+  } catch (error) { return next(error); }
+});
 
 // Store only explicitly allowed fields; never accept MongoDB operators or arbitrary documents.
 app.post('/api/results', async (req, res, next) => {
@@ -163,10 +350,29 @@ app.use((err, _req, res, _next) => {
 
 async function start() {
   if (!process.env.MONGO_URI) throw new Error('Thiếu MONGO_URI trong file .env');
+  if (!process.env.PAGE_VIEWS_MONGO_URI) throw new Error('Thiếu PAGE_VIEWS_MONGO_URI trong file .env (database page views riêng)');
   try {
     await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 10000 });
-    console.log('Đã kết nối MongoDB Atlas');
-    app.listen(PORT, () => console.log(`YTC Quiz API chạy tại http://localhost:${PORT}`));
+    await pageViewsConnection.openUri(process.env.PAGE_VIEWS_MONGO_URI, { serverSelectionTimeoutMS: 10000 });
+    await PageView.createIndexes();
+    if (redisClient) {
+      redisClient.on('ready', () => { redisReady = true; redisReadyGauge.set(1); console.log('Đã kết nối Redis page views'); });
+      redisClient.on('end', () => { redisReady = false; redisReadyGauge.set(0); console.warn('Redis page views đã ngắt kết nối; fallback MongoDB trực tiếp'); });
+      redisClient.on('error', error => { redisReady = false; redisReadyGauge.set(0); console.error('Redis page views:', error.message); });
+      try {
+        await redisClient.connect();
+      } catch (error) {
+        redisReady = false;
+        redisReadyGauge.set(0);
+        console.warn('Không kết nối được Redis; page views fallback MongoDB trực tiếp:', error.message);
+      }
+    }
+    if (redisClient) {
+      const flushTimer = setInterval(() => flushPageViewCounters().catch(error => console.error('Flush page views thất bại:', error.message)), PAGE_VIEWS_FLUSH_INTERVAL_MS);
+      flushTimer.unref();
+    }
+    console.log(`Đã kết nối MongoDB Atlas; page views cache: ${redisReady ? 'Redis' : 'MongoDB trực tiếp'}`);
+    app.listen(PORT, '0.0.0.0', () => console.log(`YTC Quiz API chạy tại http://0.0.0.0:${PORT}`));
   } catch (error) {
     if (error.message && error.message.toLowerCase().includes('bad auth')) {
       console.error('\n❌ Lỗi xác thực MongoDB Atlas (bad auth: authentication failed)');
@@ -176,4 +382,8 @@ async function start() {
     throw error;
   }
 }
-start().catch(error => { console.error('Không khởi động được API:', error.message); process.exit(1); });
+if (require.main === module) {
+  start().catch(error => { console.error('Không khởi động được API:', error.message); process.exit(1); });
+}
+
+module.exports = { app, start };

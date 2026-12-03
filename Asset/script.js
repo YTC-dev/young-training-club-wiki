@@ -439,42 +439,25 @@ function initCopyEmail() {
   });
 }
 
-// ----- 5. Visit Counter (hits.sh - free, no signup) -----
+// ----- 5. Visit Counter -----
 function initVisitCounter() {
   const counterEl = document.getElementById("visit-counter");
   if (!counterEl) return;
-
-  // Khi đang code/chỉnh giao diện ở local thì không gọi hits.sh,
-  // tránh badge bị vỡ do key không hợp lệ trên localhost
-  if (
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1"
-  ) {
-    counterEl.innerHTML =
-      '<span style="opacity:0.6;font-size:13px;">[Bộ đếm lượt truy cập]</span>';
-    return;
-  }
-
-  const siteKey = `${window.location.hostname}${BASE}`;
-  const label = encodeURIComponent("Lượt truy cập");
-  const badgeUrl =
-    `https://hits.sh/${siteKey}.svg` +
-    `?style=flat-square&label=${label}&color=0e7490`;
-
-  const img = document.createElement("img");
-  img.src = badgeUrl;
-  img.alt = "Lượt truy cập website";
-  img.loading = "lazy";
-  img.style.height = "24px";
-
-  img.onerror = () => {
-    counterEl.innerHTML =
-      '<span style="opacity:0.6;font-size:13px;">' +
-      "Không tải được bộ đếm lượt truy cập" +
-      "</span>";
-  };
-
-  counterEl.appendChild(img);
+  const apiBase = String(window.YTC_PAGE_VIEWS_API_BASE_URL || window.YTC_QUIZ_API_BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
+  counterEl.innerHTML = '<span style="opacity:0.6;font-size:13px;">Đang tải lượt truy cập…</span>';
+  fetch(`${apiBase}/api/page-views?all=1`, { mode: "cors", cache: "no-store" })
+    .then(response => {
+      if (!response.ok) throw new Error(`Page view API returned ${response.status}`);
+      return response.json();
+    })
+    .then(data => {
+      const total = Number(data.total_hits);
+      if (!Number.isFinite(total) || total < 0) throw new Error("Invalid page view total");
+      counterEl.textContent = `Lượt truy cập: ${new Intl.NumberFormat("vi-VN").format(total)}`;
+    })
+    .catch(() => {
+      counterEl.innerHTML = '<span style="opacity:0.6;font-size:13px;">Không tải được bộ đếm lượt truy cập</span>';
+    });
 }
 
 // ----- Disable Right Click -----
@@ -497,36 +480,9 @@ if (fadeInEls.length) {
   fadeInEls.forEach(el => fadeInObserver.observe(el));
 }
 
-// ----- Auto Hitscounter Tracking (non-Member pages + Unique Visitors) -----
+// ----- Auto page-view tracking (non-Member pages) -----
 (() => {
-  const isLocalEnv =
-    window.location.protocol === "file:" ||
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1";
-  if (isLocalEnv) return;
-
-  const CANONICAL_BASE = "https://ytc-dev.github.io/young-training-club-wiki";
-  const tz = "Asia/Ho_Chi_Minh";
-
-  const sendHit = targetUrl => {
-    const endpoint =
-      "https://hitscounter.dev/api/hit?url=" +
-      encodeURIComponent(targetUrl) +
-      "&output=json&tz=" +
-      encodeURIComponent(tz);
-    fetch(endpoint, { mode: "cors", cache: "no-store" }).catch(() => {});
-  };
-
-  // 1. Đếm người truy cập duy nhất (1 lần / trình duyệt)
-  const visitorKey = "ytc_wiki_unique_visitor_v1";
-  try {
-    if (!localStorage.getItem(visitorKey)) {
-      localStorage.setItem(visitorKey, "1");
-      sendHit(`${CANONICAL_BASE}/?metric=unique_visitors`);
-    }
-  } catch (_) {}
-
-  // 2. Đếm lượt xem từng trang (bỏ qua Member/* vì đã có profile-view-counter.js)
+  // Bỏ qua Member/* vì profile-view-counter.js đã gửi lượt xem riêng.
   if (document.querySelector("[data-profile-view-counter]")) return;
 
   let relPath = window.location.pathname || "/";
@@ -536,11 +492,12 @@ if (fadeInEls.length) {
   relPath = relPath.replace(/^\/+/, "");
   if (!relPath) relPath = "index.html";
 
-  const pageSessionKey = "ytc_page_hit_seen_" + relPath;
-  try {
-    if (sessionStorage.getItem(pageSessionKey) === "1") return;
-    sessionStorage.setItem(pageSessionKey, "1");
-  } catch (_) {}
-
-  sendHit(`${CANONICAL_BASE}/${relPath}`);
+  const apiBase = String(window.YTC_PAGE_VIEWS_API_BASE_URL || window.YTC_QUIZ_API_BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
+  fetch(`${apiBase}/api/page-views`, {
+    method: "POST",
+    mode: "cors",
+    cache: "no-store",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ page: relPath })
+  }).catch(() => {});
 })();
