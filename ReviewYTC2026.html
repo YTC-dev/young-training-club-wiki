@@ -15,8 +15,9 @@
       --review-navy: #07164a;
       --review-blue: #0b6ee8;
       --review-cyan: #55dff5;
-      --review-cream: #f7fbff;
-      --review-coral: #ff8a8a;
+      --review-cream: #eef8ff;
+      --review-coral: #7dd3fc;
+      --review-line: rgba(9, 131, 254, .16);
     }
 
     body { padding-top: 90px; }
@@ -30,6 +31,19 @@
       color: #fff;
       text-align: left;
       background: #07164a;
+      isolation: isolate;
+      animation: heroReveal .9s ease both;
+    }
+
+    .review-hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -34% 42%;
+      height: 70%;
+      background: radial-gradient(circle, rgba(85, 223, 245, .25), transparent 68%);
+      filter: blur(12px);
+      animation: heroGlow 5s ease-in-out infinite alternate;
+      pointer-events: none;
     }
 
     .review-hero__image,
@@ -45,6 +59,7 @@
       object-position: center 48%;
       filter: saturate(.92) contrast(1.08);
       transform: scale(1.02);
+      animation: heroImageDrift 12s ease-in-out infinite alternate;
     }
 
     .review-hero__shade {
@@ -59,6 +74,7 @@
       width: min(1180px, calc(100% - 40px));
       margin: 0 auto;
       padding: 0 0 72px;
+      animation: riseIn .8s .15s cubic-bezier(.16, 1, .3, 1) both;
     }
 
     .review-kicker,
@@ -140,6 +156,26 @@
       overflow: hidden;
     }
 
+    @keyframes heroReveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes heroImageDrift {
+      from { transform: scale(1.02) translate3d(0, 0, 0); }
+      to { transform: scale(1.07) translate3d(-1%, -1%, 0); }
+    }
+
+    @keyframes heroGlow {
+      from { transform: translate3d(-3%, 0, 0) scale(.92); opacity: .55; }
+      to { transform: translate3d(3%, -5%, 0) scale(1.08); opacity: 1; }
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .review-intro {
       max-width: 1180px;
       margin: 0 auto;
@@ -149,6 +185,7 @@
       gap: 72px;
       align-items: start;
       text-align: left;
+      animation: riseIn .75s ease both;
     }
 
     .review-intro h2 {
@@ -242,6 +279,7 @@
       text-align: left;
       color: #fff;
       box-shadow: 0 18px 44px rgba(0,0,0,.18);
+      animation: riseIn .7s cubic-bezier(.16, 1, .3, 1) both;
     }
 
     .memory-card:nth-child(1) { grid-column: span 7; grid-row: span 5; }
@@ -249,6 +287,10 @@
     .memory-card:nth-child(3) { grid-column: span 5; grid-row: span 2; }
     .memory-card:nth-child(4) { grid-column: span 4; grid-row: span 4; }
     .memory-card:nth-child(5) { grid-column: span 8; grid-row: span 4; }
+    .memory-card:nth-child(2) { animation-delay: .08s; }
+    .memory-card:nth-child(3) { animation-delay: .16s; }
+    .memory-card:nth-child(4) { animation-delay: .24s; }
+    .memory-card:nth-child(5) { animation-delay: .32s; }
 
     .memory-card img {
       width: 100%;
@@ -288,83 +330,286 @@
       line-height: 1.25;
     }
 
-    .chapter {
+    .news-recap {
+      padding: 88px 20px 96px;
+      background: linear-gradient(180deg, #eef8ff 0%, #ffffff 100%);
+    }
+
+    .news-recap__inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 86px 20px;
     }
 
-    .chapter > h2 {
+    .news-recap__head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .news-recap h2 {
+      margin: 10px 0 0;
       color: var(--review-navy);
       -webkit-text-fill-color: var(--review-navy);
-      font-weight: 900;
-      text-shadow: none;
-    }
-
-    .chapter > .story-label {
-      color: #07164a;
-      font-size: .82rem;
-      letter-spacing: 3px;
-      opacity: 1;
-    }
-
-    .chapter > .story-label::before {
-      background: #0983fe;
-    }
-
-    .chapter-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-      margin-top: 34px;
-    }
-
-    .chapter-card {
-      display: grid;
-      grid-template-columns: 1fr;
-      grid-template-rows: 260px 1fr;
-      min-height: 0;
-      border: 1px solid rgba(9,131,254,.16);
-      border-radius: 20px;
-      overflow: hidden;
-      background: #fff;
-      box-shadow: 0 14px 38px rgba(4,0,107,.08);
       text-align: left;
-      transition: .35s cubic-bezier(.16,1,.3,1);
+      font-size: clamp(2.2rem, 4vw, 4rem);
     }
 
-    .chapter-card:hover { transform: translateY(-6px); box-shadow: 0 22px 50px rgba(9,131,254,.16); }
+    .news-recap h2::after { display: none; }
 
-    .chapter-card img {
+    .news-recap__note {
+      max-width: 370px;
+      margin: 0;
+      color: #52708f;
+      line-height: 1.7;
+      text-align: right;
+    }
+
+    .news-recap__grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (min-width: 901px) {
+      .news-recap-card { grid-column: span 2; }
+      .news-recap-card:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
+      .news-recap-card:last-child:nth-child(3n + 2) { grid-column: 4 / span 2; }
+    }
+
+    .news-recap-card {
+      grid-column: span 2;
+      overflow: hidden;
+      border: 1px solid var(--review-line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 12px 30px rgba(4, 75, 140, .09);
+      animation: riseIn .7s cubic-bezier(.16, 1, .3, 1) both;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+
+    .news-recap-card:nth-child(2) { animation-delay: .08s; }
+    .news-recap-card:nth-child(3) { animation-delay: .16s; }
+    .news-recap-card:nth-child(4) { animation-delay: .24s; }
+    .news-recap-card:nth-child(5) { animation-delay: .32s; }
+    .news-recap-card:nth-child(6) { animation-delay: .4s; }
+
+    .news-recap-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(9,131,254,.42);
+      box-shadow: 0 20px 42px rgba(9,131,254,.16);
+    }
+
+    .news-recap-card img {
+      display: block;
       width: 100%;
-      height: 100%;
+      height: 190px;
       object-fit: cover;
-      object-position: center;
+      transition: transform .55s cubic-bezier(.16,1,.3,1);
     }
 
-    .chapter-card__body {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 26px;
-    }
-
-    .chapter-card__tag {
+    .news-recap-card:hover img { transform: scale(1.045); }
+    .news-recap-card__body { padding: 19px 20px 22px; }
+    .news-recap-card__date {
       color: #0983fe;
       font-size: .72rem;
       font-weight: 900;
       letter-spacing: 1.5px;
       text-transform: uppercase;
     }
+    .news-recap-card h3 {
+      margin: 8px 0;
+      color: var(--review-navy);
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+    .news-recap-card p {
+      margin: 0;
+      color: #60758c;
+      font-size: .91rem;
+      line-height: 1.65;
+    }
+
+    .chapter {
+      max-width: none;
+      margin: 0;
+      padding: clamp(72px, 8vw, 108px) max(20px, calc((100% - 1180px) / 2));
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 10%, rgba(85,223,245,.2), transparent 25rem),
+        linear-gradient(180deg, #f5fbff 0%, #eaf5ff 100%);
+      border-block: 1px solid rgba(9,131,254,.1);
+    }
+
+    .chapter > h2 {
+      display: block;
+      max-width: 720px;
+      margin: 16px 0 0;
+      color: var(--review-navy);
+      -webkit-text-fill-color: var(--review-navy);
+      font-weight: 900;
+      text-shadow: none;
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+
+    .chapter > h2::after {
+      left: 0;
+      transform: none;
+      width: 72px;
+      height: 4px;
+    }
+
+    .chapter > .story-label {
+      display: flex;
+      width: fit-content;
+      color: #07164a;
+      font-size: .82rem;
+      letter-spacing: 3px;
+      opacity: 1;
+      padding: 8px 12px;
+      border: 1px solid rgba(9,131,254,.16);
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+    }
+
+    .chapter > .story-label::before {
+      background: #0983fe;
+      width: 22px;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 42px;
+    }
+
+    .chapter-card {
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+      grid-template-rows: 1fr;
+      position: relative;
+      isolation: isolate;
+      min-height: 260px;
+      border: 1px solid rgba(9,131,254,.14);
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff 0%, #f5fbff 55%, #e9f6ff 100%);
+      box-shadow: 0 14px 36px rgba(4,55,120,.09);
+      text-align: left;
+      transition: transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s ease, border-color .4s ease;
+      animation: riseIn .7s cubic-bezier(.16,1,.3,1) both;
+    }
+
+    .chapter-card::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, #0b6ee8, #55dff5 55%, #0b6ee8);
+      opacity: .42;
+      transition: opacity .35s ease;
+      pointer-events: none;
+    }
+
+    .chapter-card:nth-child(2) { animation-delay: .08s; }
+    .chapter-card:nth-child(3) { animation-delay: .16s; }
+    .chapter-card:nth-child(4) { animation-delay: .24s; }
+
+    .chapter-card:hover {
+      transform: translateY(-7px) scale(1.01);
+      border-color: rgba(9,131,254,.48);
+      box-shadow: 0 26px 56px rgba(9,83,165,.2);
+    }
+
+    .chapter-card:hover::before { opacity: 1; }
+
+    @media (min-width: 621px) {
+      .chapter-card:nth-child(even) { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+      .chapter-card:nth-child(even) img { grid-column: 2; grid-row: 1; }
+      .chapter-card:nth-child(even) .chapter-card__body { grid-column: 1; grid-row: 1; }
+    }
+
+    .chapter-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(.94);
+      transition: transform .7s cubic-bezier(.16,1,.3,1), filter .45s ease;
+    }
+
+    .chapter-card:hover img {
+      transform: scale(1.07);
+      filter: saturate(1.12) contrast(1.03);
+    }
+
+    .chapter-card__body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      isolation: isolate;
+      padding: clamp(22px, 3vw, 34px);
+      background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(239,248,255,.96));
+      transition: background .35s ease;
+    }
+
+    .chapter-card__body::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -68px;
+      right: -72px;
+      width: 190px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(85,223,245,.24), rgba(85,223,245,0) 70%);
+      opacity: .65;
+      transform: scale(.88);
+      transition: transform .5s cubic-bezier(.16,1,.3,1), opacity .35s ease;
+      pointer-events: none;
+    }
+
+    .chapter-card:hover .chapter-card__body {
+      background: linear-gradient(145deg, #ffffff, #e8f6ff);
+    }
+
+    .chapter-card:hover .chapter-card__body::before {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+
+    .chapter-card__tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 7px 10px;
+      border: 1px solid rgba(9,131,254,.14);
+      border-radius: 999px;
+      background: #edf7ff;
+      color: #0759b5;
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
 
     .chapter-card h3 {
-      margin: 8px 0 10px;
+      margin: 14px 0 10px;
       color: var(--review-navy);
-      line-height: 1.25;
-      font-size: 1.28rem;
+      line-height: 1.2;
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      letter-spacing: -.02em;
     }
 
     .chapter-card p {
+      margin: 0;
       color: #64748b;
       line-height: 1.65;
       font-size: .92rem;
@@ -454,7 +699,18 @@
       .memory-card:nth-child(3),
       .memory-card:nth-child(4),
       .memory-card:nth-child(5) { grid-column: span 6; grid-row: span 3; }
+      .news-recap__grid { grid-template-columns: repeat(2, 1fr); }
+      .news-recap-card { grid-column: auto; }
       .chapter-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (min-width: 621px) and (max-width: 900px) {
+      .news-recap-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc(50% - 10px);
+        justify-self: center;
+        box-sizing: border-box;
+      }
     }
 
     @media (max-width: 620px) {
@@ -465,19 +721,29 @@
       .review-intro { padding: 58px 16px; }
       .story-strip { padding: 64px 16px; }
       .story-strip__head { align-items: start; }
+      .news-recap { padding: 64px 16px 72px; }
+      .news-recap__head { display: block; }
+      .news-recap__note { margin-top: 18px; text-align: left; }
+      .news-recap__grid { grid-template-columns: 1fr; }
       .memory-grid { display: grid; grid-auto-rows: auto; grid-template-columns: 1fr; }
       .memory-card,
       .memory-card:nth-child(n) { grid-column: 1; grid-row: auto; height: 280px; }
       .memory-card:first-child { height: 360px; }
       .chapter { padding: 64px 16px; }
       .chapter-card { grid-template-columns: 1fr; grid-template-rows: 220px auto; }
-      .chapter-card img { height: 220px; }
+      .chapter-card img { height: 220px; min-height: 220px; }
+      .chapter-card__body { padding: 22px; }
       .review-outlook { margin: 0 16px 72px; padding: 44px 28px; }
       .review-outlook::after { font-size: 7rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -490,7 +756,7 @@
     <div class="review-hero__content">
       <div class="review-kicker">Một năm – Một hành trình</div>
       <h1>Review <em>YTC 2026</em></h1>
-      <p class="review-hero__lead">Những nụ cười, lần chạy show đầu tiên, giọt mồ hôi sau mỗi buổi tập và tất cả khoảnh khắc đáng nhớ đã tạo nên một năm YTC thật trọn vẹn.</p>
+      <p class="review-hero__lead">Những nụ cười, lần chạy show đầu tiên, giọt mồ hôi sau mỗi buổi tập và những dấu mốc cùng UNETI đã tạo nên một năm YTC thật trọn vẹn.</p>
       <a class="review-scroll" href="#review-story"><span>↓</span> Xem lại hành trình</a>
     </div>
   </header>
@@ -502,7 +768,7 @@
         <h2>Những ký ức<br>đáng nhớ nhất.</h2>
       </div>
       <div class="review-intro__copy">
-        <p>Năm 2026 là hành trình YTC tiếp tục <strong>lớn lên cùng nhau</strong>. Từ những buổi sinh hoạt CLB, training chuyên môn đến việc đồng hành tại các sự kiện của nhà trường, mỗi khoảnh khắc đều góp phần định hình một YTC năng động, giàu nhiệt huyết và gắn bó.</p>
+        <p>Năm 2026 là hành trình YTC tiếp tục <strong>lớn lên cùng nhau</strong>. Từ training chuyên môn, công tác lễ tân – hậu cần, hoạt động MC đến những chương trình đồng hành cùng UNETI, mỗi trải nghiệm đều góp phần định hình một YTC năng động, giàu nhiệt huyết và gắn bó.</p>
       </div>
     </section>
 
@@ -537,6 +803,141 @@
             <img src="Image/VinhDanhSinhVienXuatSacNamHoc2025_2026.jpg" alt="Vinh danh sinh viên xuất sắc năm học 2025-2026" loading="lazy">
             <span class="memory-card__text"><span class="memory-card__number">05 · PRIDE</span><h3>Vinh danh sinh viên xuất sắc</h3></span>
           </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="news-recap" aria-labelledby="news-recap-title">
+      <div class="news-recap__inner">
+        <div class="news-recap__head">
+          <div>
+            <span class="story-label">From the news archive</span>
+            <h2 id="news-recap-title">Những dấu mốc làm nên 2026</h2>
+          </div>
+          <p class="news-recap__note">Tổng hợp các tin tức tiêu điểm từ Nhật ký hoạt động YTC trong năm 2026.</p>
+        </div>
+
+        <div class="news-recap__grid">
+          <article class="news-recap-card">
+            <img src="Event/Image/YTC2026.webp" alt="Chào đón Tết Dương lịch 2026" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">01/01/2026 · Tiêu điểm</span><h3>🎆 CHÀO ĐÓN TẾT DƯƠNG LỊCH 2026 🎆</h3><p>Mở đầu năm mới với những lời chúc và năng lượng tích cực từ YTC.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Contest/RisingVoice2025/Image/RisingVoiceBanKet.webp" alt="Recap vòng bán kết Rising Voice 2025" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">07/01/2026 · Tiêu điểm</span><h3>🎤 RECAP VÒNG BÁN KẾT RISING VOICE 2025 🎤</h3><p>Những phần trình diễn và dấu ấn đáng nhớ trên hành trình Rising Voice.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/LeKyNiem76NgayTTSV%26ThanhLapHSV2026.webp" alt="Lễ kỷ niệm Ngày truyền thống học sinh, sinh viên Việt Nam" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">10/01/2026 · Tiêu điểm</span><h3>🎓 RECAP | LỄ KỶ NIỆM NGÀY TRUYỀN THỐNG HỌC SINH, SINH VIÊN VIỆT NAM</h3><p>YTC đồng hành trong chương trình kỷ niệm Ngày truyền thống học sinh, sinh viên.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Contest/RisingVoice2025/Image/RisingVoiceChungKet.webp" alt="Recap cuộc thi Rising Voice – The MC Talent" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">16/01/2026 · Tiêu điểm</span><h3>💎 RECAP | CUỘC THI RISING VOICE – THE MC TALENT 💎</h3><p>Khép lại cuộc thi với những phần thể hiện nổi bật của các thí sinh.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/SinhHoat_04_03_2026.webp" alt="Sinh hoạt YTC đầu năm 2026" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">04/03/2026 · Hoạt động</span><h3>📸 RECAP BUỔI SINH HOẠT ĐẦU NĂM 2026 ✨</h3><p>Buổi sinh hoạt khởi động năm mới và tiếp thêm năng lượng cho hành trình phía trước.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/95NamNgayThanhLapDoanTNCSHCM.webp" alt="Kỷ niệm ngày thành lập Đoàn Thanh niên Cộng sản Hồ Chí Minh" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">24/03/2026 · Kỷ niệm</span><h3>🎉 CHÚC MỪNG NGÀY THÀNH LẬP ĐOÀN THANH NIÊN CỘNG SẢN HỒ CHÍ MINH 🎉</h3><p>Cùng chúc mừng ngày thành lập Đoàn và lan tỏa tinh thần tuổi trẻ.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/NgayHoiDoanhNghiepViecLam2026.webp" alt="YTC đồng hành cùng Ngày hội việc làm 2026" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">28/03/2026 · Sự kiện</span><h3>💥 YTC – ĐỒNG HÀNH CÙNG NGÀY HỘI VIỆC LÀM 2026</h3><p>YTC hỗ trợ Ngày hội việc làm, kết nối sinh viên với cơ hội nghề nghiệp.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/UNETICUP2026.webp" alt="UNETI CUP 29/3" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">29/03/2026 · Sự kiện</span><h3>📸 UNETI CUP 29/3 – DẤU ẤN TỪ NHỮNG ĐIỀU KHÔNG ỒN ÀO</h3><p>Những đóng góp thầm lặng góp phần tạo nên dấu ấn tại UNETI CUP.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/HoiThaoUNETI2026.webp" alt="YTC hỗ trợ chương trình Hội thao UNETI 2026" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">12/04/2026 · Sự kiện</span><h3>🔥✨ RECAP | HỖ TRỢ CHƯƠNG TRÌNH “HỘI THAO 12/4” ✨🔥</h3><p>Đồng hành hỗ trợ chương trình Hội thao với tinh thần nhiệt tình và trách nhiệm.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/51NamNgayThongNhatDatNuoc.webp" alt="Kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">30/04/2026 · Kỷ niệm</span><h3>🇻🇳 KỶ NIỆM 51 NĂM NGÀY GIẢI PHÓNG MIỀN NAM, THỐNG NHẤT ĐẤT NƯỚC (30/04/1975 – 30/04/2026) 🇻🇳</h3><p>Cùng hướng về dấu mốc lịch sử 30/04 và ngày thống nhất đất nước.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/ChuyenTauThoiGian2026_1.webp" alt="Chuyến tàu thời gian – đêm sinh nhật lần thứ 14 CLB Đào tạo Kỹ năng Trẻ" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">15/05/2026 · Tiêu điểm</span><h3>🌟 [RECAP] “CHUYẾN TÀU THỜI GIAN” – ĐÊM SINH NHẬT LẦN THỨ 14 CLB ĐÀO TẠO KỸ NĂNG TRẺ 🌟</h3><p>Cùng nhìn lại cột mốc sinh nhật tuổi 14 và hành trình trưởng thành của YTC.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/BuoiGapMatThanhTichCao2026.webp" alt="Buổi gặp mặt, vinh danh các đội thi có thành tích cao năm 2026" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">18/05/2026 · Tiêu điểm</span><h3>🏆 RECAP | BUỔI GẶP MẶT, VINH DANH CÁC ĐỘI THI CÓ THÀNH TÍCH CAO NĂM 2026</h3><p>Ghi nhận nỗ lực và thành tích của các đội thi trong năm.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/BangKhenTinhDoanNinhBinh.webp" alt="YTC tự hào một dấu ấn, tiếp bước một hành trình" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">18/05/2026 · Tiêu điểm</span><h3>🎉CHÚC MỪNG CLB ĐÀO TẠO KỸ NĂNG TRẺ (YTC) – TỰ HÀO MỘT DẤU ẤN, TIẾP BƯỚC MỘT HÀNH TRÌNH🎉</h3><p>Niềm tự hào và động lực để YTC tiếp tục nỗ lực trên chặng đường phía trước.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/HoiThaoKhoaHocQuocGia2026.webp" alt="Hội thảo khoa học quốc gia NSA 2026" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">07/06/2026 · Hội thảo</span><h3>🔬 [RECAP] ĐỒNG HÀNH HỖ TRỢ HỘI THẢO KHOA HỌC QUỐC GIA NSA 2026</h3><p>YTC hỗ trợ hội thảo khoa học quốc gia với tinh thần trách nhiệm và chuyên nghiệp.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/LeBeGiangVaTraoBangTotNghiepK16.webp" alt="Lễ bế giảng và trao bằng tốt nghiệp K16 UNETI" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">22/06/2026 · Lễ tốt nghiệp</span><h3>🎓 RECAP | YTC ĐỒNG HÀNH CÙNG LỄ BẾ GIẢNG & TRAO BẰNG TỐT NGHIỆP K16 UNETI 🎓</h3><p>Đồng hành cùng buổi lễ ghi dấu chặng đường học tập và tốt nghiệp của sinh viên K16.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/DaNgoai2026.webp" alt="Dã ngoại YTC: Cháy hết mình, trọn vẹn gắn kết" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">30/06 - 01/07/2026 · Tiêu điểm</span><h3>⛺ [RECAP] DÃ NGOẠI YTC: CHÁY HẾT MÌNH, TRỌN VẸN GẮN KẾT! 🧺</h3><p>Chuyến đi để các thành viên kết nối, sẻ chia và lưu lại những kỷ niệm đáng nhớ.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/LeTanNam2026_Phan2.webp" alt="Lễ tân nam – mảnh ghép mới tại YTC" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">09/09/2026 · Tiêu điểm</span><h3>📚LỄ TÂN NAM – MẢNH GHÉP MỚI TẠI YTC🧩</h3><p>Chào đón những thành viên mới và màu sắc mới trong đội ngũ lễ tân YTC.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/TrungThuDoan2026_1.webp" alt="Trung thu đoàn viên và dấu ấn YTC tại UNETI" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">25/09/2026 · Tiêu điểm</span><h3>🌕 RECAP TRUNG THU ĐOÀN VIÊN & DẤU ẤN YTC TẠI UNETI 🌕</h3><p>Không khí Trung thu ấm áp cùng những dấu ấn của YTC tại UNETI.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/Gap_mat_Gen_15_1.webp" alt="Buổi sinh hoạt đầu tiên cùng Gen 15.1 – YTC" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">08/10/2026 · Tiêu điểm</span><h3>🌟 [RECAP] BUỔI SINH HOẠT ĐẦU TIÊN CÙNG GEN 15.1 – YTC 🌟</h3><p>Chào đón Gen 15.1 và bắt đầu hành trình mới cùng các thành viên.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/VinhDanhSinhVienXuatSacNamHoc2025_2026.webp" alt="Lễ vinh danh sinh viên tiêu biểu, xuất sắc tại UNETI - Cơ sở Hà Nội" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">18/10/2026 · Tiêu điểm</span><h3>✨ [RECAP] ĐỒNG HÀNH HỖ TRỢ LỄ VINH DANH SINH VIÊN TIÊU BIỂU, XUẤT SẮC TẠI UNETI - CƠ SỞ HÀ NỘI ✨</h3><p>Góp sức cho khoảnh khắc ghi nhận những gương mặt sinh viên tiêu biểu của UNETI.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/PhatDongCuocThiPLVSDNLTKVHQ.webp" alt="Lễ phát động cuộc thi tìm hiểu pháp luật về sử dụng năng lượng tiết kiệm và hiệu quả năm 2026" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">24/10/2026 · Tiêu điểm</span><h3>🌍 YTC ĐỒNG HÀNH CÙNG LỄ PHÁT ĐỘNG CUỘC THI TÌM HIỂU PHÁP LUẬT VỀ SỬ DỤNG NĂNG LƯỢNG TIẾT KIỆM VÀ HIỆU QUẢ NĂM 2026 🌟</h3><p>Đồng hành cùng hoạt động tuyên truyền về sử dụng năng lượng tiết kiệm và hiệu quả.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/PhatDongPhongTraoThiDuaSKMN2026.webp" alt="Lễ phát động phong trào thi đua Sáng kiến mỗi ngày trong ngành Công Thương năm 2026" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">29/10/2026 · Tiêu điểm</span><h3>✨ RECAP | YTC ĐỒNG HÀNH CÙNG LỄ PHÁT ĐỘNG PHONG TRÀO THI ĐUA “SÁNG KIẾN MỖI NGÀY” TRONG NGÀNH CÔNG THƯƠNG NĂM 2026 ✨</h3><p>YTC hỗ trợ chương trình phát động phong trào thi đua sáng kiến trong ngành Công Thương.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/KetNoiAnNinhAnToanVungBuocTuongLai.webp" alt="Chương trình truyền thông Kết nối an ninh, an toàn, vững bước tương lai" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">31/10/2026 · Tiêu điểm</span><h3>✨ YTC ĐỒNG HÀNH CÙNG CHƯƠNG TRÌNH TRUYỀN THÔNG “KẾT NỐI AN NINH, AN TOÀN, VỮNG BƯỚC TƯƠNG LAI: BẢO VỆ GEN Z TRƯỚC CẠM BẪY SỐ” ✨</h3><p>Chung tay lan tỏa thông điệp bảo vệ Gen Z trước những cạm bẫy số.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/HoiThaoQG_GDTA_2026.webp" alt="YTC đồng hành cùng Hội thảo Quốc tế ISEE 2026" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">31/10/2026 · Tiêu điểm</span><h3>🌐 RECAP | YTC ĐỒNG HÀNH CÙNG HỘI THẢO QUỐC TẾ ISEE 2026 🌐</h3><p>Đội ngũ YTC hỗ trợ hội thảo quốc tế với tác phong chủ động và chuyên nghiệp.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/TrainingMCLT2026.webp" alt="Buổi training đầu tiên của ban MC - Lễ tân" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">05/11/2026 · Tiêu điểm</span><h3>🎀 [YTC] CHÍNH THỨC KHỞI ĐỘNG! BUỔI TRAINING ĐẦU TIÊN CỦA BAN MC - LỄ TÂN CÓ GÌ? 🎀</h3><p>Khởi động hành trình rèn luyện kỹ năng MC và lễ tân trong năm học mới.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/KyNiem70NamUNETI.webp" alt="Tự hào 70 năm UNETI (1956–2026)" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">14/11/2026 · Tiêu điểm</span><h3>🎉 RECAP | TỰ HÀO 70 NĂM UNETI (1956 – 2026) – MỘT HÀNH TRÌNH, NGÀN DẤU ẤN 💙</h3><p>Cùng nhìn lại hành trình 70 năm của mái trường UNETI.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/DaiNhacHoiChaoTSV2026.webp" alt="YTC đồng hành cùng chương trình chào tân sinh viên" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">16/11/2026 · Tiêu điểm</span><h3>🎉 RECAP | YTC ĐỒNG HÀNH CÙNG CHƯƠNG TRÌNH CHÀO TÂN SINH VIÊN 🎉</h3><p>Năng lượng sân khấu, tinh thần hỗ trợ và những cuộc gặp đầu tiên với tân sinh viên.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/20_11_2026.webp" alt="YTC tri ân những người lái đò thầm lặng – Chào mừng Ngày Nhà giáo Việt Nam 20/11" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">20/11/2026 · Tiêu điểm</span><h3>🌷YTC | TRI ÂN NHỮNG NGƯỜI LÁI ĐÒ THẦM LẶNG – CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11🌷</h3><p>Một lời cảm ơn được gửi đi bằng sự chỉn chu, chân thành và tinh thần tập thể.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/RECAPKyNiem70NamUNETI.jpg" alt="YTC đồng hành cùng chương trình chào tân sinh viên K20 và lễ kỷ niệm 70 năm thành lập trường" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">22/11/2026 · Tiêu điểm</span><h3>🎞️RECAP | YTC ĐỒNG HÀNH CÙNG CHƯƠNG TRÌNH CHÀO TÂN SINH VIÊN K20 VÀ LỄ KỶ NIỆM 70 NĂM THÀNH LẬP TRƯỜNG🎞️</h3><p>Cùng chào đón tân sinh viên K20 và ghi dấu hành trình 70 năm của UNETI.</p></div>
+          </article>
+          <article class="news-recap-card">
+            <img src="Event/Image/ChungKet_CuocThiPLVSDNLTKVHQ_2026.jpg" alt="YTC đồng hành cùng vòng CHUNG KẾT CUỘC THI TÌM HIỂU PHÁP LUẬT NĂM 2026" loading="lazy">
+            <div class="news-recap-card__body"><span class="news-recap-card__date">03/12/2026 · Tiêu điểm</span><h3>✨ RECAP | YTC ĐỒNG HÀNH CÙNG VÒNG CHUNG KẾT CUỘC THI TÌM HIỂU PHÁP LUẬT NĂM 2026 ✨</h3><p>Chủ động, trách nhiệm và chuyên nghiệp trong một chương trình lớn của nhà trường.</p></div>
+          </article>
         </div>
       </div>
     </section>

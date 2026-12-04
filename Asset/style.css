@@ -2779,6 +2779,63 @@ footer {
   }
 }
 
+@media (min-width: 769px) and (max-width: 969px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.active {
+    display: flex;
+    max-height: calc(100dvh - 76px);
+  }
+
+  .nav-links.active .has-dropdown {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .nav-links.active .dropdown-toggle {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nav-links.active .dropdown-toggle::before {
+    top: 8px;
+    left: 9px;
+  }
+
+  .nav-links.active .has-dropdown.open > .dropdown-toggle::before {
+    transform: rotate(-135deg);
+  }
+
+  .nav-links.active .has-dropdown > .dropdown {
+    display: none;
+    position: static;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    width: 100%;
+    min-width: 0;
+    margin-top: 8px;
+    background: var(--light-cyan);
+    box-shadow: none;
+    text-align: center;
+  }
+
+  .nav-links.active .dropdown::before {
+    display: none;
+  }
+
+  .nav-links.active .has-dropdown.open > .dropdown {
+    display: block;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

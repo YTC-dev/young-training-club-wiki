@@ -406,27 +406,28 @@
     }
 
     /* ==========================================
-       GÓC VÀNG VINH DANH - CHALLENGE ANNOUNCEMENT
+       REVIEW YTC 2026 - BLUE FEATURE
     ========================================== */
     .challenge-announcement-box {
       position: relative;
       isolation: isolate;
       overflow: hidden;
       padding: clamp(24px, 4.5vw, 42px) clamp(18px, 4.5vw, 40px) clamp(24px, 4vw, 36px);
-      border: 1.5px solid rgba(255, 215, 0, 0.45);
-      border-top: 3px solid #ffd700;
+      border: 1.5px solid rgba(85, 223, 245, 0.42);
+      border-top: 3px solid #38bdf8;
       border-radius: var(--radius-lg);
       background:
-        radial-gradient(ellipse 70% 60% at 50% -10%, rgba(255, 215, 0, 0.28) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 60% at 100% 100%, rgba(255, 170, 0, 0.18) 0%, transparent 55%),
-        radial-gradient(ellipse 50% 60% at 0% 100%, rgba(9, 131, 254, 0.15) 0%, transparent 55%),
-        linear-gradient(145deg, #04081c 0%, #07153b 45%, #050e26 100%);
-      color: #fff8dc;
+        radial-gradient(ellipse 70% 60% at 50% -10%, rgba(56, 189, 248, 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 60% at 100% 100%, rgba(14, 116, 224, 0.2) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 60% at 0% 100%, rgba(85, 223, 245, 0.14) 0%, transparent 55%),
+        linear-gradient(145deg, #020617 0%, #071b4d 45%, #06102f 100%);
+      color: #e6f7ff;
       box-shadow:
         0 22px 50px rgba(4, 0, 107, 0.45),
-        0 0 35px rgba(255, 215, 0, 0.16),
+        0 0 35px rgba(56, 189, 248, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.15);
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      animation: reviewCardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     /* Lớp chấm nền + vệt sáng chạy ngang trên cùng */
@@ -447,23 +448,126 @@
       left: -60%;
       width: 60%;
       height: 3px;
-      background: linear-gradient(90deg, transparent, #fff3b0, transparent);
-      animation: goldSweep 4.5s ease-in-out infinite;
+      background: linear-gradient(90deg, transparent, #b8f3ff, #38bdf8, transparent);
+      animation: blueSweep 4.5s ease-in-out infinite;
       pointer-events: none;
     }
 
-    @keyframes goldSweep {
+    @keyframes blueSweep {
       0%   { left: -60%; }
       60%, 100% { left: 110%; }
     }
 
+    @keyframes reviewCardIn {
+      from { opacity: 0; transform: translateY(18px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .challenge-announcement-box:hover {
       transform: translateY(-4px);
-      border-color: rgba(255, 215, 0, 0.75);
+      border-color: rgba(85, 223, 245, 0.78);
       box-shadow:
         0 26px 56px rgba(4, 0, 107, 0.55),
-        0 0 42px rgba(255, 215, 0, 0.28),
+        0 0 42px rgba(56, 189, 248, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .review-y2026-banner {
+      position: relative;
+      display: block;
+      width: min(100%, 860px);
+      margin: 0 auto 24px;
+      overflow: hidden;
+      border: 1px solid rgba(85, 223, 245, 0.5);
+      border-radius: 16px;
+      background: #07164a;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      text-decoration: none;
+    }
+
+    .review-y2026-banner img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 21 / 7;
+      object-fit: cover;
+      object-position: center 48%;
+      opacity: 0.86;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+
+    .review-y2026-banner::after {
+      content: "MỞ REVIEW YTC 2026  →";
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      background: rgba(4, 8, 28, 0.72);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(8px);
+    }
+
+    .review-y2026-banner:hover img {
+      transform: scale(1.045);
+      opacity: 1;
+    }
+
+    .review-y2026-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: min(100%, 860px);
+      margin: 22px auto 4px;
+    }
+
+    .review-y2026-summary article {
+      padding: 14px 12px;
+      border: 1px solid rgba(126, 214, 255, 0.24);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      text-align: center;
+    }
+
+    .review-y2026-summary strong {
+      display: block;
+      color: #9eeeff;
+      font-size: 1.35rem;
+      line-height: 1.1;
+    }
+
+    .review-y2026-summary span {
+      display: block;
+      margin-top: 5px;
+      color: #d9f4ff;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .challenge-announcement-box .honor-student-gallery figure {
+      border-color: rgba(85, 223, 245, 0.35);
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.14), rgba(255, 255, 255, 0.04));
+      animation: reviewItemIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .challenge-announcement-box .honor-student-gallery figure:nth-child(2) { animation-delay: 0.12s; }
+    .challenge-announcement-box .honor-student-gallery figure:nth-child(3) { animation-delay: 0.24s; }
+
+    .challenge-announcement-box .honor-student-gallery figcaption {
+      color: #b8f3ff;
+    }
+
+    .challenge-announcement-box .honor-student-gallery figure:hover {
+      border-color: rgba(85, 223, 245, 0.82);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45), 0 0 26px rgba(56, 189, 248, 0.32);
+    }
+
+    @keyframes reviewItemIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .challenge-announcement-box h2,
@@ -472,16 +576,16 @@
       width: fit-content;
       max-width: 100%;
       margin: 0 auto 12px;
-      background: linear-gradient(135deg, #ffffff 0%, #fff2a3 25%, #ffd700 55%, #ffa500 85%, #ff8c00 100%) !important;
+      background: linear-gradient(135deg, #ffffff 0%, #d9f9ff 25%, #55dff5 55%, #38bdf8 85%, #0b6ee8 100%) !important;
       -webkit-background-clip: text !important;
       -webkit-text-fill-color: transparent !important;
-      color: #ffd700 !important;
+      color: #55dff5 !important;
       font-size: clamp(1.4rem, 3.6vw, 2rem);
       font-weight: 800;
       line-height: 1.3;
       text-wrap: balance;
       text-shadow: none !important;
-      filter: drop-shadow(0 2px 14px rgba(255, 200, 50, 0.55)) !important;
+      filter: drop-shadow(0 2px 14px rgba(56, 189, 248, 0.55)) !important;
       letter-spacing: -0.2px;
     }
 
@@ -489,8 +593,8 @@
     .challenge-announcement-box .section-title::after {
       width: 68px;
       height: 4px;
-      background: linear-gradient(90deg, #ff9400, #ffd700, #fff7b8, #ff9400) !important;
-      box-shadow: 0 0 16px rgba(255, 215, 0, 0.7) !important;
+      background: linear-gradient(90deg, #0b6ee8, #55dff5, #ffffff, #0b6ee8) !important;
+      box-shadow: 0 0 16px rgba(85, 223, 245, 0.7) !important;
       border-radius: 9999px;
     }
 
@@ -503,7 +607,7 @@
       max-width: 640px;
       margin-left: auto;
       margin-right: auto;
-      color: #fef3c7;
+      color: #d9f4ff;
       font-size: clamp(0.94rem, 2.2vw, 1.04rem);
       line-height: 1.7;
       text-wrap: pretty;
@@ -512,7 +616,7 @@
 
     .challenge-announcement-box a,
     .challenge-announcement-box a:visited {
-      color: #ffe89a;
+      color: #a9efff;
     }
 
     .challenge-announcement-box a:hover {
@@ -525,22 +629,21 @@
       align-items: center;
       gap: 8px;
       padding: 11px 24px;
-      border: 1.5px solid rgba(255, 215, 0, 0.65);
+      border: 1.5px solid rgba(85, 223, 245, 0.65);
       border-radius: var(--radius-full);
-      background: linear-gradient(135deg, rgba(255, 215, 0, 0.22), rgba(255, 170, 0, 0.12));
-      color: #fff2a3;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 116, 224, 0.16));
+      color: #d9faff;
       font-weight: 800;
       font-size: 0.95rem;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(255, 215, 0, 0.18);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 16px rgba(56, 189, 248, 0.22);
       transition: transform var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
     }
 
     .challenge-announcement-box > p:last-child a:hover {
       transform: translateY(-3px);
-      color: #04081c;
-      background: linear-gradient(135deg, #fff2a3 0%, #ffd700 50%, #ff9e00 100%);
-      box-shadow: 0 10px 28px rgba(255, 184, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.4);
-      border-color: #ffd700;
+      color: #001477;
+      background: linear-gradient(135deg, #d9faff 0%, #55dff5 50%, #5aa4ff 100%);
+      border-color: #55dff5;
     }
 
     .honor-student-gallery {
@@ -686,6 +789,17 @@
 
     /* Mobile: gallery thành dải cuộn ngang, mỗi thẻ vừa khít màn hình */
     @media (max-width: 680px) {
+      .review-y2026-banner::after {
+        right: 10px;
+        bottom: 10px;
+        padding: 6px 9px;
+        font-size: 0.66rem;
+      }
+
+      .review-y2026-summary {
+        grid-template-columns: 1fr;
+      }
+
       /* Mỗi lần hiện 1 ảnh; chuyển ảnh bằng nút ‹ › (không vuốt ngang) */
       .honor-carousel {
         display: block;
@@ -2902,11 +3016,19 @@
   <!-- NỘI DUNG CHÍNH -->
   <main class="main-content">
 
-  <!-- GÓC VÀNG VINH DANH SINH VIÊN UNETI -->
+  <!-- REVIEW YTC 2026 -->
   <section class="container fade-in" id="challenge-announcement">
     <div class="card challenge-announcement-box">
-      <h2 class="section-title">Góc Vàng Vinh Danh Sinh viên UNETI</h2>
-      <p>Tôn vinh các thành viên YTC có thành tích xuất sắc, được UNETI ghi nhận trong năm học 2025–2026.</p>
+      <h2 class="section-title">REVIEW YTC 2026</h2>
+      <a class="review-y2026-banner" href="ReviewYTC2026.html" aria-label="Mở trang Review YTC 2026">
+        <img src="Image/YTC_ChuyenTauThoiGian_1.jpg" alt="Banner Review YTC 2026 - Chuyến tàu thời gian" loading="lazy">
+      </a>
+      <p>Nhìn lại một năm YTC cùng nhau trưởng thành qua những buổi training, hoạt động sự kiện, khoảnh khắc gắn kết và những thành quả đáng tự hào trong năm 2026.</p>
+      <div class="review-y2026-summary" aria-label="Ba điểm nhấn của Review YTC 2026">
+        <article><strong>01</strong><span>Hành trình đáng nhớ</span></article>
+        <article><strong>05+</strong><span>Khoảnh khắc nổi bật</span></article>
+        <article><strong>1 YTC</strong><span>Chung nhịp kết nối</span></article>
+      </div>
       <div class="honor-student-gallery">
         <figure>
           <img src="Event/VinhDanh/NguyenHongThanhDHMK18A1HN.jpg" alt="Nguyễn Hồng Thanh, sinh viên UNETI được vinh danh">
@@ -2922,7 +3044,7 @@
         </figure>
       </div>
       <p style="margin-top: 12px;">
-        <a href="GocVangVinhDanh.html">» Khám phá Góc Vàng Vinh Danh</a>
+        <a href="ReviewYTC2026.html">» Xem toàn bộ Review YTC 2026</a>
       </p>
     </div>
   </section>
