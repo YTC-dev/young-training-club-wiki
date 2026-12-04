@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
   "source": "hitscounter.dev",
-  "capturedAt": "2026-12-02T07:40:20+07:00",
+  "capturedAt": "2026-12-04T01:00:04+00:00",
   "period": {
     "from": "2026-08-13",
-    "to": "2026-12-02"
+    "to": "2026-12-04"
   },
   "metrics": {
-    "totalHits": 299,
-    "fetchedUniqueHits": 299,
+    "totalHits": 306,
+    "fetchedUniqueHits": 306,
     "fetchComplete": true,
-    "uniqueVisitors": 3
+    "uniqueVisitors": 4
   },
   "pages": {
     "https://ytc-dev.github.io/young-training-club-wiki/Member/ToThuTrang_DHTN19A3HN.html": 42,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenMinhAnh_DHQT19A1HN.html": 26,
-    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenHongThanh_DHMK18A1HN.html": 21,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenHongThanh_DHMK18A1HN.html": 22,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/TranDangBinhMinh_DHTI18A1CL.html": 19,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/TranBienCuong_DHTI20A1HN.html": 18,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/BuiQuangMinh_DHDT19A3HN.html": 16,
-    "https://ytc-dev.github.io/young-training-club-wiki/Member/LeThanhPhu_DHTN20A2HN.html?v=1": 15,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/LeThanhPhu_DHTN20A2HN.html?v=1": 16,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenHoaiAnh_DHMK18A2HN.html": 15,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/TranXuanUyen_DHDL18A2HN.html": 11,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/TranThiThuHong_DHQT13A3HN.html": 10,
@@ -63,8 +63,8 @@
     "https://ytc-dev.github.io/young-training-club-wiki/Contest/Podcast/NetDepAmThucViet.html": 0,
     "https://ytc-dev.github.io/young-training-club-wiki/Contest/RisingVoice2025/RisingVoice2025.html": 0,
     "https://ytc-dev.github.io/young-training-club-wiki/Contest/RisingVoice2025/Upcoming.html": 0,
-    "https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html": 6,
-    "https://ytc-dev.github.io/young-training-club-wiki/index.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html": 9,
+    "https://ytc-dev.github.io/young-training-club-wiki/index.html": 3,
     "https://ytc-dev.github.io/young-training-club-wiki/wiki.html": 1,
     "https://ytc-dev.github.io/young-training-club-wiki/contest_event.html": 0,
     "https://ytc-dev.github.io/young-training-club-wiki/about.html": 0,
@@ -101,7 +101,7 @@
         "avatar": "Member/Profile/NguyenHongThanhDHMK18A1HN.jpg",
         "url": "Member/NguyenHongThanh_DHMK18A1HN.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenHongThanh_DHMK18A1HN.html",
-        "views": 21,
+        "views": 22,
         "source": "hitscounter.dev",
         "valueSource": "hitscounter-live"
       },
@@ -141,7 +141,7 @@
         "avatar": "Member/Profile/LeThanhPhuDHTN20A2HN.jpg",
         "url": "Member/LeThanhPhu_DHTN20A2HN.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/LeThanhPhu_DHTN20A2HN.html?v=1",
-        "views": 15,
+        "views": 16,
         "source": "hitscounter.dev",
         "valueSource": "hitscounter-live"
       },
@@ -576,7 +576,7 @@
         "meta": "Hệ thống Wiki",
         "url": "wiki-stats.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html",
-        "views": 6,
+        "views": 9,
         "source": "hitscounter.dev",
         "valueSource": "hitscounter-live"
       },
@@ -585,7 +585,7 @@
         "meta": "Trang chính",
         "url": "index.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/index.html",
-        "views": 1,
+        "views": 3,
         "source": "hitscounter.dev",
         "valueSource": "hitscounter-live"
       },
@@ -687,6 +687,15 @@
       "totalHits": 299,
       "fetchedUniqueHits": 299,
       "uniqueVisitors": 3,
+      "fetchComplete": true,
+      "failedRequests": 0
+    },
+    {
+      "date": "2026-12-04",
+      "capturedAt": "2026-12-04T01:00:04+00:00",
+      "totalHits": 306,
+      "fetchedUniqueHits": 306,
+      "uniqueVisitors": 4,
       "fetchComplete": true,
       "failedRequests": 0
     }
