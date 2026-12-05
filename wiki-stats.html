@@ -1068,6 +1068,7 @@
       }
     }
   </style>
+  <script data-goatcounter="https://ytcwiki.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <div id="nav-placeholder"></div>
@@ -1400,7 +1401,7 @@
           <div class="ranking-panel-box">
             <div tabindex="0" role="region" aria-labelledby="caption-events" class="table-wrapper">
               <table class="ranking-table">
-                <caption id="caption-events">Top 5 Sự kiện được xem nhiều nhất</caption>
+              <caption id="caption-events">Top 5 Sự kiện được click nhiều nhất</caption>
                 <thead>
                   <tr>
                     <th>Hạng</th>
@@ -1657,6 +1658,24 @@
             }
           }
 
+          const clickEvents = Array.isArray(current?.clickRankings?.all)
+            ? current.clickRankings.all
+              .map(item => ({
+                ...item,
+                views: Number(item.clicks) || 0,
+                url: item.url || ''
+              }))
+              .sort((a, b) => (Number(b.clicks) || 0) - (Number(a.clicks) || 0))
+              .map((item, index) => ({ ...item, rank: index + 1 }))
+            : [];
+          if (clickEvents.length) {
+            window.YTC_CLICK_EVENTS_RANKING = clickEvents;
+            renderRankingTable('tbody-events', clickEvents.slice(0, 5), {
+              name: 'Nội dung',
+              meta: 'Loại click'
+            });
+          }
+
           const legacyViews = Number(legacy?.metrics?.totalHits) || 0;
           const currentViews = Number(current?.metrics?.pageviews) || 0;
           const currentVisitors = Number(current?.metrics?.visitorsYesterday ?? current?.metrics?.visitors) || 0;
@@ -1692,6 +1711,13 @@
 
           const groups = ['profiles', 'contests', 'events', 'articles'];
           for (const group of groups) {
+            if (group === 'events' && Array.isArray(window.YTC_CLICK_EVENTS_RANKING)) {
+              renderRankingTable('tbody-events', window.YTC_CLICK_EVENTS_RANKING.slice(0, 5), {
+                name: 'Nội dung',
+                meta: 'Loại click'
+              });
+              continue;
+            }
             const source = Array.isArray(WIKI_STATS_DATA.rankings[group]) ? WIKI_STATS_DATA.rankings[group] : [];
             const ranked = source
               .map(item => ({ ...item, views: viewsByPage.get(normalisePath(item.url)) || 0 }))
@@ -1769,5 +1795,6 @@
       }
     })();
   </script>
+  <script src="Asset/goatcounter-click-tracking.example.js" defer></script>
 </body>
 </html>

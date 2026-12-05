@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "source": "goatcounter",
+  "updatedAt": "2026-12-05T08:49:00+07:00",
+  "period": {
+    "from": "2026-12-05",
+    "to": "2026-12-05"
+  },
+  "yesterday": {
+    "date": "2026-12-04",
+    "from": "2026-12-03T17:00:00Z",
+    "to": "2026-12-04T17:00:00Z"
+  },
+  "metrics": {
+    "pageviews": 0,
+    "visitors": 0,
+    "visitorsYesterday": 0,
+    "visitorsPeriod": 0,
+    "sourceTotal": 0,
+    "sourceTotalEvents": 0
+  },
+  "events": {},
+  "rankings": {
+    "profiles": [],
+    "contests": [],
+    "events": [],
+    "articles": []
+  },
+  "notes": [
+    "Bootstrap snapshot created so the static site has a valid current analytics file before the scheduled GoatCounter workflow succeeds.",
+    "Values are intentionally zero; historical values remain in analytics-legacy.json and are not duplicated.",
+    "The scheduled workflow replaces this file after a successful GoatCounter API fetch."
+  ]
+}

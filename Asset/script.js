@@ -21,6 +21,21 @@ const BASE = window.location.protocol === "file:"
     ? "/young-training-club-wiki"
     : "";
 
+// Central API configuration. Page-specific globals remain supported for
+// deployments that use a different backend without editing this file.
+const API_CONFIG = Object.freeze({
+  localPageViewsBaseUrl: "http://localhost:3000",
+  productionPageViewsBaseUrl: "https://young-training-club-wiki-1.onrender.com"
+});
+
+function getPageViewsApiBaseUrl() {
+  const configuredUrl = window.YTC_PAGE_VIEWS_API_BASE_URL || window.YTC_QUIZ_API_BASE_URL;
+  const fallbackUrl = isLocalPreview
+    ? API_CONFIG.localPageViewsBaseUrl
+    : API_CONFIG.productionPageViewsBaseUrl;
+  return String(configuredUrl || fallbackUrl).replace(/\/+$/, "");
+}
+
 // ----- Icon SVG (thay cho emoji) -----
 const ICON_PATHS = {
   landmark: '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
@@ -443,7 +458,7 @@ function initCopyEmail() {
 function initVisitCounter() {
   const counterEl = document.getElementById("visit-counter");
   if (!counterEl) return;
-  const apiBase = String(window.YTC_PAGE_VIEWS_API_BASE_URL || window.YTC_QUIZ_API_BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
+  const apiBase = getPageViewsApiBaseUrl();
   counterEl.innerHTML = '<span style="opacity:0.6;font-size:13px;">Đang tải lượt truy cập…</span>';
   fetch(`${apiBase}/api/page-views?all=1`, { mode: "cors", cache: "no-store" })
     .then(response => {
@@ -492,7 +507,7 @@ if (fadeInEls.length) {
   relPath = relPath.replace(/^\/+/, "");
   if (!relPath) relPath = "index.html";
 
-  const apiBase = String(window.YTC_PAGE_VIEWS_API_BASE_URL || window.YTC_QUIZ_API_BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
+  const apiBase = getPageViewsApiBaseUrl();
   fetch(`${apiBase}/api/page-views`, {
     method: "POST",
     mode: "cors",

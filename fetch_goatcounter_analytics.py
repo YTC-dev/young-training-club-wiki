@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -23,6 +24,7 @@ from zoneinfo import ZoneInfo
 
 DEFAULT_OUTPUT = Path("Asset/analytics-current.json")
 DEFAULT_LEGACY = Path("Asset/analytics-legacy.json")
+CLICK_EVENT_PATTERN = re.compile(r"^/event/(article|mv)/([a-z0-9][a-z0-9-]*)$", re.IGNORECASE)
 
 
 def now_utc() -> datetime:
@@ -96,6 +98,51 @@ def hit_visitors(item: dict) -> int:
     return number(item.get("visitors", item.get("unique_visitors", 0)))
 
 
+def parse_click_event_path(path: str) -> tuple[str, str] | None:
+    """Return (content_type, content_id) for a supported click event path."""
+    match = CLICK_EVENT_PATTERN.fullmatch(path.rstrip("/"))
+    if not match:
+        return None
+    return match.group(1).lower(), match.group(2).lower()
+
+
+def build_click_rankings(hits: list[dict]) -> dict[str, list[dict]]:
+    """Aggregate only /event/article/<id> and /event/mv/<id> click paths."""
+    grouped: dict[tuple[str, str], dict] = {}
+    for item in hits:
+        if not isinstance(item, dict):
+            continue
+        parsed = parse_click_event_path(hit_path(item))
+        if not parsed:
+            continue
+        content_type, content_id = parsed
+        key = (content_type, content_id)
+        record = grouped.setdefault(key, {
+            "name": str(item.get("title") or content_id),
+            "meta": content_type.upper(),
+            "id": content_id,
+            "type": content_type,
+            "eventPath": f"/event/{content_type}/{content_id}",
+            "clicks": 0,
+            "views": 0,
+            "source": "goatcounter-click",
+        })
+        record["clicks"] += hit_pageviews(item)
+        record["views"] = record["clicks"]
+        if item.get("title"):
+            record["name"] = str(item["title"])
+
+    ranked = sorted(
+        grouped.values(),
+        key=lambda value: (-value["clicks"], value["type"], value["id"]),
+    )
+    return {
+        "all": ranked,
+        "articles": [item for item in ranked if item["type"] == "article"],
+        "mv": [item for item in ranked if item["type"] == "mv"],
+    }
+
+
 def build_rankings(legacy: dict, hits: list[dict]) -> dict[str, list[dict]]:
     by_path = {}
     for item in hits:
@@ -118,11 +165,15 @@ def build_rankings(legacy: dict, hits: list[dict]) -> dict[str, list[dict]]:
             output[-1]["visitors"] = hit_visitors(stat)
         return sorted(output, key=lambda value: value.get("views", 0), reverse=True)
 
+    click_rankings = build_click_rankings(hits)
     return {
         "profiles": map_group("profiles"),
         "contests": map_group("contests"),
         "events": map_group("events"),
         "articles": map_group("articles"),
+        "clickEvents": click_rankings["all"],
+        "articleClicks": click_rankings["articles"],
+        "mvClicks": click_rankings["mv"],
     }
 
 
@@ -161,7 +212,8 @@ def main() -> int:
     hits_params = {
         "start": iso_hour(start),
         "end": iso_hour(end),
-        "limit": 500,
+        # GoatCounter API documents a maximum of 100 pages for this endpoint.
+        "limit": 100,
         "path_by_name": "true",
     }
     base = f"https://{site}/api/v0"
@@ -180,6 +232,8 @@ def main() -> int:
     if not isinstance(hits, list):
         hits = []
 
+    typed_hits = [item for item in hits if isinstance(item, dict)]
+    click_rankings = build_click_rankings(typed_hits)
     total_pageviews = sum(hit_pageviews(item) for item in hits if isinstance(item, dict))
     total_visitors = number(yesterday_payload.get("total"))
     event_items = [
@@ -210,10 +264,12 @@ def main() -> int:
             "sourceTotalEvents": total_payload.get("total_events"),
         },
         "events": events,
-        "rankings": build_rankings(legacy, [item for item in hits if isinstance(item, dict)]),
+        "rankings": build_rankings(legacy, typed_hits),
+        "clickRankings": click_rankings,
         "notes": [
             "GoatCounter statistics for the configured date range.",
             "The visitors KPI is the GoatCounter total for the previous Vietnam calendar day.",
+            "Click rankings only include /event/article/<id> and /event/mv/<id> paths.",
             "The API token is not stored in this file.",
         ],
     }
