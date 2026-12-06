@@ -348,6 +348,7 @@ def main() -> int:
 
     typed_hits = [item for item in hits if isinstance(item, dict)]
     click_rankings = build_click_rankings(typed_hits)
+    event_click_rankings = build_event_click_rankings(typed_hits)
     total_pageviews = sum(hit_pageviews(item) for item in hits if isinstance(item, dict))
     total_visitors = number(yesterday_payload.get("total"))
     event_items = [
