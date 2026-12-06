@@ -664,6 +664,48 @@
       transform: scale(1.04);
     }
 
+    .event-card:has(.event-card__img-placeholder-honor) {
+      border-color: rgba(217, 119, 6, 0.28);
+      box-shadow:
+        0 10px 28px rgba(180, 83, 9, 0.09),
+        0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .event-card:has(.event-card__img-placeholder-honor):hover {
+      border-color: rgba(217, 119, 6, 0.58);
+      box-shadow:
+        0 18px 40px rgba(180, 83, 9, 0.16),
+        0 0 0 1px rgba(245, 158, 11, 0.2);
+    }
+
+    .event-card:has(.event-card__img-placeholder-honor-2) {
+      border-color: rgba(37, 99, 235, 0.26);
+      box-shadow:
+        0 10px 28px rgba(30, 64, 175, 0.09),
+        0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .event-card:has(.event-card__img-placeholder-honor-2):hover {
+      border-color: rgba(37, 99, 235, 0.55);
+      box-shadow:
+        0 18px 40px rgba(30, 64, 175, 0.16),
+        0 0 0 1px rgba(59, 130, 246, 0.2);
+    }
+
+    .event-card:has(.event-card__img-placeholder-honor-3) {
+      border-color: rgba(234, 88, 12, 0.28);
+      box-shadow:
+        0 10px 28px rgba(154, 52, 18, 0.09),
+        0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .event-card:has(.event-card__img-placeholder-honor-3):hover {
+      border-color: rgba(234, 88, 12, 0.55);
+      box-shadow:
+        0 18px 40px rgba(154, 52, 18, 0.16),
+        0 0 0 1px rgba(249, 115, 22, 0.2);
+    }
+
     .event-card__img-placeholder,
     .event-card__img-placeholder-honor,
     .event-card__img-placeholder-honor-2,
@@ -682,82 +724,122 @@
       color: var(--blue-accent);
     }
 
-    .event-card__img-placeholder-honor {
+    .event-card__img-placeholder-honor,
+    .event-card__img-placeholder-honor-2,
+    .event-card__img-placeholder-honor-3 {
       position: relative;
       isolation: isolate;
       overflow: hidden;
       box-sizing: border-box;
-      background:
-        radial-gradient(ellipse at 50% 42%, rgba(255, 248, 200, 0.32), transparent 38%),
-        linear-gradient(145deg, #f8dfa0 0%, #dfa12f 55%, #a94c12 100%);
-      color: #fff7d6;
       padding: 24px;
     }
 
-    .event-card__img-placeholder-honor::before {
+    .event-card__img-placeholder-honor {
+      background:
+        radial-gradient(circle at 50% 44%, rgba(255, 251, 224, 0.46) 0%, transparent 46%),
+        radial-gradient(circle at 18% 18%, rgba(255, 243, 196, 0.28), transparent 42%),
+        linear-gradient(145deg, #fde68a 0%, #e5a935 48%, #9a3e0e 100%);
+      color: #fff7d6;
+    }
+
+    .event-card__img-placeholder-honor::before,
+    .event-card__img-placeholder-honor-2::before,
+    .event-card__img-placeholder-honor-3::before {
       content: "";
       position: absolute;
       z-index: 0;
       top: 50%;
       left: 50%;
-      width: 148px;
+      width: 146px;
       aspect-ratio: 1;
-      border: 1px solid rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.68);
       border-radius: 50%;
       box-shadow:
         0 0 0 10px rgba(255, 255, 255, 0.1),
-        0 0 34px rgba(255, 255, 255, 0.2);
+        0 0 0 22px rgba(255, 255, 255, 0.05),
+        0 0 36px rgba(255, 255, 255, 0.24);
       transform: translate(-50%, -50%);
       pointer-events: none;
+      animation: honorHaloPulse 4.5s ease-in-out infinite;
     }
 
-    .event-card__img-placeholder-honor::after {
+    .event-card__img-placeholder-honor::after,
+    .event-card__img-placeholder-honor-2::after,
+    .event-card__img-placeholder-honor-3::after {
       content: "";
       position: absolute;
       z-index: 0;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 27%, rgba(255, 235, 182, 0.9) 0 1px, transparent 2px),
-        radial-gradient(circle at 78% 32%, rgba(255, 235, 182, 0.75) 0 1px, transparent 2px),
-        radial-gradient(circle at 24% 76%, rgba(255, 235, 182, 0.65) 0 1px, transparent 2px),
-        radial-gradient(circle at 80% 73%, rgba(255, 235, 182, 0.8) 0 1px, transparent 2px);
+        radial-gradient(circle at 20% 25%, rgba(255, 248, 220, 0.95) 0 1.4px, transparent 2.6px),
+        radial-gradient(circle at 79% 29%, rgba(255, 248, 220, 0.8) 0 1.2px, transparent 2.4px),
+        radial-gradient(circle at 24% 76%, rgba(255, 248, 220, 0.72) 0 1.2px, transparent 2.4px),
+        radial-gradient(circle at 80% 74%, rgba(255, 248, 220, 0.88) 0 1.4px, transparent 2.6px),
+        radial-gradient(circle at 52% 14%, rgba(255, 255, 255, 0.7) 0 1px, transparent 2.2px),
+        linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.26) 50%, transparent 75%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 240% 100%;
+      background-position: 0 0, 0 0, 0 0, 0 0, 0 0, -140% 0;
+      transition: background-position 0.75s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
 
-    .event-card__img-placeholder-honor svg {
+    .event-card:hover .event-card__img-placeholder-honor::after,
+    .event-card:hover .event-card__img-placeholder-honor-2::after,
+    .event-card:hover .event-card__img-placeholder-honor-3::after {
+      background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 140% 0;
+    }
+
+    .event-card__img-placeholder-honor svg,
+    .event-card__img-placeholder-honor-2 svg,
+    .event-card__img-placeholder-honor-3 svg {
       position: relative;
       z-index: 1;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      animation: honorStarFloat 4s ease-in-out infinite;
+    }
+
+    .event-card:hover .event-card__img-placeholder-honor svg,
+    .event-card:hover .event-card__img-placeholder-honor-2 svg,
+    .event-card:hover .event-card__img-placeholder-honor-3 svg {
+      transform: scale(1.14) rotate(8deg);
+    }
+
+    .event-card__img-placeholder-honor svg {
       filter:
-        drop-shadow(0 3px 6px rgba(120, 53, 15, 0.45))
-        drop-shadow(0 0 8px rgba(255, 244, 190, 0.48));
+        drop-shadow(0 5px 10px rgba(120, 53, 15, 0.48))
+        drop-shadow(0 0 14px rgba(255, 244, 190, 0.65));
     }
 
     .event-card__img-placeholder-honor svg polygon {
-      fill: #fff2bf;
-      stroke: #fff9e8;
+      fill: #fff6cc;
+      stroke: #fffbeb;
     }
 
     .event-card__img-placeholder-honor-2 {
-      background: linear-gradient(145deg, #7dd3fc 0%, #2563eb 55%, #172554 100%);
+      background:
+        radial-gradient(circle at 50% 44%, rgba(224, 242, 254, 0.38) 0%, transparent 46%),
+        radial-gradient(circle at 18% 18%, rgba(186, 230, 253, 0.25), transparent 42%),
+        linear-gradient(145deg, #7dd3fc 0%, #2563eb 50%, #172554 100%);
       color: #fff;
-      padding: 24px;
     }
 
     .event-card__img-placeholder-honor-2 svg polygon {
-      fill: #dbeafe;
-      stroke: #eff6ff;
+      fill: #e0f2fe;
+      stroke: #f8fafc;
     }
 
     .event-card__img-placeholder-honor-2 svg {
       filter:
-        drop-shadow(0 3px 6px rgba(15, 23, 42, 0.45))
-        drop-shadow(0 0 8px rgba(191, 219, 254, 0.55));
+        drop-shadow(0 5px 10px rgba(15, 23, 42, 0.48))
+        drop-shadow(0 0 14px rgba(191, 219, 254, 0.65));
     }
 
     .event-card__img-placeholder-honor-3 {
-      background: linear-gradient(145deg, #fdba74 0%, #ea580c 55%, #7f1d1d 100%);
+      background:
+        radial-gradient(circle at 50% 44%, rgba(255, 237, 213, 0.38) 0%, transparent 46%),
+        radial-gradient(circle at 18% 18%, rgba(254, 215, 170, 0.25), transparent 42%),
+        linear-gradient(145deg, #fdba74 0%, #ea580c 50%, #7f1d1d 100%);
       color: #fff;
-      padding: 24px;
     }
 
     .event-card__img-placeholder-honor-3 svg polygon {
@@ -767,8 +849,28 @@
 
     .event-card__img-placeholder-honor-3 svg {
       filter:
-        drop-shadow(0 3px 6px rgba(67, 20, 7, 0.5))
-        drop-shadow(0 0 8px rgba(255, 220, 190, 0.5));
+        drop-shadow(0 5px 10px rgba(67, 20, 7, 0.52))
+        drop-shadow(0 0 14px rgba(255, 220, 190, 0.62));
+    }
+
+    @keyframes honorHaloPulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.9;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.06);
+        opacity: 1;
+      }
+    }
+
+    @keyframes honorStarFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-3px);
+      }
     }
 
     .event-card__body {
@@ -777,6 +879,27 @@
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
+    }
+
+    .event-card__img-placeholder-honor + .event-card__body {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(253, 230, 138, 0.28) 0%, transparent 55%),
+        linear-gradient(135deg, #fffefb 0%, #fef9ea 55%, #fdf2d6 100%);
+      border-left: 1px solid rgba(217, 119, 6, 0.14);
+    }
+
+    .event-card__img-placeholder-honor-2 + .event-card__body {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(147, 197, 253, 0.24) 0%, transparent 55%),
+        linear-gradient(135deg, #f8fbff 0%, #eff6ff 55%, #e2eeff 100%);
+      border-left: 1px solid rgba(37, 99, 235, 0.14);
+    }
+
+    .event-card__img-placeholder-honor-3 + .event-card__body {
+      background:
+        radial-gradient(circle at 100% 0%, rgba(253, 186, 116, 0.26) 0%, transparent 55%),
+        linear-gradient(135deg, #fffcfa 0%, #fff3eb 55%, #ffe8d9 100%);
+      border-left: 1px solid rgba(234, 88, 12, 0.14);
     }
 
     .event-card__category {
@@ -793,6 +916,30 @@
       width: fit-content;
     }
 
+    .event-card__img-placeholder-honor + .event-card__body .event-card__category {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #92400e;
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.1);
+      letter-spacing: 0.02em;
+    }
+
+    .event-card__img-placeholder-honor-2 + .event-card__body .event-card__category {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      color: #1e40af;
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+      letter-spacing: 0.02em;
+    }
+
+    .event-card__img-placeholder-honor-3 + .event-card__body .event-card__category {
+      background: linear-gradient(135deg, #ffedd5, #fed7aa);
+      color: #9a3412;
+      border: 1px solid rgba(234, 88, 12, 0.26);
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.1);
+      letter-spacing: 0.02em;
+    }
+
     .event-card__title {
       font-size: 1.05rem;
       font-weight: 700;
@@ -806,47 +953,83 @@
       font-weight: 600;
       color: #334155;
       line-height: 1.45;
-      margin: 0 0 4px;
-      padding: 5px 10px;
+      margin: 0 0 6px;
+      padding: 6px 12px;
       display: block;
-      background: linear-gradient(105deg, rgba(248, 223, 160, 0.24), rgba(255, 255, 255, 0.96) 82%);
-      border: 1px solid rgba(217, 119, 6, 0.14);
-      border-left: 3px solid #dfa12f;
-      border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      background: linear-gradient(105deg, rgba(254, 243, 199, 0.52), rgba(255, 255, 255, 0.92) 78%);
+      border: 1px solid rgba(217, 119, 6, 0.16);
+      border-left: 3.5px solid #d97706;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(180, 83, 9, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .event-card__list:hover {
+      transform: translateX(2px);
+      background: linear-gradient(105deg, rgba(254, 243, 199, 0.72), rgba(255, 255, 255, 0.98) 78%);
+      box-shadow: 0 4px 10px rgba(180, 83, 9, 0.09);
     }
 
     .event-card__list b {
       display: inline-block;
-      margin: 1px 0 0 3px;
-      padding: 1px 7px;
+      margin: 1px 0 0 4px;
+      padding: 1px 8px;
       border-radius: 999px;
-      background: rgba(248, 223, 160, 0.38);
+      background: rgba(253, 230, 138, 0.48);
+      border: 1px solid rgba(217, 119, 6, 0.2);
       color: #8a4b09;
-      font-size: 0.82em;
+      font-size: 0.8em;
+      font-weight: 700;
       line-height: 1.4;
+    }
+
+    .event-card__img-placeholder-honor-2 + .event-card__body .event-card__list:not(a) {
+      background: linear-gradient(105deg, rgba(219, 234, 254, 0.45), rgba(255, 255, 255, 0.92) 78%);
+      border-color: rgba(37, 99, 235, 0.16);
+      border-left-color: #2563eb;
+    }
+
+    .event-card__img-placeholder-honor-2 + .event-card__body .event-card__list:not(a) b {
+      background: rgba(219, 234, 254, 0.72);
+      border-color: rgba(37, 99, 235, 0.2);
+      color: #1e40af;
+    }
+
+    .event-card__img-placeholder-honor-3 + .event-card__body .event-card__list:not(a) {
+      background: linear-gradient(105deg, rgba(255, 237, 213, 0.55), rgba(255, 255, 255, 0.92) 78%);
+      border-color: rgba(234, 88, 12, 0.16);
+      border-left-color: #ea580c;
+    }
+
+    .event-card__img-placeholder-honor-3 + .event-card__body .event-card__list:not(a) b {
+      background: rgba(254, 215, 170, 0.55);
+      border-color: rgba(234, 88, 12, 0.22);
+      color: #9a3412;
     }
 
     a.event-card__list {
       color: #1e40af;
       text-decoration: none;
-      background: linear-gradient(105deg, rgba(219, 234, 254, 0.78), rgba(255, 255, 255, 0.96) 82%);
-      border-color: rgba(37, 99, 235, 0.16);
-      border-left-color: #3b82f6;
-      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      background: linear-gradient(105deg, rgba(219, 234, 254, 0.78), rgba(255, 255, 255, 0.96) 80%);
+      border-color: rgba(37, 99, 235, 0.2);
+      border-left: 3.5px solid #2563eb;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.06);
     }
 
     a.event-card__list b {
-      background: rgba(219, 234, 254, 0.9);
+      background: rgba(219, 234, 254, 0.92);
+      border-color: rgba(37, 99, 235, 0.22);
       color: #1e40af;
     }
 
     a.event-card__list:hover {
       color: #1e3a8a;
-      background: linear-gradient(105deg, rgba(219, 234, 254, 0.98), rgba(255, 255, 255, 0.98) 82%);
-      transform: translateX(2px);
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1);
+      background: linear-gradient(105deg, rgba(191, 219, 254, 0.78), rgba(255, 255, 255, 0.98) 80%);
+      border-color: rgba(37, 99, 235, 0.35);
+      transform: translateX(4px);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
       text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     a.event-card__list:focus-visible {
@@ -1391,6 +1574,12 @@
       }
       .event-card__body {
         padding: 16px;
+      }
+      .event-card__img-placeholder-honor + .event-card__body,
+      .event-card__img-placeholder-honor-2 + .event-card__body,
+      .event-card__img-placeholder-honor-3 + .event-card__body {
+        border-left: none;
+        border-top: 1px solid rgba(217, 119, 6, 0.14);
       }
       .gen-container {
         padding: 20px 14px;
