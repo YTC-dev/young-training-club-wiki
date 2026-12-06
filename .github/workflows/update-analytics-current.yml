@@ -41,11 +41,20 @@ jobs:
         env:
           GOATCOUNTER_SITE: ${{ secrets.GOATCOUNTER_SITE }}
           GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+          ANALYTICS_API_URL: ${{ secrets.ANALYTICS_API_URL }}
+          ANALYTICS_INGEST_TOKEN: ${{ secrets.ANALYTICS_INGEST_TOKEN }}
         run: |
-          python sync_goatcounter_analytics.py \
-            --legacy Asset/analytics-legacy.json \
-            --output Asset/analytics-current.json \
+          args=(
+            --legacy Asset/analytics-legacy.json
+            --output Asset/analytics-current.json
             --days 30
+          )
+          if [ -n "$ANALYTICS_API_URL" ] && [ -n "$ANALYTICS_INGEST_TOKEN" ]; then
+            args+=(--ingest-url "$ANALYTICS_API_URL")
+          else
+            echo "Analytics MongoDB ingest is not configured; writing JSON snapshot only."
+          fi
+          python sync_goatcounter_analytics.py "${args[@]}"
 
       - name: Commit and push analytics snapshot
         run: |

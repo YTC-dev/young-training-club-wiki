@@ -1498,7 +1498,7 @@
           </div>
         </div>
       </div>
-      <p class="section-desc analytics-update-note">Số lượt xem được cập nhật trực tiếp qua hệ thống thống kê của Wiki. Hãy tải lại trang để xem số liệu mới nhất.</p>
+      <p class="section-desc analytics-update-note">Dữ liệu lượt xem và lượt click được lưu tại hệ thống thống kê, sau đó đồng bộ vào snapshot theo lịch. Sau khi click, hãy chờ lần đồng bộ kế tiếp rồi tải lại trang để xem kết quả.</p>
     </div>
   </section>
 
@@ -1799,6 +1799,26 @@
         }
       }
 
+      async function loadMongoAnalytics() {
+        const apiBase = String(window.YTC_PAGE_VIEWS_API_BASE_URL || '').replace(/\/+$/, '');
+        if (!apiBase) return;
+        try {
+          const response = await fetch(`${apiBase}/api/analytics/top-events?limit=5&refresh=${Date.now()}`, { cache: 'no-store' });
+          if (!response.ok) return;
+          const payload = await response.json();
+          const events = Array.isArray(payload.events) ? payload.events : [];
+          if (!events.length) return;
+          const clickEvents = events
+            .map(item => ({ ...item, views: Number(item.clicks) || 0, url: item.url || `news.html#global-search-activity-${item.id || ''}` }))
+            .sort((a, b) => (Number(b.clicks) || 0) - (Number(a.clicks) || 0))
+            .map((item, index) => ({ ...item, rank: index + 1 }));
+          window.YTC_CLICK_EVENTS_RANKING = clickEvents;
+          renderRankingTable('tbody-events', clickEvents, { name: 'Nội dung', meta: 'Nút được click', metric: 'Lượt click' });
+        } catch (_) {
+          // Giữ dữ liệu snapshot JSON nếu MongoDB API chưa sẵn sàng.
+        }
+      }
+
       async function loadLivePageViews() {
         const apiBase = String(window.YTC_PAGE_VIEWS_API_BASE_URL || '').replace(/\/+$/, '');
         if (!apiBase) return;
@@ -1850,7 +1870,7 @@
         }
       }
 
-      loadStaticAnalytics().then(loadLivePageViews);
+      loadStaticAnalytics().then(loadMongoAnalytics).then(loadLivePageViews);
 
       // Accessible Tabs + Arrow Navigation + hidden="until-found" sync
       const tablist = document.querySelector('.ranking-tablist');

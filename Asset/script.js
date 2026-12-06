@@ -459,6 +459,8 @@ function initGoatCounterClickTracking() {
   if (window.__YTC_GOATCOUNTER_CLICK_TRACKING_INSTALLED__) return;
   window.__YTC_GOATCOUNTER_CLICK_TRACKING_INSTALLED__ = true;
 
+  const pendingEvents = [];
+
   const normaliseSegment = value => String(value || '')
     .trim()
     .toLowerCase()
@@ -468,11 +470,7 @@ function initGoatCounterClickTracking() {
     .replace(/^-+|-+$/g, '')
     .slice(0, 80);
 
-  document.addEventListener('click', event => {
-    const link = event.target.closest('[data-ytc-goatcounter-click]');
-    const counter = window.goatcounter;
-    if (!link || !counter || typeof counter.count !== 'function') return;
-
+  const buildEventPayload = link => {
     const card = link.closest('[id^="global-search-activity-"]');
     const type = card
       ? (link.classList.contains('event-card__link--media') ? 'mv' : 'article')
@@ -484,15 +482,40 @@ function initGoatCounterClickTracking() {
       || link.dataset.ytcContentTitle
       || link.textContent
       || `/event/${type}/${id}`).trim();
-
-    counter.count({
+    return {
       path: `/event/${type}/${id || 'unknown'}`,
       title,
       event: true,
       no_session: true,
       callback: function noop() {}
-    });
+    };
+  };
+
+  const flushPendingEvents = () => {
+    const counter = window.goatcounter;
+    if (!counter || typeof counter.count !== 'function') return;
+    while (pendingEvents.length) counter.count(pendingEvents.shift());
+  };
+
+  const sendEvent = payload => {
+    const counter = window.goatcounter;
+    if (!counter || typeof counter.count !== 'function') {
+      pendingEvents.push(payload);
+      return;
+    }
+    counter.count(payload);
+  };
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-ytc-goatcounter-click]');
+    if (!link) return;
+    sendEvent(buildEventPayload(link));
   }, { passive: true });
+
+  // GoatCounter is loaded with async in the document head. Retry only briefly
+  // so an early click is sent once the official tracker becomes available.
+  window.addEventListener('load', flushPendingEvents, { once: true });
+  [250, 1000, 2500].forEach(delay => window.setTimeout(flushPendingEvents, delay));
 }
 
 initGoatCounterClickTracking();

@@ -76,6 +76,38 @@ def api_get(base: str, token: str, path: str, params: dict[str, str | int] | Non
     return payload
 
 
+def api_post_snapshot(url: str, token: str, document: dict) -> dict:
+    ingest_document = {
+        "source": document.get("source"),
+        "updatedAt": document.get("updatedAt"),
+        "period": document.get("period"),
+        "metrics": document.get("metrics"),
+        "clickRankings": {"events": document.get("clickRankings", {}).get("events", [])},
+    }
+    request = Request(
+        url.rstrip('/') + '/api/analytics/snapshot',
+        data=json.dumps(ingest_document, ensure_ascii=False).encode('utf-8'),
+        headers={
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-Analytics-Ingest-Token': token,
+            'User-Agent': 'YTC-Wiki-GoatCounter-Sync/1.0',
+        },
+        method='POST',
+    )
+    try:
+        with urlopen(request, timeout=20) as response:
+            payload = json.loads(response.read().decode('utf-8'))
+    except HTTPError as exc:
+        body = exc.read().decode('utf-8', errors='replace')[:500]
+        raise RuntimeError(f'Analytics ingest HTTP {exc.code}: {body}') from exc
+    except (URLError, TimeoutError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f'Analytics ingest request failed: {exc}') from exc
+    if not isinstance(payload, dict):
+        raise RuntimeError('Unexpected analytics ingest response')
+    return payload
+
+
 def relative_path(url: str) -> str:
     value = url.split("?", 1)[0].split("#", 1)[0]
     marker = "/young-training-club-wiki/"
@@ -263,6 +295,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--legacy", type=Path, default=DEFAULT_LEGACY)
     parser.add_argument("--days", type=int, default=30, help="GoatCounter date range; default: 30")
+    parser.add_argument("--ingest-url", default=os.environ.get("ANALYTICS_API_URL", "").strip(), help="Optional backend base URL for MongoDB snapshot ingest")
     args = parser.parse_args()
 
     site = os.environ.get("GOATCOUNTER_SITE", "").strip()
@@ -364,6 +397,17 @@ def main() -> int:
     temporary.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(args.output)
     print(f"Wrote {args.output} ({len(hits)} paths, {total_pageviews} pageviews)")
+    if args.ingest_url:
+        ingest_token = os.environ.get('ANALYTICS_INGEST_TOKEN', '').strip()
+        if not ingest_token:
+            print('ERROR: ANALYTICS_INGEST_TOKEN is required when --ingest-url is set', file=sys.stderr)
+            return 2
+        try:
+            result = api_post_snapshot(args.ingest_url, ingest_token, document)
+        except RuntimeError as exc:
+            print(f'ERROR: {exc}', file=sys.stderr)
+            return 1
+        print(f"MongoDB analytics snapshot ingested ({result.get('events', 0)} events)")
     return 0
 
 

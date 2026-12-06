@@ -9,6 +9,7 @@ const promClient = require('prom-client');
 const GameResult = require('./models/GameResult');
 const PlayerProgress = require('./models/PlayerProgress');
 const createPageViewModel = require('./models/PageView');
+const createAnalyticsSnapshotModel = require('./models/AnalyticsSnapshot');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -17,6 +18,7 @@ const PAGE_VIEWS_FLUSH_INTERVAL_MS = Number(process.env.PAGE_VIEWS_FLUSH_INTERVA
 const allowedOrigins = (process.env.CORS_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
 const pageViewsConnection = mongoose.createConnection();
 const PageView = createPageViewModel(pageViewsConnection);
+const AnalyticsSnapshot = createAnalyticsSnapshotModel(pageViewsConnection);
 const redisClient = process.env.REDIS_URL ? createClient({ url: process.env.REDIS_URL }) : null;
 let redisReady = false;
 promClient.collectDefaultMetrics({ prefix: 'ytc_' });
@@ -210,6 +212,71 @@ app.get('/api/page-views', async (req, res, next) => {
   } catch (error) { return next(error); }
 });
 
+// GoatCounter analytics are stored separately from page_views in the same page-views database.
+app.get('/api/analytics/top-events', async (req, res, next) => {
+  try {
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 5, 1), 20);
+    const snapshot = await AnalyticsSnapshot.findOne({ source: 'goatcounter' }).sort({ updatedAt: -1 }).lean();
+    return res.json({
+      source: 'mongodb',
+      updatedAt: snapshot ? snapshot.updatedAt : null,
+      period: snapshot ? { from: snapshot.periodFrom, to: snapshot.periodTo } : null,
+      metrics: snapshot ? snapshot.metrics : { pageviews: 0, visitors: 0 },
+      events: snapshot ? snapshot.events.slice(0, limit) : []
+    });
+  } catch (error) { return next(error); }
+});
+
+app.post('/api/analytics/snapshot', async (req, res, next) => {
+  try {
+    const expectedToken = String(process.env.ANALYTICS_INGEST_TOKEN || '').trim();
+    const suppliedToken = String(req.get('x-analytics-ingest-token') || '').trim();
+    if (!expectedToken || suppliedToken !== expectedToken) return res.status(401).json({ error: 'Unauthorized.' });
+
+    const body = req.body || {};
+    const period = body.period || {};
+    const from = typeof period.from === 'string' ? period.from.slice(0, 10) : '';
+    const to = typeof period.to === 'string' ? period.to.slice(0, 10) : '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to)) {
+      return res.status(400).json({ error: 'period.from and period.to must be YYYY-MM-DD.' });
+    }
+    if (body.source !== 'goatcounter') return res.status(400).json({ error: 'source must be goatcounter.' });
+
+    const events = (Array.isArray(body.clickRankings?.events) ? body.clickRankings.events : [])
+      .filter(item => item && typeof item === 'object')
+      .map(item => ({
+        id: String(item.id || '').slice(0, 160),
+        name: String(item.name || item.id || 'Unnamed event').slice(0, 240),
+        meta: String(item.meta || '').slice(0, 120),
+        clicks: Math.max(0, Number(item.clicks) || 0),
+        views: Math.max(0, Number(item.clicks) || 0),
+        url: String(item.url || `news.html#global-search-activity-${item.id || ''}`).slice(0, 320),
+        eventPath: String(item.eventPath || '').slice(0, 240)
+      }))
+      .filter(item => item.id)
+      .sort((a, b) => b.clicks - a.clicks || a.id.localeCompare(b.id))
+      .slice(0, 100);
+    const metrics = body.metrics || {};
+    const updatedAt = body.updatedAt && !Number.isNaN(Date.parse(body.updatedAt)) ? new Date(body.updatedAt) : new Date();
+    const saved = await AnalyticsSnapshot.findOneAndUpdate(
+      { source: body.source, periodFrom: from, periodTo: to },
+      {
+        $set: {
+          updatedAt,
+          events,
+          metrics: {
+            pageviews: Math.max(0, Number(metrics.pageviews) || 0),
+            visitors: Math.max(0, Number(metrics.visitorsYesterday ?? metrics.visitors) || 0)
+          }
+        },
+        $setOnInsert: { source: body.source, periodFrom: from, periodTo: to }
+      },
+      { upsert: true, new: true, setDefaultsOnInsert: true, lean: true }
+    );
+    return res.status(201).json({ ok: true, id: saved._id, period: { from, to }, events: events.length });
+  } catch (error) { return next(error); }
+});
+
 // Store only explicitly allowed fields; never accept MongoDB operators or arbitrary documents.
 app.post('/api/results', async (req, res, next) => {
   try {
@@ -355,6 +422,7 @@ async function start() {
     await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 10000 });
     await pageViewsConnection.openUri(process.env.PAGE_VIEWS_MONGO_URI, { serverSelectionTimeoutMS: 10000 });
     await PageView.createIndexes();
+    await AnalyticsSnapshot.createIndexes();
     if (redisClient) {
       redisClient.on('ready', () => { redisReady = true; redisReadyGauge.set(1); console.log('Đã kết nối Redis page views'); });
       redisClient.on('end', () => { redisReady = false; redisReadyGauge.set(0); console.warn('Redis page views đã ngắt kết nối; fallback MongoDB trực tiếp'); });
