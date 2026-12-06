@@ -5,7 +5,7 @@ Local fixture validation (no credentials/network):
     python test_goatcounter_click_events.py --fixture
 
 Live GoatCounter validation:
-    $env:GOATCOUNTER_SITE = 'ytcwiki.goatcounter.com'
+    $env:GOATCOUNTER_SITE = 'ytc-dev.goatcounter.com'
     $env:GOATCOUNTER_API_TOKEN = '...'
     python test_goatcounter_click_events.py --days 30
 

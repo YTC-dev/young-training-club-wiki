@@ -115,7 +115,7 @@ GOATCOUNTER_SITE
 Value là hostname GoatCounter, ví dụ:
 
 ```text
-ytcwiki.goatcounter.com
+ytc-dev.goatcounter.com
 ```
 
 Không nhập `https://` và không thêm `/api/v0`.

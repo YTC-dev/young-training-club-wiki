@@ -137,7 +137,8 @@ def main() -> int:
         assert all("Contest/" not in item.get("url", "") for item in filtered_articles)
 
     rendered = render_fixture_html(rows)
-    assert rendered.count('<tr>') == 5
+    # The table contains one header row plus one row for each rendered event.
+    assert rendered.count('<tr>') == len(rows) + 1
     assert 'id="tbody-events"' in rendered
     assert "12 click" in rendered and "5 click" in rendered
 

@@ -2,7 +2,7 @@
 """Fetch GoatCounter statistics and write Asset/analytics-current.json.
 
 Required environment variables:
-  GOATCOUNTER_SITE       Example: ytcwiki.goatcounter.com
+  GOATCOUNTER_SITE       Example: ytc-dev.goatcounter.com
   GOATCOUNTER_API_TOKEN  API key from GoatCounter account -> API
 
 The token is never written to the output file.

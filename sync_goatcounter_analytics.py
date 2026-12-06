@@ -6,12 +6,12 @@ API fetching, ranking aggregation, validation and atomic file replacement live
 in fetch_goatcounter_analytics.py so there is only one implementation.
 
 Required environment variables:
-  GOATCOUNTER_SITE       Example: ytcwiki.goatcounter.com
+  GOATCOUNTER_SITE       Example: ytc-dev.goatcounter.com
   GOATCOUNTER_API_TOKEN  GoatCounter API token
 
 Examples:
   PowerShell:
-    $env:GOATCOUNTER_SITE = 'ytcwiki.goatcounter.com'
+    $env:GOATCOUNTER_SITE = 'ytc-dev.goatcounter.com'
     $env:GOATCOUNTER_API_TOKEN = '...'
     python .\sync_goatcounter_analytics.py
 
