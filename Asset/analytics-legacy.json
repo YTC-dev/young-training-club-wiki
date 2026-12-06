@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "source": "hitscounter.dev",
-  "capturedAt": "2026-12-05T07:36:18+00:00",
+  "capturedAt": "2026-12-06T07:23:56+00:00",
   "period": {
     "from": "2026-08-13",
-    "to": "2026-12-05"
+    "to": "2026-12-06"
   },
   "metrics": {
     "totalHits": 306,
@@ -702,6 +702,15 @@
     {
       "date": "2026-12-05",
       "capturedAt": "2026-12-05T07:36:18+00:00",
+      "totalHits": 306,
+      "fetchedUniqueHits": 306,
+      "uniqueVisitors": 4,
+      "fetchComplete": true,
+      "failedRequests": 0
+    },
+    {
+      "date": "2026-12-06",
+      "capturedAt": "2026-12-06T07:23:56+00:00",
       "totalHits": 306,
       "fetchedUniqueHits": 306,
       "uniqueVisitors": 4,
