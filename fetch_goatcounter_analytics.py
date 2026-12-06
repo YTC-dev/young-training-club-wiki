@@ -143,6 +143,85 @@ def build_click_rankings(hits: list[dict]) -> dict[str, list[dict]]:
     }
 
 
+def build_event_click_rankings(hits: list[dict]) -> list[dict]:
+    """Aggregate News button clicks by event, combining article and MV paths."""
+    grouped: dict[str, dict] = {}
+    for item in hits:
+        if not isinstance(item, dict):
+            continue
+        parsed = parse_click_event_path(hit_path(item))
+        if not parsed:
+            continue
+        content_type, content_id = parsed
+        record = grouped.setdefault(content_id, {
+            "name": str(item.get("title") or content_id),
+            "meta": "",
+            "id": content_id,
+            "type": "event",
+            "eventPath": f"/event/{content_type}/{content_id}",
+            "url": f"news.html#global-search-activity-{content_id}",
+            "clicks": 0,
+            "views": 0,
+            "source": "goatcounter-click",
+            "clickTypes": set(),
+        })
+        record["clicks"] += hit_pageviews(item)
+        record["views"] = record["clicks"]
+        record["clickTypes"].add(content_type)
+        if item.get("title"):
+            record["name"] = str(item["title"])
+
+    ranked = []
+    for record in grouped.values():
+        types = record.pop("clickTypes")
+        record["meta"] = "Xem chi tiết + MV Recap" if types == {"article", "mv"} else (
+            "MV Recap" if types == {"mv"} else "Xem chi tiết"
+        )
+        ranked.append(record)
+    return sorted(ranked, key=lambda value: (-value["clicks"], value["id"]))
+
+
+def is_wiki_article_path(path: str) -> bool:
+    """Return whether a path is a normal Wiki page for the articles ranking."""
+    value = path.lstrip("/").lower()
+    return (
+        value.endswith(".html")
+        and not value.startswith("member/")
+        and not value.startswith("contest/")
+        and not value.startswith("event/")
+        and value != "member.html"
+    )
+
+
+def build_article_ranking(legacy: dict, hits: list[dict]) -> list[dict]:
+    """Rank every tracked Wiki HTML page except profiles and Contest pages."""
+    legacy_by_path = {
+        relative_path(str(item.get("url", ""))).lstrip("/").lower(): item
+        for item in legacy.get("rankings", {}).get("articles", [])
+        if item.get("url")
+    }
+    output = []
+    seen: set[str] = set()
+    for item in hits:
+        if not isinstance(item, dict):
+            continue
+        path = relative_path(hit_path(item)).lstrip("/")
+        key = path.lower()
+        if key in seen or not is_wiki_article_path(path):
+            continue
+        seen.add(key)
+        legacy_item = legacy_by_path.get(key, {})
+        output.append({
+            "name": str(item.get("title") or legacy_item.get("name") or path),
+            "meta": str(legacy_item.get("meta") or "Wiki"),
+            "url": path,
+            "trackUrl": legacy_item.get("trackUrl") or path,
+            "views": hit_pageviews(item),
+            "visitors": hit_visitors(item),
+        })
+    return sorted(output, key=lambda value: (-value["views"], value["name"].lower()))
+
+
 def build_rankings(legacy: dict, hits: list[dict]) -> dict[str, list[dict]]:
     by_path = {}
     for item in hits:
@@ -166,14 +245,16 @@ def build_rankings(legacy: dict, hits: list[dict]) -> dict[str, list[dict]]:
         return sorted(output, key=lambda value: value.get("views", 0), reverse=True)
 
     click_rankings = build_click_rankings(hits)
+    event_click_rankings = build_event_click_rankings(hits)
     return {
         "profiles": map_group("profiles"),
         "contests": map_group("contests"),
         "events": map_group("events"),
-        "articles": map_group("articles"),
+        "articles": build_article_ranking(legacy, hits),
         "clickEvents": click_rankings["all"],
         "articleClicks": click_rankings["articles"],
         "mvClicks": click_rankings["mv"],
+        "eventClicks": event_click_rankings,
     }
 
 
@@ -265,11 +346,15 @@ def main() -> int:
         },
         "events": events,
         "rankings": build_rankings(legacy, typed_hits),
-        "clickRankings": click_rankings,
+        "clickRankings": {
+            **click_rankings,
+            "events": event_click_rankings,
+        },
         "notes": [
             "GoatCounter statistics for the configured date range.",
             "The visitors KPI is the GoatCounter total for the previous Vietnam calendar day.",
-            "Click rankings only include /event/article/<id> and /event/mv/<id> paths.",
+            "Click rankings only include /event/article/<id> and /event/mv/<id> paths; event rankings combine both paths by event ID.",
+            "Article rankings include tracked Wiki HTML pages except Member/ profiles and Contest/ pages.",
             "The API token is not stored in this file.",
         ],
     }

@@ -110,6 +110,8 @@
     .wiki-section {
       padding: 38px 0;
       position: relative;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 760px;
     }
 
     .section-header {
@@ -619,6 +621,9 @@
     /* ===== 3. CONTENT RANKING (TABS + RESPONSIVE TABLE) ===== */
     .ranking-shell {
       padding: 24px 26px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(161, 227, 255, 0.62);
+      box-shadow: 0 10px 28px rgba(29, 78, 216, 0.07);
     }
 
     .ranking-tablist {
@@ -714,16 +719,38 @@
       border-spacing: 0;
       text-align: left;
       font-size: 0.94rem;
+      font-variant-numeric: tabular-nums;
     }
 
     .ranking-table caption {
       text-align: left;
-      padding: 14px 18px 10px;
+      padding: 16px 18px 12px;
       font-weight: 700;
       font-size: 0.92rem;
       color: #475569;
       background: #f8fbff;
       border-bottom: 1px solid #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .ranking-table caption::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin: 0 8px 1px 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0983fe, #00d4ff);
+      box-shadow: 0 0 0 4px #e0f2fe;
+    }
+
+    .ranking-table caption[data-caption-note]::after {
+      content: attr(data-caption-note);
+      display: block;
+      margin-top: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #64748b;
     }
 
     .ranking-table thead {
@@ -841,6 +868,28 @@
       color: #04006b;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .ranking-empty {
+      padding: 26px 18px !important;
+      text-align: center;
+      color: #64748b !important;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      background: #f8fbff;
+    }
+
+    .ranking-empty strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #1e3a8a;
     }
 
     .rank-action-link {
@@ -1065,6 +1114,17 @@
       .table-wrapper {
         max-block-size: none;
         overflow: visible;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
   </style>
@@ -1335,7 +1395,7 @@
     <div class="container fade-in">
       <div class="section-header">
         <h2 class="section-title">3. Content Ranking</h2>
-        <p class="section-desc">Bảng xếp hạng những hồ sơ, cuộc thi, sự kiện và bài viết được quan tâm, xem nhiều nhất trên YTC Wiki</p>
+        <p class="section-desc">Bảng xếp hạng hồ sơ, cuộc thi, liên kết sự kiện được click và các trang Wiki được xem nhiều nhất</p>
       </div>
 
       <div class="stats-card ranking-shell">
@@ -1359,7 +1419,7 @@
           <div class="ranking-panel-box">
             <div tabindex="0" role="region" aria-labelledby="caption-profiles" class="table-wrapper">
               <table class="ranking-table">
-                <caption id="caption-profiles">Top 5 Profile thành viên được xem nhiều nhất</caption>
+                <caption id="caption-profiles" data-caption-note="Dữ liệu lượt xem profile từ thống kê Wiki">Top 5 Profile thành viên được xem nhiều nhất</caption>
                 <thead>
                   <tr>
                     <th>Hạng</th>
@@ -1380,7 +1440,7 @@
           <div class="ranking-panel-box">
             <div tabindex="0" role="region" aria-labelledby="caption-contests" class="table-wrapper">
               <table class="ranking-table">
-                <caption id="caption-contests">Top 3 Cuộc thi được xem nhiều nhất</caption>
+                <caption id="caption-contests" data-caption-note="Giữ nguyên bảng xếp hạng Top 3 cuộc thi">Top 3 Cuộc thi được xem nhiều nhất</caption>
                 <thead>
                   <tr>
                     <th>Hạng</th>
@@ -1401,13 +1461,13 @@
           <div class="ranking-panel-box">
             <div tabindex="0" role="region" aria-labelledby="caption-events" class="table-wrapper">
               <table class="ranking-table">
-              <caption id="caption-events">Top 5 Sự kiện được click nhiều nhất</caption>
+              <caption id="caption-events" data-caption-note="Gộp lượt click của nút Xem chi tiết và MV Recap theo từng event">Top 5 Sự kiện có nút liên kết được click nhiều nhất</caption>
                 <thead>
                   <tr>
                     <th>Hạng</th>
                     <th>Sự kiện</th>
-                    <th>Thời gian</th>
-                    <th>Lượt xem</th>
+                    <th>Nút được click</th>
+                    <th>Lượt click</th>
                     <th>Liên kết</th>
                   </tr>
                 </thead>
@@ -1422,7 +1482,7 @@
           <div class="ranking-panel-box">
             <div tabindex="0" role="region" aria-labelledby="caption-articles" class="table-wrapper">
               <table class="ranking-table">
-                <caption id="caption-articles">Top 5 Bài viết được xem nhiều nhất</caption>
+                <caption id="caption-articles" data-caption-note="Đã loại các trang Member/* và Contest/* khỏi bảng bài viết">Top 5 Bài viết được xem nhiều nhất</caption>
                 <thead>
                   <tr>
                     <th>Hạng</th>
@@ -1503,7 +1563,8 @@
             { rank: 5, name: 'Trần Đặng Bình Minh', meta: 'DHTI18A1CL', views: 18, url: 'Member/TranDangBinhMinh_DHTI18A1CL.html', avatar: 'Member/Profile/TranDangBinhMinhDHTI18A1CL.jpg' }
           ],
           contests: CONTEST_TRACKING_LIST.slice(0, 3).map((c, i) => ({ rank: i + 1, ...c, views: 0 })),
-          events: EVENT_TRACKING_LIST.slice(0, 5).map((e, i) => ({ rank: i + 1, ...e, views: 0 })),
+          // Top 5 sự kiện chỉ lấy từ click button trong News, không dùng page views.
+          events: [],
           articles: ARTICLE_TRACKING_LIST.slice(0, 5).map((a, i) => ({ rank: i + 1, ...a, views: 0 }))
         }
       };
@@ -1533,6 +1594,22 @@
         if (!tbody) return;
         tbody.textContent = '';
 
+        if (!Array.isArray(items) || !items.length) {
+          const emptyRow = document.createElement('tr');
+          const emptyCell = document.createElement('td');
+          emptyCell.className = 'ranking-empty';
+          emptyCell.colSpan = 5;
+          const emptyTitle = document.createElement('strong');
+          emptyTitle.textContent = labels.emptyTitle || 'Chưa có dữ liệu hiển thị';
+          const emptyMessage = document.createElement('span');
+          emptyMessage.textContent = labels.emptyMessage || 'Dữ liệu sẽ xuất hiện sau khi hệ thống thống kê ghi nhận lượt truy cập.';
+          emptyCell.append(emptyTitle, emptyMessage);
+          emptyRow.appendChild(emptyCell);
+          tbody.appendChild(emptyRow);
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
         for (const item of items) {
           const tr = document.createElement('tr');
 
@@ -1572,10 +1649,11 @@
           tr.appendChild(tdMeta);
 
           const tdViews = document.createElement('td');
-          tdViews.dataset.label = 'Lượt xem';
+          const metricLabel = labels.metric || 'Lượt xem';
+          tdViews.dataset.label = metricLabel;
           const viewsSpan = document.createElement('span');
           viewsSpan.className = 'rank-views';
-          viewsSpan.textContent = `${formatNum(item.views || 0)} lượt`;
+          viewsSpan.textContent = `${formatNum(item.views || 0)} ${metricLabel === 'Lượt click' ? 'click' : 'lượt'}`;
           tdViews.appendChild(viewsSpan);
           tr.appendChild(tdViews);
 
@@ -1588,13 +1666,18 @@
           tdAction.appendChild(actionLink);
           tr.appendChild(tdAction);
 
-          tbody.appendChild(tr);
+          fragment.appendChild(tr);
         }
+        tbody.appendChild(fragment);
       }
 
       renderRankingTable('tbody-profiles', WIKI_STATS_DATA.rankings.profiles, { name: 'Thành viên', meta: 'Lớp' });
       renderRankingTable('tbody-contests', WIKI_STATS_DATA.rankings.contests, { name: 'Cuộc thi', meta: 'Chuyên mục' });
-      renderRankingTable('tbody-events', WIKI_STATS_DATA.rankings.events, { name: 'Sự kiện', meta: 'Thời gian' });
+      renderRankingTable('tbody-events', WIKI_STATS_DATA.rankings.events, {
+        name: 'Sự kiện', meta: 'Nút được click', metric: 'Lượt click',
+        emptyTitle: 'Chưa có dữ liệu click event',
+        emptyMessage: 'GoatCounter chưa ghi nhận lượt click từ các nút trong News.'
+      });
       renderRankingTable('tbody-articles', WIKI_STATS_DATA.rankings.articles, { name: 'Bài viết', meta: 'Nhóm nội dung' });
 
       const ANALYTICS_FILES = [
@@ -1606,6 +1689,12 @@
         .split('?')[0]
         .replace(/^https?:\/\/[^/]+\/young-training-club-wiki\//, '')
         .replace(/^\//, '');
+
+      const isWikiArticle = item => {
+        const path = normalisePath(item?.url || item?.trackUrl).toLowerCase();
+        return Boolean(path) && !path.startsWith('member/') && !path.startsWith('contest/')
+          && !path.startsWith('event/') && path !== 'member.html';
+      };
 
       function mergeAnalyticsRankings(legacy, current, group) {
         const merged = new Map();
@@ -1648,22 +1737,35 @@
           const groups = ['profiles', 'contests', 'events', 'articles'];
           const rankings = {};
           for (const group of groups) {
+            if (group === 'events') {
+              rankings[group] = [];
+              continue;
+            }
             rankings[group] = mergeAnalyticsRankings(legacy, current, group);
+            if (group === 'articles') {
+              rankings[group] = rankings[group]
+                .filter(isWikiArticle)
+                .map((item, index) => ({ ...item, rank: index + 1 }));
+              window.YTC_ARTICLE_RANKING = rankings[group];
+            }
             if (rankings[group].length) {
               const limit = group === 'contests' ? 3 : 5;
               renderRankingTable(`tbody-${group}`, rankings[group].slice(0, limit), {
                 name: group === 'profiles' ? 'Thành viên' : group === 'contests' ? 'Cuộc thi' : group === 'events' ? 'Sự kiện' : 'Bài viết',
-                meta: group === 'profiles' ? 'Lớp' : group === 'contests' ? 'Chuyên mục' : group === 'events' ? 'Thời gian' : 'Nhóm nội dung'
+                meta: group === 'profiles' ? 'Lớp' : group === 'contests' ? 'Chuyên mục' : group === 'events' ? 'Nút được click' : 'Nhóm nội dung',
+                ...(group === 'events' ? { metric: 'Lượt click' } : {})
               });
             }
           }
 
-          const clickEvents = Array.isArray(current?.clickRankings?.all)
-            ? current.clickRankings.all
+          window.YTC_RANKING_SOURCES = rankings;
+
+          const clickEvents = Array.isArray(current?.clickRankings?.events)
+            ? current.clickRankings.events
               .map(item => ({
                 ...item,
                 views: Number(item.clicks) || 0,
-                url: item.url || ''
+                url: item.url || `news.html#global-search-activity-${item.id || ''}`
               }))
               .sort((a, b) => (Number(b.clicks) || 0) - (Number(a.clicks) || 0))
               .map((item, index) => ({ ...item, rank: index + 1 }))
@@ -1672,7 +1774,16 @@
             window.YTC_CLICK_EVENTS_RANKING = clickEvents;
             renderRankingTable('tbody-events', clickEvents.slice(0, 5), {
               name: 'Nội dung',
-              meta: 'Loại click'
+              meta: 'Nút được click',
+              metric: 'Lượt click'
+            });
+          } else {
+            renderRankingTable('tbody-events', [], {
+              name: 'Sự kiện',
+              meta: 'Nút được click',
+              metric: 'Lượt click',
+              emptyTitle: 'Chưa có dữ liệu click event',
+              emptyMessage: 'GoatCounter chưa ghi nhận lượt click từ các nút trong News.'
             });
           }
 
@@ -1711,15 +1822,20 @@
 
           const groups = ['profiles', 'contests', 'events', 'articles'];
           for (const group of groups) {
-            if (group === 'events' && Array.isArray(window.YTC_CLICK_EVENTS_RANKING)) {
-              renderRankingTable('tbody-events', window.YTC_CLICK_EVENTS_RANKING.slice(0, 5), {
-                name: 'Nội dung',
-                meta: 'Loại click'
-              });
+            if (group === 'events') {
+              if (Array.isArray(window.YTC_CLICK_EVENTS_RANKING)) {
+                renderRankingTable('tbody-events', window.YTC_CLICK_EVENTS_RANKING.slice(0, 5), {
+                  name: 'Nội dung',
+                  meta: 'Nút được click',
+                  metric: 'Lượt click'
+                });
+              }
               continue;
             }
-            const source = Array.isArray(WIKI_STATS_DATA.rankings[group]) ? WIKI_STATS_DATA.rankings[group] : [];
-            const ranked = source
+            const source = Array.isArray(window.YTC_RANKING_SOURCES?.[group])
+              ? window.YTC_RANKING_SOURCES[group]
+              : (Array.isArray(WIKI_STATS_DATA.rankings[group]) ? WIKI_STATS_DATA.rankings[group] : []);
+            const ranked = (group === 'articles' ? source.filter(isWikiArticle) : source)
               .map(item => ({ ...item, views: viewsByPage.get(normalisePath(item.url)) || 0 }))
               .sort((a, b) => b.views - a.views || String(a.name).localeCompare(String(b.name), 'vi'))
               .map((item, index) => ({ ...item, rank: index + 1 }));

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "source": "goatcounter-fixture",
+  "metrics": {"pageviews": 315, "visitorsYesterday": 4},
+  "rankings": {
+    "profiles": [
+      {"name": "Nguyễn Minh Ánh", "meta": "DHQT19A1HN", "url": "Member/NguyenMinhAnh_DHQT19A1HN.html", "views": 26},
+      {"name": "Tô Thu Trang", "meta": "DHTN19A3HN", "url": "Member/ToThuTrang_DHTN19A3HN.html", "views": 40}
+    ],
+    "contests": [
+      {"name": "RISING VOICE 2025 - The MC Talent Hunt", "meta": "MC - Giọng nói toàn trường", "url": "Contest/RisingVoice2025/RisingVoice2025.html", "views": 18},
+      {"name": "Cuộc thi ONE-TAKE 2026", "meta": "Podcast & Phim ngắn", "url": "Contest/Podcast/OneTake.html", "views": 31}
+    ],
+    "articles": [
+      {"name": "Trang chủ Young Training Club", "meta": "Trang chính", "url": "index.html", "views": 55},
+      {"name": "Tổng quan về Young Training Club Wiki", "meta": "Hệ thống Wiki", "url": "wiki.html", "views": 34},
+      {"name": "Nhật ký hoạt động YTC 2026", "meta": "Tin tức & Hoạt động", "url": "news.html", "views": 29},
+      {"name": "RISING VOICE 2025 - The MC Talent Hunt", "meta": "Cuộc thi", "url": "Contest/RisingVoice2025/RisingVoice2025.html", "views": 99},
+      {"name": "Hồ sơ Nguyễn Minh Ánh", "meta": "Profile", "url": "Member/NguyenMinhAnh_DHQT19A1HN.html", "views": 88}
+    ]
+  },
+  "clickRankings": {
+    "all": [
+      {"id": "recap-alpha", "type": "article", "name": "RECAP Alpha", "clicks": 8},
+      {"id": "recap-alpha", "type": "mv", "name": "RECAP Alpha", "clicks": 5},
+      {"id": "activity-beta", "type": "article", "name": "Hoạt động Beta", "clicks": 12}
+    ],
+    "articles": [{"id": "activity-beta", "name": "Hoạt động Beta", "clicks": 12}],
+    "mv": [{"id": "recap-alpha", "name": "RECAP Alpha", "clicks": 5}],
+    "events": [
+      {"id": "activity-beta", "name": "Hoạt động Beta", "meta": "Xem chi tiết", "clicks": 12, "url": "news.html#global-search-activity-activity-beta"},
+      {"id": "activity-delta", "name": "Hoạt động Delta", "meta": "Xem chi tiết", "clicks": 10, "url": "news.html#global-search-activity-activity-delta"},
+      {"id": "recap-alpha", "name": "RECAP Alpha", "meta": "Xem chi tiết + MV Recap", "clicks": 13, "url": "news.html#global-search-activity-recap-alpha"},
+      {"id": "recap-epsilon", "name": "RECAP Epsilon", "meta": "Xem chi tiết + MV Recap", "clicks": 7, "url": "news.html#global-search-activity-recap-epsilon"},
+      {"id": "recap-gamma", "name": "RECAP Gamma", "meta": "MV Recap", "clicks": 5, "url": "news.html#global-search-activity-recap-gamma"},
+      {"id": "activity-zeta", "name": "Hoạt động Zeta", "meta": "Xem chi tiết", "clicks": 2, "url": "news.html#global-search-activity-activity-zeta"}
+    ]
+  }
+}

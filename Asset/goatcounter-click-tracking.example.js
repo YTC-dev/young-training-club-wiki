@@ -30,6 +30,11 @@
 (function installYtcGoatCounterClickTracking() {
   'use strict';
 
+  // Asset/script.js installs the shared listener on normal YTC pages.
+  // Keep this example file compatible without double-counting clicks.
+  if (window.__YTC_GOATCOUNTER_CLICK_TRACKING_INSTALLED__) return;
+  window.__YTC_GOATCOUNTER_CLICK_TRACKING_INSTALLED__ = true;
+
   function normaliseSegment(value) {
     return String(value || '')
       .trim()
@@ -42,12 +47,22 @@
   }
 
   function eventPath(link) {
+    var card = link.closest('[id^="global-search-activity-"]');
     var type = normaliseSegment(link.dataset.ytcContentType) || 'article';
     var id = normaliseSegment(link.dataset.ytcContentId);
+    if (card) {
+      id = normaliseSegment(card.id.replace(/^global-search-activity-/, ''));
+      type = link.classList.contains('event-card__link--media') ? 'mv' : 'article';
+    }
     if (!id) {
       id = normaliseSegment(link.getAttribute('href')) || 'unknown';
     }
     return '/event/' + type + '/' + id;
+  }
+
+  function eventTitle(link) {
+    var cardTitle = link.closest('[id^="global-search-activity-"]')?.querySelector('.event-card__title');
+    return (cardTitle ? cardTitle.textContent : link.dataset.ytcContentTitle || link.textContent).trim();
   }
 
   function sendGoatCounterEvent(link) {
@@ -58,7 +73,7 @@
     }
 
     var path = eventPath(link);
-    var title = link.dataset.ytcContentTitle || link.textContent.trim();
+    var title = eventTitle(link);
 
     counter.count({
       path: path,

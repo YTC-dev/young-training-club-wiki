@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview ranking YTC Wiki</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, Segoe UI, Arial, sans-serif; color: #172554; background: #eef7ff; }
+    body { margin: 0; padding: 32px; }
+    main { max-width: 1120px; margin: auto; }
+    h1 { margin: 0 0 8px; color: #04006b; }
+    .note { margin: 0 0 24px; color: #64748b; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: white; border: 1px solid #ccecff; border-radius: 18px; padding: 20px; box-shadow: 0 10px 28px #1d4ed812; }
+    h2 { font-size: 1.05rem; margin: 0 0 14px; color: #04006b; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+    caption { text-align: left; font-weight: 700; margin-bottom: 10px; color: #0f172a; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 11px 8px; text-align: left; vertical-align: top; }
+    th { color: #64748b; font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; }
+    td:first-child { font-weight: 800; color: #04006b; width: 34px; }
+    .metric { white-space: nowrap; font-weight: 700; color: #04006b; }
+    .tag { display: inline-block; background: #e0f2fe; color: #075985; border-radius: 999px; padding: 4px 8px; font-size: .75rem; }
+    a { color: #0b70d1; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .excluded { margin-top: 20px; padding: 12px 14px; border-radius: 12px; background: #fff7ed; color: #9a3412; font-size: .86rem; }
+    @media (max-width: 760px) { body { padding: 16px; } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>YTC Wiki — Ranking preview</h1>
+  <p class="note">Fixture local: clickRankings.events và rankings.articles. Đây là bản xem thử, không gọi API production.</p>
+  <div class="grid">
+    <section class="card">
+      <h2>Top 5 Sự kiện có nút liên kết được click nhiều nhất</h2>
+      <table>
+        <caption>Click từ nút Xem chi tiết và MV Recap trong news.html</caption>
+        <thead><tr><th>#</th><th>Sự kiện</th><th>Nút</th><th>Lượt click</th></tr></thead>
+        <tbody id="events"></tbody>
+      </table>
+    </section>
+    <section class="card">
+      <h2>Top 5 Bài viết được xem nhiều nhất</h2>
+      <table>
+        <caption>Đã loại Member/* và Contest/*</caption>
+        <thead><tr><th>#</th><th>Bài viết / Trang</th><th>Nhóm</th><th>Lượt xem</th></tr></thead>
+        <tbody id="articles"></tbody>
+      </table>
+      <div class="excluded">Fixture có Rising Voice 2025 và một profile với lượt xem cao, nhưng cả hai không được hiển thị trong bảng bài viết.</div>
+    </section>
+  </div>
+</main>
+<script>
+const fixture = {
+  clickRankings: { events: [
+    {id:'activity-beta',name:'Hoạt động Beta',meta:'Xem chi tiết',clicks:12,url:'news.html#global-search-activity-activity-beta'},
+    {id:'activity-delta',name:'Hoạt động Delta',meta:'Xem chi tiết',clicks:10,url:'news.html#global-search-activity-activity-delta'},
+    {id:'recap-alpha',name:'RECAP Alpha',meta:'Xem chi tiết + MV Recap',clicks:13,url:'news.html#global-search-activity-recap-alpha'},
+    {id:'recap-epsilon',name:'RECAP Epsilon',meta:'Xem chi tiết + MV Recap',clicks:7,url:'news.html#global-search-activity-recap-epsilon'},
+    {id:'recap-gamma',name:'RECAP Gamma',meta:'MV Recap',clicks:5,url:'news.html#global-search-activity-recap-gamma'},
+    {id:'activity-zeta',name:'Hoạt động Zeta',meta:'Xem chi tiết',clicks:2,url:'news.html#global-search-activity-activity-zeta'}
+  ]},
+  rankings: { articles: [
+    {name:'Trang chủ Young Training Club',meta:'Trang chính',url:'index.html',views:55},
+    {name:'Tổng quan về Young Training Club Wiki',meta:'Hệ thống Wiki',url:'wiki.html',views:34},
+    {name:'Nhật ký hoạt động YTC 2026',meta:'Tin tức & Hoạt động',url:'news.html',views:29},
+    {name:'RISING VOICE 2025',meta:'Cuộc thi',url:'Contest/RisingVoice2025/RisingVoice2025.html',views:99},
+    {name:'Hồ sơ Nguyễn Minh Ánh',meta:'Profile',url:'Member/NguyenMinhAnh_DHMK.html',views:88}
+  ]}
+};
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const events = [...fixture.clickRankings.events].sort((a,b)=>b.clicks-a.clicks).slice(0,5);
+document.querySelector('#events').innerHTML = events.map((item,i)=>`<tr><td>#${i+1}</td><td><a href="${esc(item.url)}">${esc(item.name)}</a></td><td><span class="tag">${esc(item.meta)}</span></td><td class="metric">${item.clicks}</td></tr>`).join('');
+const articles = fixture.rankings.articles.filter(item=>!/^member\//i.test(item.url)&&!/^contest\//i.test(item.url)).sort((a,b)=>b.views-a.views).slice(0,5);
+document.querySelector('#articles').innerHTML = articles.map((item,i)=>`<tr><td>#${i+1}</td><td><a href="${esc(item.url)}">${esc(item.name)}</a></td><td><span class="tag">${esc(item.meta)}</span></td><td class="metric">${item.views}</td></tr>`).join('');
+</script>
+</body>
+</html>

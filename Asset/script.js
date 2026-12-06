@@ -454,7 +454,50 @@ function initCopyEmail() {
   });
 }
 
-// ----- 5. Visit Counter -----
+// ----- 5. GoatCounter click tracking -----
+function initGoatCounterClickTracking() {
+  if (window.__YTC_GOATCOUNTER_CLICK_TRACKING_INSTALLED__) return;
+  window.__YTC_GOATCOUNTER_CLICK_TRACKING_INSTALLED__ = true;
+
+  const normaliseSegment = value => String(value || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-ytc-goatcounter-click]');
+    const counter = window.goatcounter;
+    if (!link || !counter || typeof counter.count !== 'function') return;
+
+    const card = link.closest('[id^="global-search-activity-"]');
+    const type = card
+      ? (link.classList.contains('event-card__link--media') ? 'mv' : 'article')
+      : (normaliseSegment(link.dataset.ytcContentType) || 'article');
+    const id = normaliseSegment(card
+      ? card.id.replace(/^global-search-activity-/, '')
+      : link.dataset.ytcContentId || link.getAttribute('href') || 'unknown');
+    const title = (card?.querySelector('.event-card__title')?.textContent
+      || link.dataset.ytcContentTitle
+      || link.textContent
+      || `/event/${type}/${id}`).trim();
+
+    counter.count({
+      path: `/event/${type}/${id || 'unknown'}`,
+      title,
+      event: true,
+      no_session: true,
+      callback: function noop() {}
+    });
+  }, { passive: true });
+}
+
+initGoatCounterClickTracking();
+
+// ----- 6. Visit Counter -----
 function initVisitCounter() {
   const counterEl = document.getElementById("visit-counter");
   if (!counterEl) return;
