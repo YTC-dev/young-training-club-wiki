@@ -24,7 +24,7 @@ from zoneinfo import ZoneInfo
 
 DEFAULT_OUTPUT = Path("Asset/analytics-current.json")
 DEFAULT_LEGACY = Path("Asset/analytics-legacy.json")
-CLICK_EVENT_PATTERN = re.compile(r"^/event/(article|mv)/([a-z0-9][a-z0-9-]*)$", re.IGNORECASE)
+CLICK_EVENT_PATTERN = re.compile(r"^/?event/(article|mv)/([a-z0-9][a-z0-9-]*)$", re.IGNORECASE)
 
 
 def now_utc() -> datetime:
@@ -139,7 +139,7 @@ def parse_click_event_path(path: str) -> tuple[str, str] | None:
 
 
 def build_click_rankings(hits: list[dict]) -> dict[str, list[dict]]:
-    """Aggregate only /event/article/<id> and /event/mv/<id> click paths."""
+    """Aggregate event/article/<id> and event/mv/<id> click paths."""
     grouped: dict[tuple[str, str], dict] = {}
     for item in hits:
         if not isinstance(item, dict):
@@ -154,7 +154,7 @@ def build_click_rankings(hits: list[dict]) -> dict[str, list[dict]]:
             "meta": content_type.upper(),
             "id": content_id,
             "type": content_type,
-            "eventPath": f"/event/{content_type}/{content_id}",
+            "eventPath": f"event/{content_type}/{content_id}",
             "clicks": 0,
             "views": 0,
             "source": "goatcounter-click",
@@ -190,7 +190,7 @@ def build_event_click_rankings(hits: list[dict]) -> list[dict]:
             "meta": "",
             "id": content_id,
             "type": "event",
-            "eventPath": f"/event/{content_type}/{content_id}",
+            "eventPath": f"event/{content_type}/{content_id}",
             "url": f"news.html#global-search-activity-{content_id}",
             "clicks": 0,
             "views": 0,
@@ -353,11 +353,12 @@ def main() -> int:
     total_visitors = number(yesterday_payload.get("total"))
     event_items = [
         item for item in hits
-        if isinstance(item, dict) and hit_path(item).startswith("/event/")
+        if isinstance(item, dict) and parse_click_event_path(hit_path(item))
     ]
     events = {}
     for item in event_items:
-        name = hit_path(item).removeprefix("/event/") or "unknown"
+        event_path = hit_path(item).lstrip("/")
+        name = event_path.removeprefix("event/") or "unknown"
         events[name] = events.get(name, 0) + hit_pageviews(item)
 
     document = {
@@ -387,7 +388,7 @@ def main() -> int:
         "notes": [
             "GoatCounter statistics for the configured date range.",
             "The visitors KPI is the GoatCounter total for the previous Vietnam calendar day.",
-            "Click rankings only include /event/article/<id> and /event/mv/<id> paths; event rankings combine both paths by event ID.",
+            "Click rankings include event/article/<id> and event/mv/<id> paths (with or without a legacy leading slash); event rankings combine both paths by event ID.",
             "Article rankings include tracked Wiki HTML pages except Member/ profiles and Contest/ pages.",
             "The API token is not stored in this file.",
         ],

@@ -481,9 +481,10 @@ function initGoatCounterClickTracking() {
     const title = (card?.querySelector('.event-card__title')?.textContent
       || link.dataset.ytcContentTitle
       || link.textContent
-      || `/event/${type}/${id}`).trim();
+      || `event/${type}/${id}`).trim();
     return {
-      path: `/event/${type}/${id || 'unknown'}`,
+      // GoatCounter event names must not start with '/'.
+      path: `event/${type}/${id || 'unknown'}`,
       title,
       event: true,
       no_session: true,

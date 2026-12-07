@@ -21,8 +21,8 @@
  *    <script src="Asset/goatcounter-click-tracking.example.js" defer></script>
  *
  * Events are stored as GoatCounter paths, for example:
- *   /event/article/nexus-2026
- *   /event/mv/one-take-2026
+ *   event/article/nexus-2026
+ *   event/mv/one-take-2026
  *
  * The event path is what fetch_goatcounter_analytics.py can aggregate from
  * /api/v0/stats/hits. Do not put the GoatCounter API token in browser code.
@@ -57,7 +57,8 @@
     if (!id) {
       id = normaliseSegment(link.getAttribute('href')) || 'unknown';
     }
-    return '/event/' + type + '/' + id;
+    // GoatCounter event names must not start with '/'.
+    return 'event/' + type + '/' + id;
   }
 
   function eventTitle(link) {
