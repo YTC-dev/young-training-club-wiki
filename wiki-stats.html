@@ -1461,12 +1461,11 @@
           <div class="ranking-panel-box">
             <div tabindex="0" role="region" aria-labelledby="caption-events" class="table-wrapper">
               <table class="ranking-table">
-              <caption id="caption-events" data-caption-note="Gộp lượt click của nút Xem chi tiết và MV Recap theo từng event">Top 5 Sự kiện có nút liên kết được click nhiều nhất</caption>
+              <caption id="caption-events" data-caption-note="Gộp tổng lượt click các liên kết trong từng sự kiện">Top 5 Sự kiện được click nhiều nhất</caption>
                 <thead>
                   <tr>
                     <th>Hạng</th>
                     <th>Sự kiện</th>
-                    <th>Nút được click</th>
                     <th>Lượt click</th>
                     <th>Liên kết</th>
                   </tr>
@@ -1598,7 +1597,7 @@
           const emptyRow = document.createElement('tr');
           const emptyCell = document.createElement('td');
           emptyCell.className = 'ranking-empty';
-          emptyCell.colSpan = 5;
+          emptyCell.colSpan = labels.hideMeta ? 4 : 5;
           const emptyTitle = document.createElement('strong');
           emptyTitle.textContent = labels.emptyTitle || 'Chưa có dữ liệu hiển thị';
           const emptyMessage = document.createElement('span');
@@ -1640,13 +1639,15 @@
           tdName.appendChild(link);
           tr.appendChild(tdName);
 
-          const tdMeta = document.createElement('td');
-          tdMeta.dataset.label = labels.meta;
-          const pill = document.createElement('span');
-          pill.className = 'rank-category-pill';
-          pill.textContent = item.meta || 'Thành viên CLB';
-          tdMeta.appendChild(pill);
-          tr.appendChild(tdMeta);
+          if (!labels.hideMeta) {
+            const tdMeta = document.createElement('td');
+            tdMeta.dataset.label = labels.meta;
+            const pill = document.createElement('span');
+            pill.className = 'rank-category-pill';
+            pill.textContent = item.meta || 'Thành viên CLB';
+            tdMeta.appendChild(pill);
+            tr.appendChild(tdMeta);
+          }
 
           const tdViews = document.createElement('td');
           const metricLabel = labels.metric || 'Lượt xem';
@@ -1674,7 +1675,7 @@
       renderRankingTable('tbody-profiles', WIKI_STATS_DATA.rankings.profiles, { name: 'Thành viên', meta: 'Lớp' });
       renderRankingTable('tbody-contests', WIKI_STATS_DATA.rankings.contests, { name: 'Cuộc thi', meta: 'Chuyên mục' });
       renderRankingTable('tbody-events', WIKI_STATS_DATA.rankings.events, {
-        name: 'Sự kiện', meta: 'Nút được click', metric: 'Lượt click',
+        name: 'Sự kiện', metric: 'Lượt click', hideMeta: true,
         emptyTitle: 'Chưa có dữ liệu click event',
         emptyMessage: 'Hệ thống chưa ghi nhận lượt liên kết trong trang Hoạt động.'
       });
@@ -1684,6 +1685,13 @@
         'Asset/analytics-legacy.json',
         'Asset/analytics-current.json'
       ];
+
+      let latestAnalyticsUpdatedAt = 0;
+      let latestAnalyticsSource = '';
+      const snapshotTimestamp = value => {
+        const timestamp = Date.parse(value || '');
+        return Number.isFinite(timestamp) ? timestamp : 0;
+      };
 
       const normalisePath = value => String(value || '')
         .split('?')[0]
@@ -1733,6 +1741,13 @@
           }));
           const [legacy, current] = payloads;
           if (!legacy && !current) return;
+          const currentTimestamp = snapshotTimestamp(current?.updatedAt);
+          if (currentTimestamp >= latestAnalyticsUpdatedAt) {
+            latestAnalyticsUpdatedAt = currentTimestamp;
+            latestAnalyticsSource = 'static';
+            window.YTC_ANALYTICS_UPDATED_AT = current?.updatedAt || null;
+            window.YTC_ANALYTICS_SOURCE = latestAnalyticsSource;
+          }
 
           const groups = ['profiles', 'contests', 'events', 'articles'];
           const rankings = {};
@@ -1752,8 +1767,8 @@
               const limit = group === 'contests' ? 3 : 5;
               renderRankingTable(`tbody-${group}`, rankings[group].slice(0, limit), {
                 name: group === 'profiles' ? 'Thành viên' : group === 'contests' ? 'Cuộc thi' : group === 'events' ? 'Sự kiện' : 'Bài viết',
-                meta: group === 'profiles' ? 'Lớp' : group === 'contests' ? 'Chuyên mục' : group === 'events' ? 'Nút được click' : 'Nhóm nội dung',
-                ...(group === 'events' ? { metric: 'Lượt click' } : {})
+                meta: group === 'profiles' ? 'Lớp' : group === 'contests' ? 'Chuyên mục' : 'Nhóm nội dung',
+                ...(group === 'events' ? { metric: 'Lượt click', hideMeta: true } : {})
               });
             }
           }
@@ -1773,15 +1788,15 @@
           if (clickEvents.length) {
             window.YTC_CLICK_EVENTS_RANKING = clickEvents;
             renderRankingTable('tbody-events', clickEvents.slice(0, 5), {
-              name: 'Nội dung',
-              meta: 'Nút được click',
-              metric: 'Lượt click'
+              name: 'Sự kiện',
+              metric: 'Lượt click',
+              hideMeta: true
             });
           } else {
             renderRankingTable('tbody-events', [], {
               name: 'Sự kiện',
-              meta: 'Nút được click',
               metric: 'Lượt click',
+              hideMeta: true,
               emptyTitle: 'Chưa có dữ liệu click event',
               emptyMessage: 'Hệ thống chưa ghi nhận lượt liên kết trong trang Hoạt động.'
             });
@@ -1806,14 +1821,29 @@
           const response = await fetch(`${apiBase}/api/analytics/top-events?limit=5&refresh=${Date.now()}`, { cache: 'no-store' });
           if (!response.ok) return;
           const payload = await response.json();
+          const mongoTimestamp = snapshotTimestamp(payload.updatedAt);
+          if (!mongoTimestamp || mongoTimestamp < latestAnalyticsUpdatedAt) return;
+          latestAnalyticsUpdatedAt = mongoTimestamp;
+          latestAnalyticsSource = 'mongodb';
+          window.YTC_ANALYTICS_UPDATED_AT = payload.updatedAt || null;
+          window.YTC_ANALYTICS_SOURCE = latestAnalyticsSource;
           const events = Array.isArray(payload.events) ? payload.events : [];
-          if (!events.length) return;
           const clickEvents = events
             .map(item => ({ ...item, views: Number(item.clicks) || 0, url: item.url || `news.html#global-search-activity-${item.id || ''}` }))
             .sort((a, b) => (Number(b.clicks) || 0) - (Number(a.clicks) || 0))
             .map((item, index) => ({ ...item, rank: index + 1 }));
           window.YTC_CLICK_EVENTS_RANKING = clickEvents;
-          renderRankingTable('tbody-events', clickEvents, { name: 'Nội dung', meta: 'Nút được click', metric: 'Lượt click' });
+          if (!clickEvents.length) {
+            renderRankingTable('tbody-events', [], {
+              name: 'Sự kiện',
+              metric: 'Lượt click',
+              hideMeta: true,
+              emptyTitle: 'Chưa có dữ liệu click event',
+              emptyMessage: 'Snapshot mới nhất chưa ghi nhận lượt click trong trang Hoạt động.'
+            });
+            return;
+          }
+          renderRankingTable('tbody-events', clickEvents, { name: 'Sự kiện', metric: 'Lượt click', hideMeta: true });
         } catch (_) {
           // Giữ dữ liệu snapshot JSON nếu MongoDB API chưa sẵn sàng.
         }
@@ -1844,10 +1874,10 @@
           for (const group of groups) {
             if (group === 'events') {
               if (Array.isArray(window.YTC_CLICK_EVENTS_RANKING)) {
-                renderRankingTable('tbody-events', window.YTC_CLICK_EVENTS_RANKING.slice(0, 5), {
-                  name: 'Nội dung',
-                  meta: 'Nút được click',
-                  metric: 'Lượt click'
+                  renderRankingTable('tbody-events', window.YTC_CLICK_EVENTS_RANKING.slice(0, 5), {
+                  name: 'Sự kiện',
+                  metric: 'Lượt click',
+                  hideMeta: true
                 });
               }
               continue;
