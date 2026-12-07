@@ -3,8 +3,8 @@ name: Update GoatCounter analytics snapshot
 on:
   workflow_dispatch:
   schedule:
-    # 00:30 UTC = 07:30 Asia/Ho_Chi_Minh
-    - cron: '30 0 * * *'
+    # Every 30 minutes, UTC and Asia/Ho_Chi_Minh (UTC+7)
+    - cron: '*/30 * * * *'
 
 permissions:
   contents: write
