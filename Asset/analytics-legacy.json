@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "source": "hitscounter.dev",
-  "capturedAt": "2026-12-07T07:57:48+00:00",
+  "capturedAt": "2026-12-09T11:10:40+00:00",
   "period": {
     "from": "2026-08-13",
-    "to": "2026-12-07"
+    "to": "2026-12-09"
   },
   "metrics": {
     "totalHits": 306,
@@ -51,6 +51,8 @@
     "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenPhuongAnh_DHTM18A2HN.html": 1,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/PhamLinhHuong_DHKT17A5HN.html": 1,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/ThayGiapVanDuong.html": 1,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThiHongQuyen_DHQT19A1CL.html": 0,
+    "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenXuanDiep_DHMA19A3HN.html": 0,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/ThayLeManhThang.html": 0,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/ThayPhamVanGiang.html": 0,
     "https://ytc-dev.github.io/young-training-club-wiki/Member/TranVanQuang_DHTI18A1CL.html": 0,
@@ -456,6 +458,26 @@
         "valueSource": "hitscounter-live"
       },
       {
+        "name": "Nguyễn Thị Hồng Quyên",
+        "meta": "DHQT19A1CL",
+        "avatar": "Member/Profile/NguyenThiHongQuyenDHQT19A1CL.jpg",
+        "url": "Member/NguyenThiHongQuyen_DHQT19A1CL.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThiHongQuyen_DHQT19A1CL.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
+        "name": "Nguyễn Xuân Diệp",
+        "meta": "DHMA19A3HN",
+        "avatar": "Member/Profile/NguyenXuanDiepDHMA19A3HN.jpg",
+        "url": "Member/NguyenXuanDiep_DHMA19A3HN.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenXuanDiep_DHMA19A3HN.html",
+        "views": 0,
+        "source": "hitscounter.dev",
+        "valueSource": "hitscounter-live"
+      },
+      {
         "name": "Thầy Lê Mạnh Thắng",
         "meta": "",
         "avatar": "Member/Teacher/ThayLeManhThang.jpg",
@@ -657,8 +679,8 @@
   },
   "migration": {
     "htmlSource": "wiki-stats.html",
-    "trackedItems": 59,
-    "uniqueTrackedUrls": 59,
+    "trackedItems": 61,
+    "uniqueTrackedUrls": 61,
     "fetchLive": true,
     "failedRequests": [],
     "visitorRequestError": null,
@@ -720,6 +742,24 @@
     {
       "date": "2026-12-07",
       "capturedAt": "2026-12-07T07:57:48+00:00",
+      "totalHits": 306,
+      "fetchedUniqueHits": 306,
+      "uniqueVisitors": 4,
+      "fetchComplete": true,
+      "failedRequests": 0
+    },
+    {
+      "date": "2026-12-08",
+      "capturedAt": "2026-12-08T10:52:33+00:00",
+      "totalHits": 306,
+      "fetchedUniqueHits": 306,
+      "uniqueVisitors": 4,
+      "fetchComplete": true,
+      "failedRequests": 0
+    },
+    {
+      "date": "2026-12-09",
+      "capturedAt": "2026-12-09T11:10:40+00:00",
       "totalHits": 306,
       "fetchedUniqueHits": 306,
       "uniqueVisitors": 4,

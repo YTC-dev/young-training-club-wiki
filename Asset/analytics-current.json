@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "source": "goatcounter",
-  "updatedAt": "2026-12-08T03:06:20+00:00",
+  "updatedAt": "2026-12-09T13:14:14+00:00",
   "period": {
-    "from": "2026-11-08",
-    "to": "2026-12-08"
+    "from": "2026-11-09",
+    "to": "2026-12-09"
   },
   "yesterday": {
-    "date": "2026-12-06",
-    "from": "2026-12-06T17:00:00Z",
-    "to": "2026-12-07T17:00:00Z"
+    "date": "2026-12-07",
+    "from": "2026-12-07T17:00:00Z",
+    "to": "2026-12-08T17:00:00Z"
   },
   "metrics": {
-    "pageviews": 46,
-    "visitors": 30,
-    "visitorsYesterday": 30,
-    "visitorsPeriod": 46,
-    "sourceTotal": 46,
+    "pageviews": 94,
+    "visitors": 44,
+    "visitorsYesterday": 44,
+    "visitorsPeriod": 94,
+    "sourceTotal": 94,
     "sourceTotalEvents": 3
   },
   "events": {
@@ -369,6 +369,24 @@
         "visitors": 0
       },
       {
+        "name": "Nguyễn Thị Hồng Quyên",
+        "meta": "DHQT19A1CL",
+        "url": "Member/NguyenThiHongQuyen_DHQT19A1CL.html",
+        "avatar": "Member/Profile/NguyenThiHongQuyenDHQT19A1CL.jpg",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenThiHongQuyen_DHQT19A1CL.html",
+        "views": 0,
+        "visitors": 0
+      },
+      {
+        "name": "Nguyễn Xuân Diệp",
+        "meta": "DHMA19A3HN",
+        "url": "Member/NguyenXuanDiep_DHMA19A3HN.html",
+        "avatar": "Member/Profile/NguyenXuanDiepDHMA19A3HN.jpg",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/Member/NguyenXuanDiep_DHMA19A3HN.html",
+        "views": 0,
+        "visitors": 0
+      },
+      {
         "name": "Thầy Lê Mạnh Thắng",
         "meta": "",
         "url": "Member/ThayLeManhThang.html",
@@ -478,7 +496,7 @@
         "meta": "Hệ thống Wiki",
         "url": "wiki-stats.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html",
-        "views": 7,
+        "views": 11,
         "visitors": 0
       },
       {
@@ -486,6 +504,38 @@
         "meta": "Trang chính",
         "url": "index.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/index.html",
+        "views": 8,
+        "visitors": 0
+      },
+      {
+        "name": "Ban Kỹ thuật - Vận hành | CLB Đào tạo Kỹ năng Trẻ",
+        "meta": "Wiki",
+        "url": "KTVH.html",
+        "trackUrl": "KTVH.html",
+        "views": 5,
+        "visitors": 0
+      },
+      {
+        "name": "Ban MC - Lễ Tân | CLB Đào tạo Kỹ năng Trẻ",
+        "meta": "Wiki",
+        "url": "MCLT.html",
+        "trackUrl": "MCLT.html",
+        "views": 5,
+        "visitors": 0
+      },
+      {
+        "name": "Giới thiệu - CLB Đào tạo Kỹ năng Trẻ",
+        "meta": "Giới thiệu",
+        "url": "about.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/about.html",
+        "views": 5,
+        "visitors": 0
+      },
+      {
+        "name": "Review YTC 2026 - Những khoảnh khắc đáng nhớ",
+        "meta": "Tổng kết năm 2026",
+        "url": "ReviewYTC2026.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/ReviewYTC2026.html",
         "views": 5,
         "visitors": 0
       },
@@ -494,23 +544,7 @@
         "meta": "Wiki",
         "url": "quiz-game.html",
         "trackUrl": "quiz-game.html",
-        "views": 3,
-        "visitors": 0
-      },
-      {
-        "name": "Ban Kỹ thuật - Vận hành | CLB Đào tạo Kỹ năng Trẻ",
-        "meta": "Wiki",
-        "url": "KTVH.html",
-        "trackUrl": "KTVH.html",
-        "views": 2,
-        "visitors": 0
-      },
-      {
-        "name": "Ban MC - Lễ Tân | CLB Đào tạo Kỹ năng Trẻ",
-        "meta": "Wiki",
-        "url": "MCLT.html",
-        "trackUrl": "MCLT.html",
-        "views": 2,
+        "views": 5,
         "visitors": 0
       },
       {
@@ -518,7 +552,7 @@
         "meta": "Wiki",
         "url": "NSHC.html",
         "trackUrl": "NSHC.html",
-        "views": 2,
+        "views": 4,
         "visitors": 0
       },
       {
@@ -526,7 +560,7 @@
         "meta": "Wiki",
         "url": "TT.html",
         "trackUrl": "TT.html",
-        "views": 2,
+        "views": 4,
         "visitors": 0
       },
       {
@@ -534,15 +568,7 @@
         "meta": "Cuộc thi & Sự kiện",
         "url": "contest_event.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/contest_event.html",
-        "views": 2,
-        "visitors": 0
-      },
-      {
-        "name": "Giới thiệu - CLB Đào tạo Kỹ năng Trẻ",
-        "meta": "Giới thiệu",
-        "url": "about.html",
-        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/about.html",
-        "views": 2,
+        "views": 3,
         "visitors": 0
       },
       {
@@ -550,14 +576,22 @@
         "meta": "Tin tức & Hoạt động",
         "url": "news.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/news.html",
-        "views": 2,
+        "views": 3,
         "visitors": 0
       },
       {
-        "name": "Review YTC 2026 - Những khoảnh khắc đáng nhớ",
-        "meta": "Tổng kết năm 2026",
-        "url": "ReviewYTC2026.html",
-        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/ReviewYTC2026.html",
+        "name": "Tổng quan về Wiki - CLB Đào tạo Kỹ năng Trẻ",
+        "meta": "Hệ thống Wiki",
+        "url": "wiki.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki.html",
+        "views": 3,
+        "visitors": 0
+      },
+      {
+        "name": "Thành viên Chủ nhiệm | CLB Đào tạo Kỹ năng Trẻ",
+        "meta": "Wiki",
+        "url": "ChuNhiem.html",
+        "trackUrl": "ChuNhiem.html",
         "views": 2,
         "visitors": 0
       },
@@ -570,26 +604,10 @@
         "visitors": 0
       },
       {
-        "name": "Tổng quan về Wiki - CLB Đào tạo Kỹ năng Trẻ",
-        "meta": "Hệ thống Wiki",
-        "url": "wiki.html",
-        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki.html",
-        "views": 2,
-        "visitors": 0
-      },
-      {
         "name": "Góc Vàng Vinh Danh - CLB Đào tạo Kỹ năng Trẻ",
         "meta": "Wiki",
         "url": "GocVangVinhDanh.html",
         "trackUrl": "GocVangVinhDanh.html",
-        "views": 1,
-        "visitors": 0
-      },
-      {
-        "name": "Thành viên Chủ nhiệm | CLB Đào tạo Kỹ năng Trẻ",
-        "meta": "Wiki",
-        "url": "ChuNhiem.html",
-        "trackUrl": "ChuNhiem.html",
         "views": 1,
         "visitors": 0
       }
