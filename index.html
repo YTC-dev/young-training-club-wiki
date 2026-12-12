@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -1098,6 +1098,129 @@
       border-radius: 10px;
       margin-bottom: 4px;
       font-weight: 600;
+    }
+
+    .sidebar-stats-widget .stat-grid {
+      margin-bottom: 14px;
+    }
+
+    .sidebar-stats-widget .stat-item {
+      min-width: 0;
+      padding: 9px 5px;
+    }
+
+    .sidebar-stats-widget .stat-number {
+      font-size: 1.15rem;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .sidebar-stats-widget .stat-label {
+      display: block;
+      line-height: 1.25;
+      margin-top: 3px;
+    }
+
+    .sidebar-ranking-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0 8px;
+      color: var(--blue-main);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .sidebar-ranking-title .ico {
+      width: 15px;
+      height: 15px;
+      color: #f59e0b;
+    }
+
+    .sidebar-profile-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 6px;
+      counter-reset: sidebar-profile;
+    }
+
+    .sidebar-profile-item {
+      counter-increment: sidebar-profile;
+      display: grid;
+      grid-template-columns: 22px 1fr auto;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 7px;
+      border-radius: 8px;
+      background: rgba(9, 131, 254, 0.05);
+      border: 1px solid rgba(161, 227, 255, 0.35);
+    }
+
+    .sidebar-profile-item::before {
+      content: counter(sidebar-profile);
+      width: 20px;
+      height: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0983fe, #04006b);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+
+    .sidebar-profile-link {
+      min-width: 0;
+      color: var(--blue-main);
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .sidebar-profile-link:hover {
+      color: var(--blue-accent);
+    }
+
+    .sidebar-profile-name,
+    .sidebar-profile-meta {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sidebar-profile-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .sidebar-profile-meta {
+      margin-top: 2px;
+      color: var(--text-muted);
+      font-size: 0.66rem;
+    }
+
+    .sidebar-profile-views {
+      color: #0284c7;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .sidebar-stats-link {
+      display: block;
+      margin-top: 10px;
+      color: var(--blue-accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: right;
+      text-decoration: none;
+    }
+
+    .sidebar-stats-link:hover {
+      text-decoration: underline;
     }
 
     /* CLOCK WIDGET */
@@ -2993,23 +3116,24 @@
       </div>
     </div>
 
-    <!-- Thông báo nhanh -->
-    <div class="widget">
-      <div class="widget-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> Tin tức</div>
-      <ul class="notice-list">
-        <li class="notice-item">
-          <span class="notice-tag">GÓC TIÊU ĐIỂM</span><br>
-          <b>🎉 RECAP | YTC ĐỒNG HÀNH CÙNG CHƯƠNG TRÌNH CHÀO TÂN SINH VIÊN - THE NEXUS 2026 🎉</b>
-        </li>
-        <li class="notice-item">
-          <span class="notice-tag">MỚI</span><br>
-          🎉 RECAP | TỰ HÀO 70 NĂM UNETI (1956 – 2026) – MỘT HÀNH TRÌNH, NGÀN DẤU ẤN 💙
-        </li>
-        <li class="notice-item">
-          <span class="notice-tag">CLB</span><br>
-          🎀 [YTC] CHÍNH THỨC KHỞI ĐỘNG! BUỔI TRAINING ĐẦU TIÊN CỦA BAN MC - LỄ TÂN CÓ GÌ? 🎀
-        </li>
-      </ul>
+    <!-- Thống kê Wiki -->
+    <div class="widget sidebar-stats-widget">
+      <div class="widget-title"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Thống kê Wiki</div>
+      <div class="stat-grid" aria-label="Các chỉ số vận hành Wiki">
+        <div class="stat-item"><span class="stat-number" id="homeKpiOperatingDays">121</span><span class="stat-label">Số ngày vận hành</span></div>
+        <div class="stat-item"><span class="stat-number" id="homeKpiTotalViews">285</span><span class="stat-label">Tổng số lượt xem</span></div>
+        <div class="stat-item"><span class="stat-number" id="homeKpiTotalContent">188</span><span class="stat-label">Số trang nội dung</span></div>
+        <div class="stat-item"><span class="stat-number" id="homeKpiTotalProfiles">42</span><span class="stat-label">Profile thành viên</span></div>
+      </div>
+      <div class="sidebar-ranking-title"><svg class="ico ico-star" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg> Top 5 profile xem nhiều nhất</div>
+      <ol class="sidebar-profile-list" id="homeTopProfiles">
+        <li class="sidebar-profile-item"><a class="sidebar-profile-link" href="Member/ToThuTrang_DHTN19A3HN.html"><span class="sidebar-profile-name">Tô Thu Trang</span><span class="sidebar-profile-meta">DHTN19A3HN</span></a><span class="sidebar-profile-views" data-profile-path="Member/ToThuTrang_DHTN19A3HN.html">40 lượt</span></li>
+        <li class="sidebar-profile-item"><a class="sidebar-profile-link" href="Member/NguyenMinhAnh_DHQT19A1HN.html"><span class="sidebar-profile-name">Nguyễn Minh Ánh</span><span class="sidebar-profile-meta">DHQT19A1HN</span></a><span class="sidebar-profile-views" data-profile-path="Member/NguyenMinhAnh_DHQT19A1HN.html">26 lượt</span></li>
+        <li class="sidebar-profile-item"><a class="sidebar-profile-link" href="Member/NguyenHongThanh_DHMK18A1HN.html"><span class="sidebar-profile-name">Nguyễn Hồng Thanh</span><span class="sidebar-profile-meta">DHMK18A1HN</span></a><span class="sidebar-profile-views" data-profile-path="Member/NguyenHongThanh_DHMK18A1HN.html">21 lượt</span></li>
+        <li class="sidebar-profile-item"><a class="sidebar-profile-link" href="Member/TranBienCuong_DHTI20A1HN.html"><span class="sidebar-profile-name">Trần Biên Cương</span><span class="sidebar-profile-meta">DHTI20A1HN</span></a><span class="sidebar-profile-views" data-profile-path="Member/TranBienCuong_DHTI20A1HN.html">18 lượt</span></li>
+        <li class="sidebar-profile-item"><a class="sidebar-profile-link" href="Member/TranDangBinhMinh_DHTI18A1CL.html"><span class="sidebar-profile-name">Trần Đặng Bình Minh</span><span class="sidebar-profile-meta">DHTI18A1CL</span></a><span class="sidebar-profile-views" data-profile-path="Member/TranDangBinhMinh_DHTI18A1CL.html">18 lượt</span></li>
+      </ol>
+      <a class="sidebar-stats-link" href="wiki-stats.html">Xem đầy đủ thống kê →</a>
     </div>
 
   </aside>
@@ -3283,6 +3407,18 @@
 <section class="events-grid events-grid-2">
 
   <article class="event-card fade-in">
+    <a class="event-card__media" href="https://www.facebook.com/share/p/1AE8DDjpqY/" target="_blank" rel="noopener">
+      <img src="Event/Image/TongKetDangBoCongThuong2026.jpg" alt="🌟 RECAP | YTC ĐỒNG HÀNH CÙNG HỘI NGHỊ TỔNG KẾT CÔNG TÁC ĐẢNG NĂM 2026 VÀ TRIỂN KHAI PHƯƠNG HƯỚNG, NHIỆM VỤ TRỌNG TÂM NĂM 2027 CỦA ĐẢNG BỘ BỘ CÔNG THƯƠNG 🌟" loading="lazy">
+    </a>
+    <div class="event-card__body">
+      <h3 class="event-card__title">🌟 RECAP | YTC ĐỒNG HÀNH CÙNG HỘI NGHỊ TỔNG KẾT CÔNG TÁC ĐẢNG NĂM 2026 VÀ TRIỂN KHAI PHƯƠNG HƯỚNG, NHIỆM VỤ TRỌNG TÂM NĂM 2027 CỦA ĐẢNG BỘ BỘ CÔNG THƯƠNG 🌟</h3>
+      <p class="event-card__meta"><b>Thời gian:</b> Ngày 09/12/2026</p>
+      <a class="event-card__link" href="https://www.facebook.com/share/p/1AE8DDjpqY/" target="_blank" rel="noopener" data-ytc-goatcounter-click data-ytc-content-type="article" data-ytc-content-id="www-facebook-com-share-p-158vkyfxakt" data-ytc-content-title="Www Facebook Com Share P 158Vkyfxakt">Xem tại đây</a>
+    </div>
+  </article>
+
+
+  <article class="event-card fade-in">
     <a class="event-card__media" href="https://www.facebook.com/share/p/1BUr9wvSW3/" target="_blank" rel="noopener">
       <img src="Event/Image/VINFUTURE2026.jpg" alt="🌟 [RECAP] CLB ĐÀO TẠO KỸ NĂNG TRẺ (YTC) ĐỒNG HÀNH CÙNG LỄ TRAO GIẢI THƯỞNG VINFUTURE 2026 🌟" loading="lazy">
     </a>
@@ -3357,17 +3493,6 @@
       <h3 class="event-card__title">🌟RECAP | YTC ĐỒNG HÀNH CÙNG TALK SHOW “TƯƠNG LAI CÓ CẦN BẠN KHÔNG?”🌟</h3>
       <p class="event-card__meta"><b>Thời gian:</b> Ngày 05/11/2026</p>
       <a class="event-card__link" href="https://www.facebook.com/share/p/1FJZ7Ns1rR/" target="_blank" rel="noopener" data-ytc-goatcounter-click data-ytc-content-type="article" data-ytc-content-id="www-facebook-com-share-p-1fjz7ns1rr" data-ytc-content-title="Www Facebook Com Share P 1Fjz7Ns1Rr">Xem tại đây</a>
-    </div>
-  </article>
-
-  <article class="event-card fade-in">
-    <a class="event-card__media" href="https://www.facebook.com/share/p/19YGj4YTL1/" target="_blank" rel="noopener">
-      <img src="Event/Image/TrainingMCLT2026.jpg" alt="RECAP | [YTC] CHÍNH THỨC KHỞI ĐỘNG! BUỔI TRAINING ĐẦU TIÊN CỦA BAN MC - LỄ TÂN CÓ GÌ" loading="lazy">
-    </a>
-    <div class="event-card__body">
-      <h3 class="event-card__title">🎀 [YTC] CHÍNH THỨC KHỞI ĐỘNG! BUỔI TRAINING ĐẦU TIÊN CỦA BAN MC - LỄ TÂN CÓ GÌ? 🎀</h3>
-      <p class="event-card__meta"><b>Thời gian:</b> Ngày 05/11/2026</p>
-      <a class="event-card__link" href="https://www.facebook.com/share/p/19YGj4YTL1/" target="_blank" rel="noopener" data-ytc-goatcounter-click data-ytc-content-type="article" data-ytc-content-id="www-facebook-com-share-p-19ygj4ytl1" data-ytc-content-title="Www Facebook Com Share P 19Ygj4Ytl1">Xem tại đây</a>
     </div>
   </article>
 
@@ -3733,6 +3858,53 @@
 
   updateClock();
   setInterval(updateClock, 1000); // Cập nhật mỗi giây
+
+  // Đồng bộ nhanh các chỉ số sidebar với cùng nguồn dữ liệu của Wiki Stats.
+  (async function initHomeWikiStats() {
+    const formatNum = value => new Intl.NumberFormat('vi-VN').format(Number(value) || 0);
+    const launchDate = Date.UTC(2026, 7, 13);
+    const todayParts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(new Date()).split('-').map(Number);
+    const todayUtc = Date.UTC(todayParts[0], todayParts[1] - 1, todayParts[2]);
+    const operatingDays = Math.max(1, Math.floor((todayUtc - launchDate) / 86400000));
+    const operatingEl = document.getElementById('homeKpiOperatingDays');
+    if (operatingEl) operatingEl.textContent = `${formatNum(operatingDays)}`;
+
+    const apiBase = 'https://young-training-club-wiki-1.onrender.com';
+    try {
+      const [summaryResponse, topResponse] = await Promise.all([
+        fetch(`${apiBase}/api/page-views?all=1`, { cache: 'no-store' }),
+        fetch(`${apiBase}/api/page-views?top=200`, { cache: 'no-store' })
+      ]);
+      if (!summaryResponse.ok || !topResponse.ok) return;
+      const summary = await summaryResponse.json();
+      const topPayload = await topResponse.json();
+      const totalViews = Number(summary.total_hits);
+      const totalViewsEl = document.getElementById('homeKpiTotalViews');
+      if (totalViewsEl && Number.isFinite(totalViews)) totalViewsEl.textContent = formatNum(totalViews);
+
+      const viewsByPage = new Map((Array.isArray(topPayload.views) ? topPayload.views : [])
+        .map(item => [String(item.page || '').split('?')[0].replace(/^\/+/, ''), Number(item.hits) || 0]));
+      document.querySelectorAll('[data-profile-path]').forEach(viewEl => {
+        const path = viewEl.dataset.profilePath;
+        if (viewsByPage.has(path)) viewEl.textContent = `${formatNum(viewsByPage.get(path))} lượt`;
+      });
+      const profileList = document.getElementById('homeTopProfiles');
+      if (profileList) {
+        const getItemViews = item => {
+          const viewEl = item.querySelector('[data-profile-path]');
+          const path = viewEl?.dataset.profilePath || '';
+          return viewsByPage.has(path) ? viewsByPage.get(path) : Number((viewEl?.textContent || '').replace(/[^\d]/g, '')) || 0;
+        };
+        [...profileList.children]
+          .sort((a, b) => getItemViews(b) - getItemViews(a))
+          .forEach(item => profileList.appendChild(item));
+      }
+    } catch (_) {
+      // Giữ snapshot dự phòng trong HTML nếu API chưa sẵn sàng.
+    }
+  })();
 
     /*
     ==========================================
