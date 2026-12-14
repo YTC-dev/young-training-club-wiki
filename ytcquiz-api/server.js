@@ -10,6 +10,7 @@ const GameResult = require('./models/GameResult');
 const PlayerProgress = require('./models/PlayerProgress');
 const createPageViewModel = require('./models/PageView');
 const createAnalyticsSnapshotModel = require('./models/AnalyticsSnapshot');
+const createSiteRatingModel = require('./models/SiteRating');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -19,6 +20,7 @@ const allowedOrigins = (process.env.CORS_ORIGINS || '').split(',').map(s => s.tr
 const pageViewsConnection = mongoose.createConnection();
 const PageView = createPageViewModel(pageViewsConnection);
 const AnalyticsSnapshot = createAnalyticsSnapshotModel(pageViewsConnection);
+const SiteRating = createSiteRatingModel(pageViewsConnection);
 const redisClient = process.env.REDIS_URL ? createClient({ url: process.env.REDIS_URL }) : null;
 let redisReady = false;
 promClient.collectDefaultMetrics({ prefix: 'ytc_' });
@@ -210,6 +212,44 @@ app.get('/api/page-views', async (req, res, next) => {
     const pendingLastViewed = redisReady ? await redisClient.hGet(REDIS_LAST_VIEWED_KEY, page) : null;
     return res.json({ page, total_hits: (view ? view.hits : 0) + pending, lastViewedAt: pendingLastViewed ? new Date(Number(pendingLastViewed)) : (view ? view.lastViewedAt : null), buffered: redisReady });
   } catch (error) { return next(error); }
+});
+
+// Site ratings use their own collection in the shared page-views database.
+function normalizeRatingPage(value) {
+  const page = String(value || '').trim().replace(/\\/g, '/').replace(/^\/+|\/+$/g, '');
+  if (!page || page.length > 240 || page.includes('..') || !/^[A-Za-z0-9._~%/?=&-]+$/.test(page)) return null;
+  return page;
+}
+async function getRatingSummary(page) {
+  const rows = await SiteRating.aggregate([{ $match: { page } }, { $group: { _id: '$rating', count: { $sum: 1 } } }]);
+  const distribution = [1, 2, 3, 4, 5].map(rating => ({ rating, count: (rows.find(row => row._id === rating) || {}).count || 0 }));
+  const count = distribution.reduce((sum, item) => sum + item.count, 0);
+  const weighted = distribution.reduce((sum, item) => sum + item.rating * item.count, 0);
+  return { average: count ? Math.round(weighted / count * 100) / 100 : 0, count, distribution };
+}
+app.get('/api/ratings', async (req, res, next) => {
+  try {
+    const page = normalizeRatingPage(req.query.page);
+    if (!page) return res.status(400).json({ error: 'page không hợp lệ.' });
+    return res.json({ page, summary: await getRatingSummary(page) });
+  } catch (error) { return next(error); }
+});
+app.post('/api/ratings', async (req, res, next) => {
+  try {
+    const body = req.body || {};
+    const page = normalizeRatingPage(body.page);
+    const rating = Number(body.rating);
+    const visitorId = String(body.visitorId || '').trim();
+    if (!page) return res.status(400).json({ error: 'page không hợp lệ.' });
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5) return res.status(400).json({ error: 'rating phải là số nguyên từ 1 đến 5.' });
+    if (!/^[A-Za-z0-9-]{16,64}$/.test(visitorId)) return res.status(400).json({ error: 'visitorId không hợp lệ.' });
+    const existing = await SiteRating.findOne({ page, visitorId }, { _id: 1 }).lean();
+    await SiteRating.findOneAndUpdate({ page, visitorId }, { $set: { rating, updatedAt: new Date() }, $setOnInsert: { page, visitorId, createdAt: new Date() } }, { upsert: true, new: true, runValidators: true });
+    return res.status(existing ? 200 : 201).json({ ok: true, updated: Boolean(existing), page, summary: await getRatingSummary(page) });
+  } catch (error) {
+    if (error && error.code === 11000) return res.status(409).json({ error: 'Đánh giá đang được cập nhật. Vui lòng thử lại.' });
+    return next(error);
+  }
 });
 
 // GoatCounter analytics are stored separately from page_views in the same page-views database.
@@ -423,6 +463,7 @@ async function start() {
     await pageViewsConnection.openUri(process.env.PAGE_VIEWS_MONGO_URI, { serverSelectionTimeoutMS: 10000 });
     await PageView.createIndexes();
     await AnalyticsSnapshot.createIndexes();
+    await SiteRating.createIndexes();
     if (redisClient) {
       redisClient.on('ready', () => { redisReady = true; redisReadyGauge.set(1); console.log('Đã kết nối Redis page views'); });
       redisClient.on('end', () => { redisReady = false; redisReadyGauge.set(0); console.warn('Redis page views đã ngắt kết nối; fallback MongoDB trực tiếp'); });

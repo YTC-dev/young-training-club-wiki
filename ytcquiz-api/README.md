@@ -130,6 +130,16 @@ Dockerfile đã chuyển sang multi-stage build: stage `dependencies` chỉ cài
 - `GET /api/page-views?page=Member/TranDangBinhMinh_DHTI18A1CL.html` — đọc tổng lượt xem của một trang.
 - `GET /api/page-views?all=1` — đọc tổng lượt xem của toàn bộ các trang.
 - `GET /api/page-views?top=50` — đọc các trang có nhiều lượt xem nhất.
+- `GET /api/ratings?page=index.html` — đọc trung bình sao, tổng số và phân bố rating của một trang.
+- `POST /api/ratings` với `{ "page": "index.html", "rating": 5, "visitorId": "<browser-uuid>" }` — tạo/cập nhật rating; mỗi visitor chỉ có một rating trên mỗi trang.
+
+Integration test rating cần API đang chạy và `PAGE_VIEWS_MONGO_URI` trỏ đúng database page views/rating. Script tạo rating thử, xác minh API lẫn document MongoDB, thử cập nhật để bảo đảm không nhân đôi record, rồi xóa document test:
+
+```bash
+npm run test:ratings
+```
+
+Mặc định test gọi `http://localhost:3000`; đặt `RATING_TEST_BASE_URL` nếu muốn test một API khác. Không chạy lên production nếu không muốn có một record thử tạm thời trong khi test thực thi.
 
 Khi đặt `REDIS_URL`, `POST /api/page-views` sẽ tăng counter trong Redis thay vì ghi Atlas trên từng hit. Worker mặc định flush theo batch mỗi 5 giây vào MongoDB; các API đọc vẫn cộng phần counter đang chờ flush để số liệu gần realtime. Nếu Redis chưa cấu hình hoặc mất kết nối, hệ thống tự fallback về MongoDB trực tiếp.
 

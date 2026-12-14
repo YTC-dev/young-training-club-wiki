@@ -51,6 +51,7 @@ const ICON_PATHS = {
   clipboard: '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
   gamepad: '<path d="M6 12h4m-2-2v4"/><circle cx="15" cy="12" r="1"/><circle cx="18" cy="10" r="1"/><rect width="20" height="14" x="2" y="5" rx="2"/>',
   planet: '<circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="12" ry="4.5" transform="rotate(-25 12 12)"/>',
+  star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5-4.9 6.9-1z"/>',
   check: '<path d="M20 6 9 17l-5-5"/>'
 };
 
@@ -147,6 +148,16 @@ const footerHTML = `
         <div class="footer-org-badge">
           ${icon("landmark")} <span>Trực thuộc <strong>Đoàn TN – Hội SV UNETI</strong></span>
         </div>
+        <section class="footer-rating-summary" id="ytc-rating-summary" aria-live="polite" hidden>
+          <div class="footer-rating-score"><strong data-rating-average>—</strong><span class="footer-rating-stars" aria-hidden="true">★★★★★</span><small data-rating-count>Chưa có đánh giá</small></div>
+          <ul class="footer-rating-bars" aria-label="Phân bố đánh giá"></ul>
+        </section>
+        <button class="footer-rating-trigger" type="button" aria-haspopup="dialog" aria-controls="ytc-rating-dialog">${icon("star")} <span>Đánh giá YTC</span></button>
+        <dialog class="ytc-rating-dialog" id="ytc-rating-dialog" aria-labelledby="ytc-rating-title">
+          <form class="ytc-rating-panel"><button class="ytc-rating-close" type="button" aria-label="Đóng">×</button><h2 id="ytc-rating-title">Bạn đánh giá YTC thế nào?</h2><p>Chọn số sao để gửi đánh giá cho trang này.</p><div class="ytc-rating-choices" role="radiogroup" aria-label="Chọn số sao">
+            ${[1,2,3,4,5].map(n => `<button class="ytc-rating-star" type="button" role="radio" aria-checked="false" aria-label="${n} sao" data-rating="${n}">★</button>`).join("")}
+          </div><p class="ytc-rating-hint" data-rating-hint>Chạm vào số sao bạn muốn chọn.</p><button class="ytc-rating-submit" type="submit" value="submit" disabled>Gửi đánh giá</button><p class="ytc-rating-status" role="status" aria-live="polite"></p></form>
+        </dialog>
       </div>
 
       <!-- Cột 2: Khám phá nhanh -->
@@ -322,6 +333,10 @@ if (navPlaceholder) {
 
 if (footerPlaceholder) {
   footerPlaceholder.innerHTML = footerHTML;
+  const ratingScript = document.createElement("script");
+  ratingScript.src = `${BASE}/Asset/footer-rating.js`;
+  ratingScript.defer = true;
+  document.body.appendChild(ratingScript);
   initVisitCounter();
   initCopyEmail();
 }

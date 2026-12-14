@@ -8,6 +8,7 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "test": "node --test test/health-metrics.test.js",
+    "test:ratings": "node scripts/test-ratings.js",
     "load-test:page-views": "node scripts/load-test-page-views.js",
     "docker:up": "docker compose up -d --build",
     "docker:down": "docker compose down",
