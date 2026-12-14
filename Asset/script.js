@@ -334,11 +334,32 @@ if (navPlaceholder) {
 if (footerPlaceholder) {
   footerPlaceholder.innerHTML = footerHTML;
   const ratingScript = document.createElement("script");
-  ratingScript.src = `${BASE}/Asset/footer-rating.js`;
+  ratingScript.src = new URL("footer-rating.js", document.currentScript.src).href;
   ratingScript.defer = true;
   document.body.appendChild(ratingScript);
   initVisitCounter();
   initCopyEmail();
+} else {
+  const staticFooter = document.querySelector("footer");
+  if (staticFooter && !staticFooter.querySelector(".footer-rating-trigger")) {
+    const ratingMount = document.createElement("div");
+    ratingMount.className = "footer-rating-mount";
+    ratingMount.innerHTML = `
+      <section class="footer-rating-summary" id="ytc-rating-summary" aria-live="polite" hidden>
+        <div class="footer-rating-score"><strong data-rating-average>—</strong><span class="footer-rating-stars" aria-hidden="true">★★★★★</span><small data-rating-count>Chưa có đánh giá</small></div>
+        <ul class="footer-rating-bars" aria-label="Phân bố đánh giá"></ul>
+      </section>
+      <button class="footer-rating-trigger" type="button" aria-haspopup="dialog" aria-controls="ytc-rating-dialog">${icon("star")} <span>Đánh giá YTC</span></button>
+      <dialog class="ytc-rating-dialog" id="ytc-rating-dialog" aria-labelledby="ytc-rating-title">
+        <form class="ytc-rating-panel"><button class="ytc-rating-close" type="button" aria-label="Đóng">×</button><h2 id="ytc-rating-title">Bạn đánh giá YTC thế nào?</h2><p>Chọn số sao để gửi đánh giá cho trang này.</p><div class="ytc-rating-choices" role="radiogroup" aria-label="Chọn số sao">
+          ${[1,2,3,4,5].map(n => `<button class="ytc-rating-star" type="button" role="radio" aria-checked="false" aria-label="${n} sao" data-rating="${n}">★</button>`).join("")}
+        </div><p class="ytc-rating-hint" data-rating-hint>Chạm vào số sao bạn muốn chọn.</p><button class="ytc-rating-submit" type="submit" value="submit" disabled>Gửi đánh giá</button><p class="ytc-rating-status" role="status" aria-live="polite"></p></form>
+      </dialog>`;
+    staticFooter.appendChild(ratingMount);
+    const ratingScript = document.createElement("script");
+    ratingScript.src = new URL("footer-rating.js", document.currentScript.src).href;
+    document.body.appendChild(ratingScript);
+  }
 }
 
 // ----- Global Search -----

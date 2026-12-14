@@ -7,7 +7,8 @@
   const submit = dialog.querySelector('.ytc-rating-submit');
   const status = dialog.querySelector('.ytc-rating-status');
   let selected = 0;
-  let page = location.pathname.replace(/^\/+/, '').replace(/^young-training-club-wiki\//, '') || 'index.html';
+  // Footer rating evaluates YTC as a whole, so every route shares one site-wide rating bucket.
+  const page = 'index.html';
   let visitorId;
   try { visitorId = localStorage.getItem('ytc-rating-visitor-v1'); if (!/^[a-f0-9-]{36}$/i.test(visitorId || '')) { visitorId = crypto.randomUUID(); localStorage.setItem('ytc-rating-visitor-v1', visitorId); } }
   catch (_) { visitorId = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`; }

@@ -130,8 +130,8 @@ Dockerfile đã chuyển sang multi-stage build: stage `dependencies` chỉ cài
 - `GET /api/page-views?page=Member/TranDangBinhMinh_DHTI18A1CL.html` — đọc tổng lượt xem của một trang.
 - `GET /api/page-views?all=1` — đọc tổng lượt xem của toàn bộ các trang.
 - `GET /api/page-views?top=50` — đọc các trang có nhiều lượt xem nhất.
-- `GET /api/ratings?page=index.html` — đọc trung bình sao, tổng số và phân bố rating của một trang.
-- `POST /api/ratings` với `{ "page": "index.html", "rating": 5, "visitorId": "<browser-uuid>" }` — tạo/cập nhật rating; mỗi visitor chỉ có một rating trên mỗi trang.
+- `GET /api/ratings?page=index.html` — đọc trung bình sao, tổng số và phân bố đánh giá YTC dùng chung trên toàn website.
+- `POST /api/ratings` với `{ "page": "index.html", "rating": 5, "visitorId": "<browser-uuid>" }` — tạo/cập nhật đánh giá toàn site; footer mọi route dùng chung key `index.html`, mỗi visitor có một đánh giá.
 
 Integration test rating cần API đang chạy và `PAGE_VIEWS_MONGO_URI` trỏ đúng database page views/rating. Script tạo rating thử, xác minh API lẫn document MongoDB, thử cập nhật để bảo đảm không nhân đôi record, rồi xóa document test:
 
