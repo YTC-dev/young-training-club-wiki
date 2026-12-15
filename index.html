@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -3082,44 +3082,304 @@
         align-self: flex-end;
       }
     }
+    /* WORKSHOP REGISTRATION WELCOME POPUP */
+    #welcomeScreen {
+      padding: 24px;
+      background: rgba(5, 12, 35, 0.78);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+      text-align: left;
+    }
+
+    #welcomeScreen::before { display: none; }
+
+    #welcomeScreen .welcome-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      opacity: 1;
+      pointer-events: auto;
+      animation: none;
+      background: rgba(5, 12, 35, 0.72);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    #welcomeScreen .welcome-close::before,
+    #welcomeScreen .welcome-close::after { background: #fff; }
+
+    .workshop-popup {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(220px, 0.78fr) minmax(0, 1.22fr);
+      width: min(900px, 94vw);
+      max-height: min(88vh, 760px);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fff 0%, #f3f7ff 100%);
+      color: #14213d;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.48);
+      animation: workshopPopupIn 0.45s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    @keyframes workshopPopupIn {
+      from { opacity: 0; transform: translateY(18px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .workshop-popup-poster {
+      min-height: 0;
+      overflow: hidden;
+      background: #10214b;
+    }
+
+    .workshop-popup-poster img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .workshop-popup-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      overflow-y: auto;
+      padding: clamp(28px, 5vw, 54px);
+    }
+
+    .workshop-popup-eyebrow {
+      margin: 0 0 12px;
+      color: #1769c2;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .workshop-popup-content h1 {
+      margin: 0 0 16px;
+      color: #10214b;
+      font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+      font-weight: 850;
+      line-height: 1.2;
+      letter-spacing: -.5px;
+    }
+
+    .workshop-popup-content h1 span {
+      display: block;
+      margin-top: 7px;
+      color: #1769c2;
+      font-size: .72em;
+    }
+
+    .workshop-popup-description {
+      margin: 0 0 22px;
+      color: #44516a;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .workshop-deadline {
+      margin: 0 0 10px;
+      color: #273957;
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    .workshop-countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 0 24px;
+    }
+
+    .workshop-countdown-unit {
+      padding: 11px 5px 9px;
+      border: 1px solid #d9e7fb;
+      border-radius: 12px;
+      background: #eaf3ff;
+      text-align: center;
+    }
+
+    .workshop-countdown-unit strong {
+      display: block;
+      color: #145db1;
+      font-size: clamp(1.25rem, 3vw, 1.8rem);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .workshop-countdown-unit span {
+      display: block;
+      margin-top: 4px;
+      color: #586983;
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .workshop-register-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0879ed, #064db4);
+      color: #fff !important;
+      font-size: .98rem;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 9px 22px rgba(8, 105, 210, .28);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .workshop-register-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(8, 105, 210, .38);
+    }
+
+    .workshop-popup-content .welcome-check {
+      align-self: flex-start;
+      margin: 17px 0 0;
+      color: #65738a;
+      font-size: .82rem;
+    }
+
+    .homepage-workshop-card {
+      display: grid;
+      grid-template-columns: minmax(190px, .72fr) minmax(0, 1.28fr);
+      align-items: stretch;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid rgba(56, 189, 248, .35);
+      border-top: 3px solid #38bdf8;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, #071b4d, #06102f);
+      box-shadow: 0 18px 42px rgba(4, 0, 107, .32);
+      color: #e6f7ff;
+    }
+
+    .homepage-workshop-poster {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 340px;
+      padding: 14px;
+      background: rgba(0, 0, 0, .2);
+    }
+
+    .homepage-workshop-poster img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .homepage-workshop-content {
+      align-self: center;
+      padding: clamp(24px, 4vw, 42px);
+    }
+
+    .homepage-workshop-content .workshop-popup-eyebrow { color: #7ed6ff; }
+    .homepage-workshop-content h2 {
+      margin: 0 0 12px;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      background: none !important;
+      text-shadow: 0 2px 14px rgba(126, 214, 255, .22);
+      filter: none !important;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.25;
+    }
+    .homepage-workshop-content h2 span {
+      display: block;
+      margin-top: 5px;
+      color: #7ed6ff !important;
+      -webkit-text-fill-color: #7ed6ff !important;
+      font-size: .78em;
+    }
+    .homepage-workshop-content .workshop-popup-description,
+    .homepage-workshop-content .workshop-deadline { color: #d9f4ff; }
+    .homepage-workshop-content .workshop-countdown-unit {
+      border-color: rgba(126, 214, 255, .28);
+      background: rgba(255, 255, 255, .09);
+    }
+    .homepage-workshop-content .workshop-countdown-unit strong { color: #7ed6ff; }
+    .homepage-workshop-content .workshop-countdown-unit span { color: #d9f4ff; }
+
+    .review-y2026-intro-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 11px 20px;
+      border: 1px solid #0983fe;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0983fe, #2c3b90);
+      color: #fff !important;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(9, 131, 254, .2);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .review-y2026-intro-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 11px 24px rgba(9, 131, 254, .32);
+    }
+
+    @media (max-width: 650px) {
+      #welcomeScreen { padding: 16px; }
+      .workshop-popup {
+        grid-template-columns: minmax(0, 1fr);
+        width: min(440px, 96vw);
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+      .workshop-popup-poster { max-height: 34vh; }
+      .workshop-popup-poster img { min-height: 0; height: 34vh; object-fit: contain; }
+      .workshop-popup-content { padding: 24px 22px 22px; }
+      .workshop-popup-content h1 { padding-right: 12px; }
+      .workshop-popup-description { margin-bottom: 16px; }
+      .workshop-countdown { margin-bottom: 18px; }
+      .homepage-workshop-card { grid-template-columns: minmax(0, 1fr); }
+      .homepage-workshop-poster { min-height: 0; height: min(58vh, 500px); }
+      .homepage-workshop-poster img { max-height: 100%; }
+      .homepage-workshop-content { padding: 24px 20px; }
+    }
+
   </style>
 <body>
 
-<!-- MÀN HÌNH CHÀO MỪNG FULLSCREEN -->
-<div id="welcomeScreen">
-  <div class="welcome-close" onclick="closeWelcomeScreen()" title="Đóng (ESC)"></div>
-
-  <div class="welcome-eyebrow">Young Training Club - CLB ĐÀO TẠO KỸ NĂNG TRẺ</div>
-<p class="welcome-tagline">LỄ KỶ NIỆM 70 NĂM THÀNH LẬP TRƯỜNG VÀ ĐẠI NHẠC HỘI THE NEXUS 2026</p>
-
-  <div class="welcome-announcement" aria-live="polite">
-  <div class="welcome-announcement-title">Khắc ghi hành trình 70 năm UNETI và đồng hành cùng đại nhạc hội chào tân sinh viên THE NEXUS 2026.</div>
+<!-- WORKSHOP REGISTRATION POPUP -->
+<div id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="workshopTitle">
+  <div class="workshop-popup">
+    <div class="workshop-popup-poster">
+      <img src="Workshop/UnlockPotential.jpg" alt="Poster workshop Unlock Potential - Khai mở tiềm năng">
+    </div>
+    <section class="workshop-popup-content">
+      <p class="workshop-popup-eyebrow">Young Training Club trân trọng giới thiệu</p>
+      <h1 id="workshopTitle">WORKSHOP: UNLOCK POTENTIAL <span>KHAI MỞ TIỀM NĂNG</span></h1>
+      <p class="workshop-popup-description">Đăng kí ngay để cùng đồng hành trên hành trình phát triển bản thân!</p>
+      <p class="workshop-deadline">Thời hạn đăng ký: 08h00, ngày 18/12/2026</p>
+      <div class="workshop-countdown" id="workshopCountdown" role="timer" aria-label="Thời gian còn lại để đăng ký">
+        <div class="workshop-countdown-unit"><strong data-countdown-days>--</strong><span>Ngày</span></div>
+        <div class="workshop-countdown-unit"><strong data-countdown-hours>--</strong><span>Giờ</span></div>
+        <div class="workshop-countdown-unit"><strong data-countdown-minutes>--</strong><span>Phút</span></div>
+        <div class="workshop-countdown-unit"><strong data-countdown-seconds>--</strong><span>Giây</span></div>
+      </div>
+      <a class="workshop-register-btn" href="https://forms.gle/p7j3zyfbmeuhm7Ex7" target="_blank" rel="noopener noreferrer">Đăng ký tham gia</a>
+      <label class="welcome-check"><input type="checkbox" id="welcomeHideCheckbox"> Không hiện lần sau</label>
+    </section>
   </div>
-
-<div class="welcome-media honor-student-gallery">
-  <figure>
-    <img src="Event/Image/KyNiem70NamUNETI.jpg" alt="Lễ kỷ niệm 70 năm thành lập trường" class="welcome-poster">
-    <figcaption>Lễ kỷ niệm 70 năm UNETI</figcaption>
-  </figure>
-  <figure>
-    <img src="Event/Image/DaiNhacHoiChaoTSV2026.jpg" alt="Đại nhạc hội THE NEXUS 2026" class="welcome-poster">
-    <figcaption>THE NEXUS 2026</figcaption>
-  </figure>
-</div>
-
-<div class="welcome-actions">
-  <a href="https://www.facebook.com/share/p/1NEtTyWwfD/" target="_blank" rel="noopener noreferrer" class="btn welcome-btn-primary">
-    Bài đăng lễ kỷ niệm 70 năm
-  </a>
-  <a href="https://www.facebook.com/share/p/1N6ie8p2L3/" target="_blank" rel="noopener noreferrer" class="btn welcome-btn-secondary">
-    Bài đăng THE NEXUS 2026
-  </a>
-  </div>
-
-  <label class="welcome-check">
-    <input type="checkbox" id="welcomeHideCheckbox">
-    Không hiện lần sau
-  </label>
+  <button type="button" class="welcome-close" onclick="closeWelcomeScreen()" title="Đóng" aria-label="Đóng popup"></button>
 </div>
 
 <div id="nav-placeholder"></div>
@@ -3263,36 +3523,25 @@
   <!-- NỘI DUNG CHÍNH -->
   <main class="main-content">
 
-  <!-- REVIEW YTC 2026 -->
-  <section class="container fade-in" id="challenge-announcement">
-    <div class="card challenge-announcement-box">
-      <h2 class="section-title">REVIEW YTC 2026</h2>
-      <a class="review-y2026-banner" href="ReviewYTC2026.html" aria-label="Mở trang Review YTC 2026">
-        <img src="Image/YTC_ChuyenTauThoiGian_1.jpg" alt="Banner Review YTC 2026 - Chuyến tàu thời gian" loading="lazy">
-      </a>
-      <p>Nhìn lại một năm YTC cùng nhau trưởng thành qua những buổi training, hoạt động sự kiện, khoảnh khắc gắn kết và những thành quả đáng tự hào trong năm 2026.</p>
-      <div class="review-y2026-summary" aria-label="Ba điểm nhấn của Review YTC 2026">
-        <article><strong>01</strong><span>Hành trình đáng nhớ</span></article>
-        <article><strong>05+</strong><span>Khoảnh khắc nổi bật</span></article>
-        <article><strong>1 YTC</strong><span>Chung nhịp kết nối</span></article>
+  <!-- WORKSHOP COUNTDOWN -->
+  <section class="container fade-in" id="challenge-announcement" aria-labelledby="homeWorkshopTitle">
+    <div class="homepage-workshop-card">
+      <div class="homepage-workshop-poster">
+        <img src="Workshop/UnlockPotential.jpg" alt="Poster workshop Unlock Potential - Khai mở tiềm năng" loading="lazy">
       </div>
-      <div class="honor-student-gallery">
-        <figure>
-          <img src="Event/VinhDanh/NguyenHongThanhDHMK18A1HN.jpg" alt="Nguyễn Hồng Thanh, sinh viên UNETI được vinh danh">
-          <figcaption>Nguyễn Hồng Thanh</figcaption>
-        </figure>
-        <figure>
-          <img src="Event/VinhDanh/LeHuyenDoanTrangDHLQ18A3HN.jpg" alt="Lê Huyền Đoan Trang, sinh viên UNETI được vinh danh">
-          <figcaption>Lê Huyền Đoan Trang</figcaption>
-        </figure>
-        <figure>
-          <img src="Event/VinhDanh/NguyenThanhLanDHLQ17A1HN.jpg" alt="Nguyễn Thanh Lan, sinh viên UNETI được vinh danh">
-          <figcaption>Nguyễn Thanh Lan</figcaption>
-        </figure>
+      <div class="homepage-workshop-content">
+        <p class="workshop-popup-eyebrow">Sắp diễn ra · Young Training Club</p>
+        <h2 id="homeWorkshopTitle">WORKSHOP: UNLOCK POTENTIAL <span>KHAI MỞ TIỀM NĂNG</span></h2>
+        <p class="workshop-popup-description">Đăng kí ngay để cùng đồng hành trên hành trình phát triển bản thân!</p>
+        <p class="workshop-deadline">Thời hạn đăng ký: 08h00, ngày 18/12/2026</p>
+        <div class="workshop-countdown" id="homeWorkshopCountdown" role="timer" aria-label="Thời gian còn lại để đăng ký">
+          <div class="workshop-countdown-unit"><strong data-countdown-days>--</strong><span>Ngày</span></div>
+          <div class="workshop-countdown-unit"><strong data-countdown-hours>--</strong><span>Giờ</span></div>
+          <div class="workshop-countdown-unit"><strong data-countdown-minutes>--</strong><span>Phút</span></div>
+          <div class="workshop-countdown-unit"><strong data-countdown-seconds>--</strong><span>Giây</span></div>
+        </div>
+        <a class="workshop-register-btn" href="https://forms.gle/p7j3zyfbmeuhm7Ex7" target="_blank" rel="noopener noreferrer">Đăng ký tham gia</a>
       </div>
-      <p style="margin-top: 12px;">
-        <a href="ReviewYTC2026.html">» Xem toàn bộ Review YTC 2026</a>
-      </p>
     </div>
   </section>
 
@@ -3358,6 +3607,7 @@
         <strong>CLB Đào Tạo Kỹ Năng Trẻ - Young Training Club (YTC)</strong> được thành lập ngày 23/04/2012 trực thuộc Đoàn TNCS Hồ Chí Minh của Trường Đại học Kinh tế - Kỹ thuật Công Nghiệp. <b>YTC</b> là nơi sinh viên có cơ hội học tập rèn luyện kỹ năng mềm, tư duy sáng tạo và khả năng làm việc nhóm thông qua các cuộc thi, hoạt động hỗ trợ và học hỏi thực tế.<br>
         <b>Slogan:</b> Ý tưởng lớn - Tài năng trẻ - Chung niềm tin
       </p>
+      <a class="review-y2026-intro-link" href="ReviewYTC2026.html">Xem Review YTC 2026 <span aria-hidden="true">→</span></a>
     </div>
   </section>
   <!-- HOẠT ĐỘNG CHÍNH -->
@@ -4249,6 +4499,46 @@
         closeWelcomeScreen();
       }
     });
+
+    // ===== WORKSHOP REGISTRATION COUNTDOWN =====
+    (function () {
+      const countdowns = document.querySelectorAll('.workshop-countdown');
+      if (!countdowns.length) return;
+
+      // 08:00, 18/12/2026 theo múi giờ Việt Nam (UTC+7).
+      const deadline = new Date('2026-12-18T08:00:00+07:00').getTime();
+
+      function updateWorkshopCountdown() {
+        const remaining = deadline - Date.now();
+        countdowns.forEach(function (countdown) {
+          if (remaining <= 0) {
+            countdown.innerHTML = '<p class="workshop-deadline" style="grid-column:1/-1;margin:0;color:#ffb4aa">Đã hết thời hạn đăng ký.</p>';
+            const wrapper = countdown.closest('.workshop-popup-content, .homepage-workshop-content');
+            const registerButton = wrapper && wrapper.querySelector('.workshop-register-btn');
+            if (registerButton) {
+              registerButton.setAttribute('aria-disabled', 'true');
+              registerButton.style.opacity = '0.55';
+            }
+            return;
+          }
+
+          const totalSeconds = Math.floor(remaining / 1000);
+          const values = {
+            days: Math.floor(totalSeconds / 86400),
+            hours: Math.floor((totalSeconds % 86400) / 3600),
+            minutes: Math.floor((totalSeconds % 3600) / 60),
+            seconds: totalSeconds % 60
+          };
+          Object.keys(values).forEach(function (unit) {
+            const field = countdown.querySelector('[data-countdown-' + unit + ']');
+            if (field) field.textContent = String(values[unit]).padStart(2, '0');
+          });
+        });
+      }
+
+      updateWorkshopCountdown();
+      window.setInterval(updateWorkshopCountdown, 1000);
+    })();
 
     // ===== MÀN HÌNH CHÀO MỪNG FULLSCREEN (GEN 15.1) =====
     const WELCOME_HIDE_KEY = 'ytc_welcome_hide_gen15_1';
