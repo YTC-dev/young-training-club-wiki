@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Hội thảo YTC - CLB Đào tạo Kỹ năng Trẻ</title>
+  <meta name="description" content="Các workshop và talkshow do CLB Đào tạo Kỹ năng Trẻ tổ chức dành cho thành viên YTC và sinh viên UNETI.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Young Training Club (YTC)">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Hội thảo YTC - CLB Đào tạo Kỹ năng Trẻ">
+  <meta property="og:description" content="Cùng YTC nâng cao kỹ năng và trải nghiệm qua những workshop, talkshow và kiến thức thú vị.">
+  <meta property="og:url" content="https://ytc-dev.github.io/young-training-club-wiki/HoiThao.html">
+  <meta property="og:image" content="https://ytc-dev.github.io/young-training-club-wiki/Image/YTC_SocialPreview.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Asset/style.css">
+  <link rel="icon" type="image/png" href="Image/YTC-Favicon.png">
+  <script data-goatcounter="https://ytc-dev.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    .workshop-page { max-width: 1120px; margin: 0 auto; padding: 28px 18px 64px; }
+    .event-card__eyebrow { color: #0878d1; font-size: .78rem; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    .workshop-breadcrumb { margin: 0 0 18px; color: #64748b; font-size: .9rem; }
+    .workshop-breadcrumb a { color: #1769c2; text-decoration: none; }
+    .workshop-cross-nav { margin: 0 auto 24px; }
+    .workshop-section { margin-top: 42px; }
+    .workshop-section-heading { margin-bottom: 20px; }
+    .workshop-section-heading h2 { margin: 0 0 8px; color: #10245b; font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
+    .workshop-section-heading p { margin: 0; color: #5b6880; line-height: 1.7; }
+    .event-card {
+      position: relative; display: grid; grid-template-columns: minmax(240px, .78fr) minmax(0, 1.22fr); overflow: hidden;
+      margin-bottom: 20px; border: 1px solid #dce7f5; border-radius: 22px;
+      background: linear-gradient(145deg, #fff 0%, #fbfdff 100%);
+      box-shadow: 0 12px 30px rgba(24, 54, 105, .09), 0 2px 7px rgba(24, 54, 105, .04);
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .event-card::before {
+      position: absolute; z-index: 1; inset: 0 0 auto; height: 4px;
+      background: linear-gradient(90deg, #0783e8, #31c3ed 55%, #9be7f7); content: "";
+    }
+    .event-card:hover {
+      transform: translateY(-4px); border-color: #b8d5f2;
+      box-shadow: 0 20px 42px rgba(24, 74, 138, .14), 0 4px 10px rgba(24, 54, 105, .06);
+    }
+    .event-card--current { border-color: #b9dcfb; box-shadow: 0 16px 38px rgba(9, 131, 254, .13), 0 3px 10px rgba(24, 54, 105, .05); }
+    .event-card--current::before { height: 5px; background: linear-gradient(90deg, #0878e8, #00c6e8, #7ce3dc); }
+    .event-card__poster {
+      display: flex; align-items: center; justify-content: center; min-height: 300px; padding: 22px;
+      background: radial-gradient(circle at 50% 35%, rgba(255,255,255,.95), transparent 58%), linear-gradient(145deg, #eaf5ff, #dcecff);
+      border-right: 1px solid rgba(168, 196, 229, .38);
+    }
+    .event-card__poster img { display: block; max-width: 100%; max-height: 500px; width: 100%; height: 100%; object-fit: contain; border-radius: 12px; filter: drop-shadow(0 9px 16px rgba(28, 63, 116, .16)); }
+    .event-card__body { align-self: center; padding: clamp(24px, 4vw, 42px); }
+    .event-card__body h3 { margin: 9px 0 13px; color: #132b58; font-size: clamp(1.35rem, 2.8vw, 1.9rem); font-weight: 800; line-height: 1.28; letter-spacing: -.025em; }
+    .event-card__body p { color: #0053d0; line-height: 1.75; }
+    .event-card__eyebrow { display: inline-flex; align-items: center; min-height: 28px; padding: 5px 10px; border: 1px solid #80e6ff; border-radius: 999px; background: #003870; color: #ffffff; font-size: .72rem; font-weight: 850; letter-spacing: 1px; text-transform: uppercase; }
+    .event-meta {
+      display: grid; gap: 9px; margin: 20px 0;
+      padding: 10px; border: 1px solid #e6eef8; border-radius: 16px;
+      background: linear-gradient(145deg, #f7faff, #f1f6fd);
+    }
+    .event-meta div {
+      display: grid; grid-template-columns: minmax(104px, .32fr) minmax(0, 1fr); align-items: center; gap: 12px;
+      min-height: 54px; padding: 10px 12px; border: 1px solid #e5edf7; border-radius: 11px;
+      background: rgba(255,255,255,.92); color: #06224d; font-size: .94rem; line-height: 1.55;
+      box-shadow: 0 2px 5px rgba(31, 73, 125, .035);
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .event-meta div:hover { transform: translateX(2px); border-color: #c9def4; background: #fff; }
+    .event-meta strong {
+      display: inline-flex; align-items: center; width: fit-content; min-height: 28px; margin: 0; padding: 5px 9px;
+      border: 1px solid #d9eaff; border-radius: 8px; background: #edf5ff; color: #1a5795;
+      font-size: .68rem; font-weight: 850; letter-spacing: .07em; line-height: 1.25; text-transform: uppercase;
+    }
+    .event-status { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid #bcebd2; border-radius: 999px; background: linear-gradient(135deg, #effcf5, #e2f8ed); color: #087443; font-size: .78rem; font-weight: 850; letter-spacing: .02em; box-shadow: 0 3px 9px rgba(22, 160, 93, .08); }
+    .event-status::before { width: 8px; height: 8px; border: 2px solid #fff; border-radius: 50%; background: #16a05d; box-shadow: 0 0 0 2px #9cdbb8; content: ""; }
+    .event-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; margin-top: 4px; padding: 12px 22px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: linear-gradient(135deg, #0783ee, #174db9); color: white !important; font-weight: 800; text-decoration: none; box-shadow: 0 9px 20px rgba(9, 111, 216, .25); transition: transform .2s ease, box-shadow .2s ease; }
+    .event-cta:hover { transform: translateY(-2px); box-shadow: 0 13px 26px rgba(9, 111, 216, .32); }
+    .event-cta:focus-visible { outline: 3px solid #8bdcff; outline-offset: 3px; }
+    .workshop-countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 14px 0 20px; }
+    .event-cta[hidden], .workshop-countdown[hidden] { display: none; }
+    .workshop-countdown-unit { padding: 10px 5px 8px; border: 1px solid #d9e7fb; border-radius: 12px; background: #eaf3ff; text-align: center; }
+    .workshop-countdown-unit strong { display: block; color: #145db1; font-size: clamp(1.2rem, 3vw, 1.65rem); font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .workshop-countdown-unit span { display: block; margin-top: 4px; color: #586983; font-size: .68rem; font-weight: 700; text-transform: uppercase; }
+    .workshop-deadline-expired { margin: 14px 0; color: #a33131; font-weight: 750; }
+    @media (max-width: 420px) { .workshop-countdown { gap: 5px; } .workshop-countdown-unit { padding-inline: 2px; } }
+    .archive-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .archive-grid .event-card { grid-template-columns: 1fr; margin: 0; }
+    .archive-grid .event-card__poster { min-height: 260px; height: 300px; border-right: 0; border-bottom: 1px solid rgba(168, 196, 229, .38); }
+    .archive-grid .event-card__poster img { max-height: 270px; }
+    .archive-grid .event-card__body { align-self: stretch; }
+    .archive-grid .event-card__body h3 { font-size: 1.25rem; }
+    .workshop-note { margin-top: 28px; padding: 18px 20px; border: 1px solid #d9e9fb; border-radius: 14px; background: #f6faff; color: #56657d; line-height: 1.7; }
+    @media (max-width: 720px) {
+      .event-card { grid-template-columns: 1fr; border-radius: 18px; }
+      .event-card:hover { transform: none; }
+      .event-card__poster { min-height: 0; height: min(68vw, 460px); border-right: 0; border-bottom: 1px solid rgba(168, 196, 229, .38); }
+      .event-card__poster img { max-height: 100%; }
+      .event-card__body { padding: 24px 20px 26px; }
+      .event-meta { gap: 8px; margin: 17px 0; padding: 8px; }
+      .event-meta div { grid-template-columns: 1fr; align-items: start; gap: 7px; padding: 11px; font-size: .92rem; }
+      .event-meta div:hover { transform: none; }
+      .archive-grid { grid-template-columns: 1fr; }
+      .archive-grid .event-card__poster { height: min(78vw, 420px); }
+      .workshop-page { padding: 20px 12px 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <header class="hero">
+    <div class="container">
+      <h1>Hội thảo YTC</h1>
+      <p class="hero-subtitle">Hội thảo do CLB Đào Tạo Kỹ Năng Trẻ tổ chức giúp các thành viên YTC cũng như sinh viên UNETI nâng cao kỹ năng và trải nghiệm qua những kiến thức thú vị.</p>
+    </div>
+  </header>
+
+  <main class="workshop-page">
+    <nav class="page-cross-nav workshop-cross-nav" aria-label="Điều hướng nhanh giữa Cuộc thi, Hoạt động, Hội thảo và Review YTC">
+      <a class="page-cross-nav__link" href="contest_event.html">Cuộc thi</a>
+      <a class="page-cross-nav__link" href="news.html">Hoạt động</a>
+      <a class="page-cross-nav__link is-current" href="HoiThao.html" aria-current="page">Hội thảo</a>
+      <a class="page-cross-nav__link" href="ReviewYTC2026.html">Review YTC 2026</a>
+    </nav>
+
+    <section class="workshop-section" aria-labelledby="currentWorkshopTitle">
+      <div class="workshop-section-heading">
+        <h2>Đang diễn ra</h2>
+        <p>Chương trình hiện tại của chuỗi hội thảo YTC.</p>
+      </div>
+      <article class="event-card event-card--current">
+        <div class="event-card__poster">
+          <img src="Workshop/UnlockPotential.jpg" alt="Poster Workshop Unlock Potential - Khai mở tiềm năng" loading="eager">
+        </div>
+        <div class="event-card__body">
+          <span class="event-status">Đang mở đăng ký</span>
+          <h3 id="currentWorkshopTitle">Workshop – Unlock Potential</h3>
+          <p>Cùng khám phá tiềm năng, hiểu thêm về bản thân và đồng hành trên hành trình phát triển cá nhân.</p>
+          <div class="event-meta">
+            <div><strong>Khách mời:</strong> ThS. Nguyễn Thanh Nhàn và anh Đỗ Nam Thắng</div>
+            <div><strong>Hạn đăng ký:</strong> 08h00, ngày 18/12/2026</div>
+          </div>
+          <div class="workshop-countdown" id="workshopPageCountdown" role="timer" aria-label="Thời gian còn lại để đăng ký">
+            <div class="workshop-countdown-unit"><strong data-countdown-days>--</strong><span>Ngày</span></div>
+            <div class="workshop-countdown-unit"><strong data-countdown-hours>--</strong><span>Giờ</span></div>
+            <div class="workshop-countdown-unit"><strong data-countdown-minutes>--</strong><span>Phút</span></div>
+            <div class="workshop-countdown-unit"><strong data-countdown-seconds>--</strong><span>Giây</span></div>
+          </div>
+          <p class="workshop-deadline-expired" id="workshopDeadlineExpired" hidden>Đã hết thời hạn đăng ký.</p>
+          <a class="event-cta" id="workshopRegisterButton" href="https://forms.gle/p7j3zyfbmeuhm7Ex7" target="_blank" rel="noopener noreferrer">Đăng ký tham gia</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="workshop-section" aria-labelledby="pastWorkshopsTitle">
+      <div class="workshop-section-heading">
+        <h2 id="pastWorkshopsTitle">Các chương trình trước đó</h2>
+        <p>Cùng nhìn lại những buổi trò chuyện đã mở ra nhiều chia sẻ và góc nhìn hữu ích.</p>
+      </div>
+      <div class="archive-grid">
+        <article class="event-card">
+          <div class="event-card__poster">
+            <img src="Workshop/TalkshowQLThoiGianVaHieuSuat.jpg" alt="Poster Talkshow Quản lý thời gian và hiệu suất" loading="lazy">
+          </div>
+          <div class="event-card__body">
+            <div class="event-card__eyebrow">Talkshow · Tháng 11/2021</div>
+            <h3>Quản lý thời gian &amp; hiệu suất</h3>
+            <div class="event-meta">
+              <div><strong>Thời gian:</strong> Tháng 11/2021</div>
+              <div><strong>Khách mời:</strong> Anh Vũ Đức Cường</div>
+            </div>
+            <p>Cùng nhìn lại những phương pháp tổ chức thời gian và tối ưu hiệu suất học tập, làm việc.</p>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <div class="event-card__poster">
+            <img src="Workshop/TalkshowMCGenZ.jpg" alt="Poster Talkshow MC GenZ - Tỏa sáng thời đại mới" loading="lazy">
+          </div>
+          <div class="event-card__body">
+            <div class="event-card__eyebrow">Talkshow · Tháng 12/2024</div>
+            <h3>MC GenZ – Tỏa sáng thời đại mới</h3>
+            <div class="event-meta">
+              <div><strong>Thời gian:</strong> Tháng 12/2024</div>
+              <div><strong>Khách mời:</strong> Tạ Thị Huyền Trang (Chủ nhiệm Gen 12) và Nguyễn Minh Đức (Trưởng ban MC – Lễ Tân Gen 11)</div>
+            </div>
+            <p>Chia sẻ về hành trình dẫn chương trình, rèn luyện bản lĩnh sân khấu và tỏa sáng với màu sắc riêng.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <p class="workshop-note">Nội dung các chương trình sẽ được YTC tiếp tục cập nhật. Hẹn gặp bạn ở những buổi hội thảo tiếp theo!</p>
+  </main>
+
+  <footer><div id="footer-placeholder"></div></footer>
+  <script>
+    (function () {
+      const countdown = document.getElementById('workshopPageCountdown');
+      const registerButton = document.getElementById('workshopRegisterButton');
+      const expiredMessage = document.getElementById('workshopDeadlineExpired');
+      if (!countdown || !registerButton) return;
+
+      // 08:00, 18/12/2026 theo múi giờ Việt Nam (UTC+7).
+      const deadline = new Date('2026-12-18T08:00:00+07:00').getTime();
+      function updateCountdown() {
+        const remaining = deadline - Date.now();
+        if (remaining <= 0) {
+          countdown.hidden = true;
+          registerButton.hidden = true;
+          if (expiredMessage) expiredMessage.hidden = false;
+          return;
+        }
+
+        const totalSeconds = Math.floor(remaining / 1000);
+        const values = {
+          days: Math.floor(totalSeconds / 86400),
+          hours: Math.floor((totalSeconds % 86400) / 3600),
+          minutes: Math.floor((totalSeconds % 3600) / 60),
+          seconds: totalSeconds % 60
+        };
+        Object.keys(values).forEach(function (unit) {
+          const field = countdown.querySelector('[data-countdown-' + unit + ']');
+          if (field) field.textContent = String(values[unit]).padStart(2, '0');
+        });
+      }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+    })();
+  </script>
+  <script src="Asset/script.js"></script>
+  <script src="Asset/goatcounter-click-tracking.example.js" defer></script>
+</body>
+</html>
