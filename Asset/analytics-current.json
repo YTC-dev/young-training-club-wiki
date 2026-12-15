@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "source": "goatcounter",
-  "updatedAt": "2026-12-14T13:43:28+00:00",
+  "updatedAt": "2026-12-15T11:09:37+00:00",
   "period": {
-    "from": "2026-11-14",
-    "to": "2026-12-14"
+    "from": "2026-11-15",
+    "to": "2026-12-15"
   },
   "yesterday": {
-    "date": "2026-12-12",
-    "from": "2026-12-12T17:00:00Z",
-    "to": "2026-12-13T17:00:00Z"
+    "date": "2026-12-13",
+    "from": "2026-12-13T17:00:00Z",
+    "to": "2026-12-14T17:00:00Z"
   },
   "metrics": {
-    "pageviews": 115,
-    "visitors": 3,
-    "visitorsYesterday": 3,
-    "visitorsPeriod": 115,
-    "sourceTotal": 115,
+    "pageviews": 137,
+    "visitors": 14,
+    "visitorsYesterday": 14,
+    "visitorsPeriod": 137,
+    "sourceTotal": 137,
     "sourceTotalEvents": 3
   },
   "events": {
@@ -496,7 +496,7 @@
         "meta": "Hệ thống Wiki",
         "url": "wiki-stats.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html",
-        "views": 13,
+        "views": 14,
         "visitors": 0
       },
       {
@@ -504,7 +504,7 @@
         "meta": "Trang chính",
         "url": "index.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/index.html",
-        "views": 11,
+        "views": 14,
         "visitors": 0
       },
       {
@@ -512,15 +512,7 @@
         "meta": "Wiki",
         "url": "MCLT.html",
         "trackUrl": "MCLT.html",
-        "views": 7,
-        "visitors": 0
-      },
-      {
-        "name": "YTC Quiz Race - Đua Về Đích",
-        "meta": "Wiki",
-        "url": "quiz-game.html",
-        "trackUrl": "quiz-game.html",
-        "views": 7,
+        "views": 9,
         "visitors": 0
       },
       {
@@ -528,7 +520,7 @@
         "meta": "Wiki",
         "url": "NSHC.html",
         "trackUrl": "NSHC.html",
-        "views": 6,
+        "views": 8,
         "visitors": 0
       },
       {
@@ -536,7 +528,15 @@
         "meta": "Giới thiệu",
         "url": "about.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/about.html",
-        "views": 6,
+        "views": 8,
+        "visitors": 0
+      },
+      {
+        "name": "YTC Quiz Race - Đua Về Đích",
+        "meta": "Wiki",
+        "url": "quiz-game.html",
+        "trackUrl": "quiz-game.html",
+        "views": 8,
         "visitors": 0
       },
       {
@@ -544,7 +544,7 @@
         "meta": "Tổng kết năm 2026",
         "url": "ReviewYTC2026.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/ReviewYTC2026.html",
-        "views": 6,
+        "views": 7,
         "visitors": 0
       },
       {
@@ -552,7 +552,7 @@
         "meta": "Wiki",
         "url": "KTVH.html",
         "trackUrl": "KTVH.html",
-        "views": 5,
+        "views": 6,
         "visitors": 0
       },
       {
@@ -560,7 +560,7 @@
         "meta": "Wiki",
         "url": "TT.html",
         "trackUrl": "TT.html",
-        "views": 5,
+        "views": 6,
         "visitors": 0
       },
       {
@@ -568,7 +568,7 @@
         "meta": "Tin tức & Hoạt động",
         "url": "news.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/news.html",
-        "views": 4,
+        "views": 6,
         "visitors": 0
       },
       {
@@ -576,7 +576,7 @@
         "meta": "Cuộc thi & Sự kiện",
         "url": "contest_event.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/contest_event.html",
-        "views": 3,
+        "views": 4,
         "visitors": 0
       },
       {
@@ -584,7 +584,7 @@
         "meta": "Wiki",
         "url": "ChuNhiem.html",
         "trackUrl": "ChuNhiem.html",
-        "views": 3,
+        "views": 4,
         "visitors": 0
       },
       {
