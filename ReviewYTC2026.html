@@ -745,6 +745,168 @@
         transition-duration: .01ms !important;
       }
     }
+
+    /* Subtle month markers: keep the existing YTC palette and card design. */
+    .news-month-marker {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 18px 0 0;
+      padding: 12px 0 2px;
+      color: var(--review-blue);
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .news-month-marker::before {
+      content: '';
+      flex: 0 0 10px;
+      width: 10px;
+      height: 10px;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      background: var(--review-blue);
+      box-shadow: 0 0 0 1px var(--review-blue);
+    }
+    .news-month-marker::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, var(--review-line), transparent);
+    }
+    .news-month-nav {
+      position: sticky;
+      z-index: 20;
+      top: 88px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 22px;
+      padding: 10px 14px;
+      border: 1px solid var(--review-line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 8px 24px rgba(4,75,140,.09);
+      backdrop-filter: blur(12px);
+    }
+    .news-month-nav.is-ready { display: flex; }
+    .news-month-nav__label {
+      flex: 0 0 auto;
+      color: var(--review-navy);
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .news-month-nav__links {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(9,131,254,.3) transparent;
+    }
+    .news-month-nav__link {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: #47617d;
+      background: #f2f7fc;
+      font: inherit;
+      font-size: .78rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .news-month-nav__link:hover,
+    .news-month-nav__link.is-active {
+      border-color: rgba(9,131,254,.28);
+      color: #fff;
+      background: var(--review-blue);
+    }
+    .news-month-marker { scroll-margin-top: 160px; }
+    @media (max-width: 620px) {
+      .news-month-nav { top: 74px; gap: 9px; margin-bottom: 16px; padding: 9px 10px; border-radius: 11px; }
+      .news-month-nav__label { font-size: .62rem; letter-spacing: .06em; }
+      .news-month-nav__links { gap: 5px; }
+      .news-month-nav__link { padding: 6px 9px; font-size: .73rem; }
+      .news-month-marker { scroll-margin-top: 142px; }
+    }
+
+    /* One continuous-feeling timeline language across the full review. */
+    html { scroll-behavior: smooth; }
+    .review-intro, .story-strip, .news-recap, .chapter {
+      position: relative;
+      isolation: isolate;
+      border-color: rgba(9,131,254,.12);
+    }
+    .review-intro::after, .story-strip::after, .news-recap::after, .chapter::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: max(12px, calc((100% - 1180px) / 2 - 28px));
+      width: 9px;
+      opacity: .62;
+      background:
+        radial-gradient(circle, var(--review-blue) 0 2px, transparent 2.7px) center top / 9px 84px repeat-y,
+        linear-gradient(90deg, transparent 4px, var(--review-line) 4px 5px, transparent 5px);
+      pointer-events: none;
+    }
+    .review-intro > *, .story-strip__inner, .news-recap__inner, .chapter > * { position: relative; z-index: 1; }
+    .review-intro > div:first-child::before,
+    .story-strip__head > div:first-child::before,
+    .news-recap__head > div:first-child::before,
+    .chapter > .story-label::after,
+    .review-outlook > .story-label::after {
+      display: block;
+      margin-bottom: 12px;
+      color: #52708f;
+      font: 800 .64rem/1.3 Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .review-intro > div:first-child::before { content: '2026 · HÀNH TRÌNH'; }
+    .story-strip__head > div:first-child::before { content: '2026 · KHOẢNH KHẮC'; }
+    .news-recap__head > div:first-child::before { content: 'THÁNG 01 — 12 · 2026'; }
+    .chapter > .story-label::after { content: '2026 · HẬU TRƯỜNG'; margin: 0 0 0 2px; }
+    .review-outlook > .story-label::after { content: 'CHƯƠNG TIẾP THEO · 2027'; margin: 0 0 0 2px; color: #b9eaff; }
+    .review-intro > div:first-child::before,
+    .story-strip__head > div:first-child::before,
+    .news-recap__head > div:first-child::before { margin-bottom: 14px; }
+
+    .memory-card img, .news-recap-card img, .chapter-card img { filter: none; }
+    .memory-card:hover img, .news-recap-card:hover img, .chapter-card:hover img { transform: scale(1.02); }
+    .chapter-card:hover { transform: translateY(-4px); }
+    .news-month-nav__link { scroll-behavior: smooth; }
+
+    .review-motion-ready .review-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .55s ease, transform .55s cubic-bezier(.16,1,.3,1);
+    }
+    .review-motion-ready .review-reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .review-motion-ready .memory-card:nth-child(even).is-visible { transform: translateY(0) rotate(1deg); }
+    .review-motion-ready .memory-card:nth-child(odd).is-visible { transform: translateY(0) rotate(-1deg); }
+    @media (max-width: 620px) {
+      .review-intro::after, .story-strip::after, .news-recap::after, .chapter::after { left: 4px; }
+      .review-intro, .story-strip, .news-recap, .chapter { padding-left: max(22px, 16px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .review-motion-ready .review-reveal,
+      .review-motion-ready .review-reveal.is-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      html { scroll-behavior: auto !important; }
+    }
+
   </style>
   <script data-goatcounter="https://ytc-dev.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -818,6 +980,10 @@
           <p class="news-recap__note">Tổng hợp các tin tức tiêu điểm từ Nhật ký hoạt động YTC trong năm 2026.</p>
         </div>
 
+        <nav class="news-month-nav" aria-label="Đi tới tháng trong timeline">
+          <span class="news-month-nav__label">Tua nhanh</span>
+          <div class="news-month-nav__links"></div>
+        </nav>
         <div class="news-recap__grid">
           <article class="news-recap-card">
             <img src="Event/Image/YTC2026.webp" alt="Chào đón Tết Dương lịch 2026" loading="lazy">
@@ -998,6 +1164,62 @@
 
   <script src="Asset/script.js"></script>
   <script>
+    const monthNames = ['Tháng Một', 'Tháng Hai', 'Tháng Ba', 'Tháng Tư', 'Tháng Năm', 'Tháng Sáu', 'Tháng Bảy', 'Tháng Tám', 'Tháng Chín', 'Tháng Mười', 'Tháng Mười Một', 'Tháng Mười Hai'];
+    const recapGrid = document.querySelector('.news-recap__grid');
+    const monthNav = document.querySelector('.news-month-nav');
+    const monthLinks = monthNav.querySelector('.news-month-nav__links');
+    let previousMonth = '';
+    recapGrid.querySelectorAll('.news-recap-card').forEach(card => {
+      const dateText = card.querySelector('.news-recap-card__date')?.textContent || '';
+      const dateMatch = dateText.match(/\b\d{2}\/(\d{2})(?:\/\d{4})?\b/);
+      if (!dateMatch) return;
+      const monthNumber = Number(dateMatch[1]);
+      const year = dateText.match(/\b20\d{2}\b/)?.[0] || '2026';
+      const monthKey = `${dateMatch[1]}/${year}`;
+      if (monthNumber < 1 || monthNumber > 12 || monthKey === previousMonth) return;
+      previousMonth = monthKey;
+      const marker = document.createElement('h3');
+      marker.className = 'news-month-marker';
+      marker.id = `news-month-${monthKey.replace('/', '-')}`;
+      marker.textContent = `${monthNames[monthNumber - 1]} ${monthKey.slice(-4)}`;
+      recapGrid.insertBefore(marker, card);
+
+      const link = document.createElement('a');
+      link.className = 'news-month-nav__link';
+      link.href = `#${marker.id}`;
+      link.textContent = `T.${dateMatch[1]}`;
+      link.setAttribute('aria-label', `Đi tới ${marker.textContent}`);
+      monthLinks.appendChild(link);
+    });
+    if (monthLinks.children.length) monthNav.classList.add('is-ready');
+
+    const revealItems = document.querySelectorAll('.review-intro, .story-strip__head, .memory-card, .news-recap__head, .news-recap-card, .chapter > .story-label, .chapter > h2, .chapter-card, .review-outlook');
+    revealItems.forEach(item => item.classList.add('review-reveal'));
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('review-motion-ready');
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      revealItems.forEach(item => revealObserver.observe(item));
+    }
+
+    const monthObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        monthLinks.querySelectorAll('.news-month-nav__link').forEach(link => {
+          const isActive = link.hash === `#${entry.target.id}`;
+          link.classList.toggle('is-active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-150px 0px -65% 0px' });
+    recapGrid.querySelectorAll('.news-month-marker').forEach(marker => monthObserver.observe(marker));
+
     const lightbox = document.getElementById('review-lightbox');
     const lightboxImage = lightbox.querySelector('img');
     const closeLightbox = () => {
