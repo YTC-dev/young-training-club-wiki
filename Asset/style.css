@@ -1329,6 +1329,14 @@ footer {
 .footer-rating-summary { width: min(100%, 330px); margin-top: 12px; display: grid; grid-template-columns: 132px minmax(100px, 1fr); align-items: center; gap: 12px; color: #e0f2fe; opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
 .footer-rating-summary[hidden] { display: none; }
 .footer-rating-summary.is-visible { opacity: 1; transform: none; }
+.footer-rating-list-wrap { grid-column: 1 / -1; width: 100%; margin-top: 4px; }
+.footer-rating-list-wrap h5 { margin: 0 0 7px; color: #dbeafe; font-size: .82rem; }
+.footer-rating-list { display: grid; gap: 7px; max-height: 230px; overflow-y: auto; margin: 0; padding: 0 5px 0 0; list-style: none; }
+.footer-rating-review { padding: 9px 10px; border: 1px solid rgba(148,163,184,.2); border-radius: 9px; background: rgba(255,255,255,.045); }
+.footer-rating-review__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.footer-rating-review__stars { color: #ffb52e; letter-spacing: .04em; font-size: .86rem; }
+.footer-rating-review time { color: #a8b2c2; font-size: .68rem; }
+.footer-rating-review p { margin: 6px 0 0; color: #e2e8f0; font-size: .78rem; line-height: 1.45; overflow-wrap: anywhere; }
 .footer-rating-score { display: grid; justify-items: start; gap: 2px; }
 .footer-rating-score strong { font-size: 3.15rem; line-height: .98; font-weight: 750; font-variant-numeric: tabular-nums; }
 .footer-rating-score .footer-rating-stars { color: #ffb52e; letter-spacing: 0; font-size: 1.35rem; line-height: 1.15; }

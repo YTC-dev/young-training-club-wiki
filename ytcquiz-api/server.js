@@ -231,7 +231,14 @@ app.get('/api/ratings', async (req, res, next) => {
   try {
     const page = normalizeRatingPage(req.query.page);
     if (!page) return res.status(400).json({ error: 'page không hợp lệ.' });
-    return res.json({ page, summary: await getRatingSummary(page) });
+    const requestedLimit = Number.parseInt(req.query.limit, 10);
+    const limit = Number.isInteger(requestedLimit) ? Math.min(100, Math.max(1, requestedLimit)) : 100;
+    const [summary, reviews] = await Promise.all([
+      getRatingSummary(page),
+      SiteRating.find({ page }, { rating: 1, comment: 1, createdAt: 1, _id: 0 })
+        .sort({ createdAt: -1, _id: -1 }).limit(limit).lean()
+    ]);
+    return res.json({ page, summary, reviews });
   } catch (error) { return next(error); }
 });
 app.post('/api/ratings', async (req, res, next) => {
@@ -243,9 +250,15 @@ app.post('/api/ratings', async (req, res, next) => {
     if (!page) return res.status(400).json({ error: 'page không hợp lệ.' });
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) return res.status(400).json({ error: 'rating phải là số nguyên từ 1 đến 5.' });
     if (!/^[A-Za-z0-9-]{16,64}$/.test(visitorId)) return res.status(400).json({ error: 'visitorId không hợp lệ.' });
-    const existing = await SiteRating.findOne({ page, visitorId }, { _id: 1 }).lean();
-    await SiteRating.findOneAndUpdate({ page, visitorId }, { $set: { rating, updatedAt: new Date() }, $setOnInsert: { page, visitorId, createdAt: new Date() } }, { upsert: true, new: true, runValidators: true });
-    return res.status(existing ? 200 : 201).json({ ok: true, updated: Boolean(existing), page, summary: await getRatingSummary(page) });
+    const comment = String(body.comment || '').trim();
+    if (comment.length > 1000) return res.status(400).json({ error: 'comment không được vượt quá 1000 ký tự.' });
+    await SiteRating.create({ page, visitorId, rating, comment, createdAt: new Date(), updatedAt: new Date() });
+    const [summary, reviews] = await Promise.all([
+      getRatingSummary(page),
+      SiteRating.find({ page }, { rating: 1, comment: 1, createdAt: 1, _id: 0 })
+        .sort({ createdAt: -1, _id: -1 }).limit(100).lean()
+    ]);
+    return res.status(201).json({ ok: true, page, summary, reviews });
   } catch (error) {
     if (error && error.code === 11000) return res.status(409).json({ error: 'Đánh giá đang được cập nhật. Vui lòng thử lại.' });
     return next(error);
@@ -463,6 +476,9 @@ async function start() {
     await pageViewsConnection.openUri(process.env.PAGE_VIEWS_MONGO_URI, { serverSelectionTimeoutMS: 10000 });
     await PageView.createIndexes();
     await AnalyticsSnapshot.createIndexes();
+    // Remove the old one-review-per-visitor constraint; keep existing documents intact.
+    try { await SiteRating.collection.dropIndex('site_ratings_page_visitor_unique'); }
+    catch (error) { if (error.code !== 27 && error.codeName !== 'IndexNotFound') throw error; }
     await SiteRating.createIndexes();
     if (redisClient) {
       redisClient.on('ready', () => { redisReady = true; redisReadyGauge.set(1); console.log('Đã kết nối Redis page views'); });

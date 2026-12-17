@@ -27,10 +27,12 @@ async function requestRating(rating) {
 async function verifyApiSummary(expectedRating) {
   const response = await fetch(`${apiBase}/api/ratings?page=${encodeURIComponent(page)}`, { cache: 'no-store' });
   assert.equal(response.status, 200, `GET /api/ratings returned ${response.status}`);
-  const { summary } = await response.json();
-  assert.equal(summary.count, 1, 'API summary should count exactly one test rating');
-  assert.equal(summary.average, expectedRating, 'API average should match the saved rating');
-  assert.equal(summary.distribution.find(row => row.rating === expectedRating)?.count, 1, 'API distribution should include the saved rating');
+  const data = await response.json();
+  const { summary } = data;
+  assert.equal(summary.count, expectedRating.length, 'API summary should count every test rating');
+  const average = expectedRating.reduce((sum, rating) => sum + rating, 0) / expectedRating.length;
+  assert.equal(summary.average, Math.round(average * 100) / 100, 'API average should match saved ratings');
+  assert.equal(data.reviews.length, expectedRating.length, 'API should return each saved review');
 }
 
 async function main() {
@@ -40,23 +42,15 @@ async function main() {
   try {
     const first = await requestRating(5);
     assert.equal(first.status, 201, 'First rating should create a document (201)');
-    assert.equal(first.body.updated, false);
-    let record = await SiteRating.findOne({ page, visitorId }).lean();
-    assert.ok(record, 'MongoDB document was not created');
-    assert.equal(record.rating, 5);
-    await verifyApiSummary(5);
-
-    const second = await requestRating(2);
-    assert.equal(second.status, 200, 'Second rating from same visitor/page should update (200)');
-    assert.equal(second.body.updated, true);
-    record = await SiteRating.findOne({ page, visitorId }).lean();
-    assert.ok(record, 'MongoDB document disappeared after update');
-    assert.equal(record.rating, 2, 'MongoDB document should contain the updated rating');
-    assert.equal(await SiteRating.countDocuments({ page, visitorId }), 1, 'Upsert should not create duplicate documents');
-    await verifyApiSummary(2);
-    console.log('PASS: create, read, update, summary, and MongoDB persistence verified.');
+    await requestRating(5);
+    await requestRating(5);
+    await requestRating(4);
+    assert.equal(await SiteRating.countDocuments({ page, visitorId }), 4, 'Repeated submissions should create four documents');
+    assert.deepEqual((await SiteRating.find({ page, visitorId }).distinct('rating')).sort((a, b) => a - b), [4, 5]);
+    await verifyApiSummary([5, 5, 5, 4]);
+    console.log('PASS: repeated create, review list, summary, and MongoDB persistence verified.');
   } finally {
-    await SiteRating.deleteOne({ page, visitorId });
+    await SiteRating.deleteMany({ page, visitorId });
     await connection.close();
     console.log('Test document cleaned up.');
   }
