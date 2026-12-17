@@ -6,7 +6,10 @@
   const choices = [...dialog.querySelectorAll('[data-rating]')];
   const submit = dialog.querySelector('.ytc-rating-submit');
   const status = dialog.querySelector('.ytc-rating-status');
+  const cooldownLabel = document.getElementById('ytc-rating-cooldown');
   let selected = 0;
+  let countdownTimer = null;
+  let nextAllowedAt = 0;
   const page = 'index.html';
   let visitorId;
   try {
@@ -19,6 +22,7 @@
     visitorId = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
   }
   trigger.addEventListener('click', () => {
+    if (trigger.disabled) return;
     selected = 0;
     status.textContent = '';
     choices.forEach(item => { item.classList.remove('is-selected'); item.setAttribute('aria-checked', 'false'); });
@@ -31,7 +35,7 @@
       selected = Number(button.dataset.rating);
       choices.forEach(item => { item.classList.toggle('is-selected', Number(item.dataset.rating) <= selected); item.setAttribute('aria-checked', String(item === button)); });
       dialog.querySelector('.ytc-rating-hint').textContent = `${selected} / 5 sao`;
-      submit.disabled = false;
+      submit.disabled = Date.now() < nextAllowedAt;
     });
     button.addEventListener('keydown', event => {
       if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -52,13 +56,17 @@
         body: JSON.stringify({ page, rating: selected, visitorId })
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || `Máy chủ trả về ${response.status}`);
+      if (!response.ok) {
+        if (response.status === 429) setNextReviewCountdown(data.nextReviewAt);
+        throw new Error(data.error || `Máy chủ trả về ${response.status}`);
+      }
       status.textContent = 'Đã gửi đánh giá. Cảm ơn bạn!';
       render(data.summary);
+      setNextReviewCountdown(data.nextReviewAt);
       setTimeout(() => dialog.close(), 900);
     } catch (error) {
       status.textContent = `Chưa gửi được: ${error.message || 'lỗi kết nối'}. Bạn thử lại nhé.`;
-      submit.disabled = false;
+      submit.disabled = Date.now() < nextAllowedAt || !selected;
     }
   });
   function render(summary) {
@@ -87,8 +95,34 @@
     panel.classList.remove('is-visible');
     requestAnimationFrame(() => panel.classList.add('is-visible'));
   }
-  fetch(`${apiBase}/api/ratings?${new URLSearchParams({ page })}`, { mode: 'cors', cache: 'no-store' })
+  function setNextReviewCountdown(nextReviewAt) {
+    if (countdownTimer) clearInterval(countdownTimer);
+    const nextAt = nextReviewAt ? new Date(nextReviewAt).getTime() : 0;
+    nextAllowedAt = Number.isFinite(nextAt) ? nextAt : 0;
+    const update = () => {
+      const remaining = Math.max(0, nextAt - Date.now());
+      trigger.disabled = remaining > 0;
+      submit.disabled = remaining > 0 || !selected;
+      if (cooldownLabel) {
+        cooldownLabel.hidden = remaining <= 0;
+        if (remaining > 0) {
+          const totalSeconds = Math.ceil(remaining / 1000);
+          const hours = Math.floor(totalSeconds / 3600);
+          const minutes = Math.floor((totalSeconds % 3600) / 60);
+          const seconds = totalSeconds % 60;
+          cooldownLabel.textContent = `Lượt đánh giá tiếp theo sau: ${hours} giờ ${minutes} phút ${seconds} giây`;
+        }
+      }
+      if (remaining <= 0 && countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+    };
+    update();
+    if (nextAt > Date.now()) countdownTimer = setInterval(update, 1000);
+  }
+  fetch(`${apiBase}/api/ratings?${new URLSearchParams({ page, visitorId })}`, { mode: 'cors', cache: 'no-store' })
     .then(response => { if (!response.ok) throw new Error('unavailable'); return response.json(); })
-    .then(data => render(data.summary))
+    .then(data => { render(data.summary); setNextReviewCountdown(data.nextReviewAt); })
     .catch(() => {});
 })();

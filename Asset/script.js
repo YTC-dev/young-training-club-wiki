@@ -154,6 +154,7 @@ const footerHTML = `
           <ul class="footer-rating-bars" aria-label="Phân bố đánh giá"></ul>
         </section>
         <button class="footer-rating-trigger" type="button" aria-haspopup="dialog" aria-controls="ytc-rating-dialog">${icon("star")} <span>Đánh giá YTC</span></button>
+        <small class="footer-rating-cooldown" id="ytc-rating-cooldown" role="status" aria-live="polite" hidden></small>
         <dialog class="ytc-rating-dialog" id="ytc-rating-dialog" aria-labelledby="ytc-rating-title">
           <form class="ytc-rating-panel"><button class="ytc-rating-close" type="button" aria-label="Đóng">×</button><h2 id="ytc-rating-title">Bạn đánh giá YTC thế nào?</h2><p>Chọn số sao để gửi đánh giá cho trang này.</p><div class="ytc-rating-choices" role="radiogroup" aria-label="Chọn số sao">
             ${[1,2,3,4,5].map(n => `<button class="ytc-rating-star" type="button" role="radio" aria-checked="false" aria-label="${n} sao" data-rating="${n}">★</button>`).join("")}

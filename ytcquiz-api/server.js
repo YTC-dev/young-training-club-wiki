@@ -227,18 +227,30 @@ async function getRatingSummary(page) {
   const weighted = distribution.reduce((sum, item) => sum + item.rating * item.count, 0);
   return { average: count ? Math.round(weighted / count * 100) / 100 : 0, count, distribution };
 }
+const RATING_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+async function getNextRatingAt(page, visitorId) {
+  if (!visitorId) return null;
+  const latest = await SiteRating.findOne({ page, visitorId }, { createdAt: 1, updatedAt: 1, _id: 0 }).sort({ updatedAt: -1, createdAt: -1 }).lean();
+  if (!latest) return null;
+  const lastActivityAt = Math.max(new Date(latest.createdAt).getTime(), new Date(latest.updatedAt || latest.createdAt).getTime());
+  const nextAt = new Date(lastActivityAt + RATING_COOLDOWN_MS);
+  return nextAt.getTime() > Date.now() ? nextAt : null;
+}
 app.get('/api/ratings', async (req, res, next) => {
   try {
     const page = normalizeRatingPage(req.query.page);
     if (!page) return res.status(400).json({ error: 'page không hợp lệ.' });
+    const visitorId = String(req.query.visitorId || '').trim();
+    if (visitorId && !/^[A-Za-z0-9-]{16,64}$/.test(visitorId)) return res.status(400).json({ error: 'visitorId không hợp lệ.' });
     const requestedLimit = Number.parseInt(req.query.limit, 10);
     const limit = Number.isInteger(requestedLimit) ? Math.min(100, Math.max(1, requestedLimit)) : 100;
-    const [summary, reviews] = await Promise.all([
+    const [summary, reviews, nextReviewAt] = await Promise.all([
       getRatingSummary(page),
       SiteRating.find({ page }, { rating: 1, comment: 1, createdAt: 1, _id: 0 })
-        .sort({ createdAt: -1, _id: -1 }).limit(limit).lean()
+        .sort({ createdAt: -1, _id: -1 }).limit(limit).lean(),
+      getNextRatingAt(page, visitorId)
     ]);
-    return res.json({ page, summary, reviews });
+    return res.json({ page, summary, reviews, nextReviewAt });
   } catch (error) { return next(error); }
 });
 app.post('/api/ratings', async (req, res, next) => {
@@ -252,13 +264,19 @@ app.post('/api/ratings', async (req, res, next) => {
     if (!/^[A-Za-z0-9-]{16,64}$/.test(visitorId)) return res.status(400).json({ error: 'visitorId không hợp lệ.' });
     const comment = String(body.comment || '').trim();
     if (comment.length > 1000) return res.status(400).json({ error: 'comment không được vượt quá 1000 ký tự.' });
+    const nextReviewAt = await getNextRatingAt(page, visitorId);
+    if (nextReviewAt) {
+      const retryAfterSeconds = Math.ceil((nextReviewAt.getTime() - Date.now()) / 1000);
+      return res.status(429).json({ error: 'Bạn có thể gửi đánh giá tiếp theo sau khi hết 24 giờ.', nextReviewAt, retryAfterSeconds });
+    }
     await SiteRating.create({ page, visitorId, rating, comment, createdAt: new Date(), updatedAt: new Date() });
-    const [summary, reviews] = await Promise.all([
+    const [summary, reviews, nextAt] = await Promise.all([
       getRatingSummary(page),
       SiteRating.find({ page }, { rating: 1, comment: 1, createdAt: 1, _id: 0 })
-        .sort({ createdAt: -1, _id: -1 }).limit(100).lean()
+        .sort({ createdAt: -1, _id: -1 }).limit(100).lean(),
+      getNextRatingAt(page, visitorId)
     ]);
-    return res.status(201).json({ ok: true, page, summary, reviews });
+    return res.status(201).json({ ok: true, page, summary, reviews, nextReviewAt: nextAt });
   } catch (error) {
     if (error && error.code === 11000) return res.status(409).json({ error: 'Đánh giá đang được cập nhật. Vui lòng thử lại.' });
     return next(error);
