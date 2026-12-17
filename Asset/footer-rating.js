@@ -110,7 +110,7 @@
           const hours = Math.floor(totalSeconds / 3600);
           const minutes = Math.floor((totalSeconds % 3600) / 60);
           const seconds = totalSeconds % 60;
-          cooldownLabel.textContent = `Lượt đánh giá tiếp theo sau: ${hours} giờ ${minutes} phút ${seconds} giây`;
+          cooldownLabel.textContent = `Bạn đã đánh giá. Có thể đánh giá tiếp sau: ${hours} giờ ${minutes} phút ${seconds} giây`;
         }
       }
       if (remaining <= 0 && countdownTimer) {
