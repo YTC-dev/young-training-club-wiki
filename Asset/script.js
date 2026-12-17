@@ -152,7 +152,6 @@ const footerHTML = `
         <section class="footer-rating-summary" id="ytc-rating-summary" aria-live="polite" hidden>
           <div class="footer-rating-score"><strong data-rating-average>—</strong><span class="footer-rating-stars" aria-hidden="true">★★★★★</span><small data-rating-count>Chưa có đánh giá</small></div>
           <ul class="footer-rating-bars" aria-label="Phân bố đánh giá"></ul>
-          <div class="footer-rating-list-wrap"><h5>Đánh giá gần đây</h5><ul class="footer-rating-list" aria-label="Danh sách đánh giá"></ul></div>
         </section>
         <button class="footer-rating-trigger" type="button" aria-haspopup="dialog" aria-controls="ytc-rating-dialog">${icon("star")} <span>Đánh giá YTC</span></button>
         <dialog class="ytc-rating-dialog" id="ytc-rating-dialog" aria-labelledby="ytc-rating-title">

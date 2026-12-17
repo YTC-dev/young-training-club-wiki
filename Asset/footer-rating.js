@@ -54,14 +54,14 @@
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || `Máy chủ trả về ${response.status}`);
       status.textContent = 'Đã gửi đánh giá. Cảm ơn bạn!';
-      render(data.summary, data.reviews);
+      render(data.summary);
       setTimeout(() => dialog.close(), 900);
     } catch (error) {
       status.textContent = `Chưa gửi được: ${error.message || 'lỗi kết nối'}. Bạn thử lại nhé.`;
       submit.disabled = false;
     }
   });
-  function render(summary, reviews) {
+  function render(summary) {
     if (!summary || !Number.isFinite(Number(summary.count))) return;
     const panel = document.getElementById('ytc-rating-summary');
     if (!panel) return;
@@ -84,27 +84,11 @@
       const percent = document.createElement('span'); percent.textContent = `${pct}%`;
       li.append(label, bar, percent); bars.append(li);
     });
-    const list = panel.querySelector('.footer-rating-list');
-    list.replaceChildren();
-    (Array.isArray(reviews) ? reviews : []).forEach(review => {
-      const item = document.createElement('li'); item.className = 'footer-rating-review';
-      const head = document.createElement('div'); head.className = 'footer-rating-review__head';
-      const stars = document.createElement('strong'); stars.className = 'footer-rating-review__stars';
-      stars.textContent = `${'★'.repeat(Number(review.rating) || 0)}${'☆'.repeat(5 - (Number(review.rating) || 0))}`;
-      stars.setAttribute('aria-label', `${review.rating} trên 5 sao`);
-      const date = document.createElement('time');
-      const parsed = new Date(review.createdAt);
-      date.dateTime = Number.isNaN(parsed.getTime()) ? '' : parsed.toISOString();
-      date.textContent = Number.isNaN(parsed.getTime()) ? '' : new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeStyle: 'short' }).format(parsed);
-      head.append(stars, date); item.append(head);
-      if (review.comment) { const comment = document.createElement('p'); comment.textContent = review.comment; item.append(comment); }
-      list.append(item);
-    });
     panel.classList.remove('is-visible');
     requestAnimationFrame(() => panel.classList.add('is-visible'));
   }
   fetch(`${apiBase}/api/ratings?${new URLSearchParams({ page })}`, { mode: 'cors', cache: 'no-store' })
     .then(response => { if (!response.ok) throw new Error('unavailable'); return response.json(); })
-    .then(data => render(data.summary, data.reviews))
+    .then(data => render(data.summary))
     .catch(() => {});
 })();
