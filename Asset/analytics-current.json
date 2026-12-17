@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "source": "goatcounter",
-  "updatedAt": "2026-12-16T23:10:05+00:00",
+  "updatedAt": "2026-12-17T03:24:27+00:00",
   "period": {
-    "from": "2026-11-16",
-    "to": "2026-12-16"
+    "from": "2026-11-17",
+    "to": "2026-12-17"
   },
   "yesterday": {
     "date": "2026-12-15",
@@ -12,11 +12,11 @@
     "to": "2026-12-16T17:00:00Z"
   },
   "metrics": {
-    "pageviews": 162,
+    "pageviews": 187,
     "visitors": 19,
     "visitorsYesterday": 19,
-    "visitorsPeriod": 162,
-    "sourceTotal": 162,
+    "visitorsPeriod": 187,
+    "sourceTotal": 187,
     "sourceTotalEvents": 3
   },
   "events": {
@@ -496,7 +496,7 @@
         "meta": "Trang chính",
         "url": "index.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/index.html",
-        "views": 19,
+        "views": 22,
         "visitors": 0
       },
       {
@@ -504,7 +504,7 @@
         "meta": "Hệ thống Wiki",
         "url": "wiki-stats.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html",
-        "views": 16,
+        "views": 17,
         "visitors": 0
       },
       {
@@ -512,6 +512,14 @@
         "meta": "Wiki",
         "url": "MCLT.html",
         "trackUrl": "MCLT.html",
+        "views": 14,
+        "visitors": 0
+      },
+      {
+        "name": "Review YTC 2026 - Những khoảnh khắc đáng nhớ",
+        "meta": "Tổng kết năm 2026",
+        "url": "ReviewYTC2026.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/ReviewYTC2026.html",
         "views": 11,
         "visitors": 0
       },
@@ -520,15 +528,7 @@
         "meta": "Giới thiệu",
         "url": "about.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/about.html",
-        "views": 9,
-        "visitors": 0
-      },
-      {
-        "name": "Review YTC 2026 - Những khoảnh khắc đáng nhớ",
-        "meta": "Tổng kết năm 2026",
-        "url": "ReviewYTC2026.html",
-        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/ReviewYTC2026.html",
-        "views": 9,
+        "views": 10,
         "visitors": 0
       },
       {
@@ -548,6 +548,14 @@
         "visitors": 0
       },
       {
+        "name": "Ban Kỹ thuật - Vận hành | CLB Đào tạo Kỹ năng Trẻ",
+        "meta": "Wiki",
+        "url": "KTVH.html",
+        "trackUrl": "KTVH.html",
+        "views": 7,
+        "visitors": 0
+      },
+      {
         "name": "Hoạt động & Sự kiện - CLB Đào tạo Kỹ năng Trẻ",
         "meta": "Tin tức & Hoạt động",
         "url": "news.html",
@@ -556,18 +564,18 @@
         "visitors": 0
       },
       {
-        "name": "Ban Kỹ thuật - Vận hành | CLB Đào tạo Kỹ năng Trẻ",
-        "meta": "Wiki",
-        "url": "KTVH.html",
-        "trackUrl": "KTVH.html",
-        "views": 6,
-        "visitors": 0
-      },
-      {
         "name": "Ban Truyền thông | CLB Đào tạo Kỹ năng Trẻ",
         "meta": "Wiki",
         "url": "TT.html",
         "trackUrl": "TT.html",
+        "views": 6,
+        "visitors": 0
+      },
+      {
+        "name": "Thành viên Chủ nhiệm | CLB Đào tạo Kỹ năng Trẻ",
+        "meta": "Wiki",
+        "url": "ChuNhiem.html",
+        "trackUrl": "ChuNhiem.html",
         "views": 6,
         "visitors": 0
       },
@@ -584,15 +592,7 @@
         "meta": "Wiki",
         "url": "HoiThao.html",
         "trackUrl": "HoiThao.html",
-        "views": 4,
-        "visitors": 0
-      },
-      {
-        "name": "Thành viên Chủ nhiệm | CLB Đào tạo Kỹ năng Trẻ",
-        "meta": "Wiki",
-        "url": "ChuNhiem.html",
-        "trackUrl": "ChuNhiem.html",
-        "views": 4,
+        "views": 5,
         "visitors": 0
       },
       {
@@ -608,7 +608,7 @@
         "meta": "Hệ thống Wiki",
         "url": "wiki.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki.html",
-        "views": 3,
+        "views": 4,
         "visitors": 0
       },
       {
@@ -616,7 +616,7 @@
         "meta": "Wiki",
         "url": "GocVangVinhDanh.html",
         "trackUrl": "GocVangVinhDanh.html",
-        "views": 1,
+        "views": 2,
         "visitors": 0
       }
     ],
