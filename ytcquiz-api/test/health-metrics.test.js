@@ -43,7 +43,7 @@ test('GET /health returns the database and Redis status shape', async () => {
   const result = await invokeGet('/health');
   assert.ok([200, 503].includes(result.statusCode));
   assert.equal(result.body.ok, result.statusCode === 200);
-  assert.ok(['connected', 'disconnected'].includes(result.body.database));
+  assert.ok(['connected', 'disconnected', 'disabled'].includes(result.body.database));
   assert.ok(['connected', 'disconnected'].includes(result.body.pageViewsDatabase));
   assert.ok(['connected', 'disabled-or-disconnected'].includes(result.body.redis));
 });

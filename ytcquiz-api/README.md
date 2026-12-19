@@ -6,39 +6,38 @@ Backend Express + Mongoose để lưu kết quả chơi từ `quiz-game.html` v�
 
 1. Đổi mật khẩu database user Atlas trước, vì URI/mật khẩu trước đó đã bị chia sẻ trong chat. Tạo connection string mới và giữ riêng.
 2. Trong thư mục này, chạy `npm install`.
-3. Sao chép `.env.example` thành `.env`, đặt URI quiz vào `MONGO_URI` và URI Atlas database riêng cho lượt xem vào `PAGE_VIEWS_MONGO_URI`.
+3. Sao chép `.env.example` thành `.env`; đặt URI Atlas cho thống kê vào `PAGE_VIEWS_MONGO_URI`. `MONGO_URI` chỉ cần nếu muốn bật lại API lưu kết quả/EXP của minigame cũ.
 4. Trong Atlas → Network Access, cho phép IP máy chạy backend; không dùng `0.0.0.0/0` lâu dài.
 5. Chạy `npm start`; kiểm tra `http://localhost:3000/health`.
 
 ## Cấu hình MongoDB Atlas và Render
 
-Các file local vẫn phù hợp để phát triển và integration test. Tuy nhiên, Render không dùng `docker-compose.yml` để chạy cả MongoDB và Redis local như trên máy này. Trên Render nên triển khai `Dockerfile` này như một Web Service, dùng MongoDB Atlas và một Redis managed/external qua biến môi trường. Render hỗ trợ build Dockerfile, truyền environment variables runtime và cấu hình HTTP health check.
+Các file local vẫn phù hợp để phát triển và integration test. Tuy nhiên, Render không dùng `docker-compose.yml` để chạy cả MongoDB và Redis local như trên máy này. Trên Render triển khai backend như một Web Service và dùng MongoDB Atlas. Redis là tùy chọn; khi không cấu hình, page views được ghi trực tiếp vào MongoDB.
 
 Trong MongoDB Atlas:
 
 1. Tạo hoặc chọn cluster, sau đó tạo Database User riêng cho backend với quyền tối thiểu cần thiết.
 2. Vào **Database & Network Access → IP Access List**. Cho phép nguồn outbound của môi trường chạy backend. Không chỉ cho phép IP máy cá nhân vì request từ Render không đi ra bằng IP nhà bạn. Nếu tạm dùng `0.0.0.0/0` để thử nghiệm, phải dùng mật khẩu mạnh và thu hẹp lại sau đó.
-3. Lấy connection string từ **Connect → Drivers**. Có thể dùng cùng một cluster nhưng hai database logic riêng bằng cách đặt tên database khác nhau trong URI:
+3. Lấy connection string từ **Connect → Drivers**. `PAGE_VIEWS_MONGO_URI` là bắt buộc cho thống kê. Nếu muốn bật API game cũ, có thể dùng cùng cluster nhưng database logic riêng cho `MONGO_URI`:
 
 ```env
-MONGO_URI=mongodb+srv://<user>:<password>@<cluster-host>/ytcquiz_production?retryWrites=true&w=majority
 PAGE_VIEWS_MONGO_URI=mongodb+srv://<user>:<password>@<cluster-host>/ytcpageviews_production?retryWrites=true&w=majority
+# Chỉ thêm khi cần bật lại API kết quả/EXP của minigame:
+MONGO_URI=mongodb+srv://<user>:<password>@<cluster-host>/ytcquiz_production?retryWrites=true&w=majority
 ```
 
 Atlas sẽ tạo database/collection khi có lần ghi đầu tiên. Nếu mật khẩu có ký tự đặc biệt, cần URL-encode phần mật khẩu trước khi đưa vào URI. Không commit `.env` hoặc URI thật vào repository.
 
-Trong Render, tạo **New → Web Service**, chọn repository và chọn runtime Docker. Nếu `ytcquiz-api` là thư mục con của repository, đặt Root Directory là `ytcquiz-api`; nếu đây là root repository thì giữ mặc định. Dockerfile hiện tại đã dùng `process.env.PORT` và bind `0.0.0.0`, nên tương thích Render. Khai báo các biến sau trong **Environment**:
+Trong Render, tạo **New → Web Service**, chọn repository và branch cần deploy. Có thể dùng runtime Node với Root Directory `ytcquiz-api`, Build Command `npm ci`, Start Command `npm start`; hoặc chọn Docker và dùng Dockerfile trong thư mục đó. Khai báo các biến sau trong **Environment**:
 
 ```env
-MONGO_URI=mongodb+srv://...
 PAGE_VIEWS_MONGO_URI=mongodb+srv://...
-REDIS_URL=rediss://...
-PAGE_VIEWS_FLUSH_INTERVAL_MS=5000
+ANALYTICS_INGEST_TOKEN=<token-ngau-nhien-dung-chung-voi-GitHub-Actions>
 API_RATE_LIMIT=120
 CORS_ORIGINS=https://<domain-frontend-cua-ban>
 ```
 
-Không cần tự đặt `PORT`; Render cung cấp giá trị đó. Trong Render Service Settings, đặt HTTP Health Check Path là `/health`. Endpoint trả `200` khi hai database đã kết nối và Redis cũng kết nối nếu `REDIS_URL` được cấu hình; trả `503` khi readiness chưa đạt.
+Nếu cần bật lại API minigame, thêm `MONGO_URI`. `REDIS_URL` và `PAGE_VIEWS_FLUSH_INTERVAL_MS=5000` chỉ dùng khi có Redis managed/external; đừng đặt `redis://localhost:6379` trên Render. Không cần tự đặt `PORT`; Render cung cấp giá trị đó. Trong Render Service Settings, đặt HTTP Health Check Path là `/health`. Khi không có `MONGO_URI`, phản hồi health báo `database: "disabled"` và chỉ yêu cầu database thống kê hoạt động; khi đã cấu hình URI game thì cả hai database đều phải kết nối. Nếu Redis được cấu hình, Redis cũng phải sẵn sàng.
 
 Để giám sát từ bên ngoài, tạo HTTP/API monitor trong UptimeRobot với URL:
 

@@ -71,10 +71,15 @@ app.use((req, res, next) => {
 });
 
 app.get('/health', (_req, res) => {
-  const database = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected';
+  const gameDatabaseEnabled = Boolean(String(process.env.MONGO_URI || '').trim());
+  const database = gameDatabaseEnabled
+    ? (mongoose.connection.readyState === 1 ? 'connected' : 'disconnected')
+    : 'disabled';
   const pageViewsDatabase = pageViewsConnection.readyState === 1 ? 'connected' : 'disconnected';
   const redis = redisReady ? 'connected' : 'disabled-or-disconnected';
-  const ok = database === 'connected' && pageViewsDatabase === 'connected' && (!redisClient || redis === 'connected');
+  const ok = pageViewsDatabase === 'connected'
+    && (!gameDatabaseEnabled || database === 'connected')
+    && (!redisClient || redis === 'connected');
   return res.status(ok ? 200 : 503).json({ ok, database, pageViewsDatabase, redis });
 });
 app.get('/metrics', async (_req, res, next) => {
@@ -487,10 +492,14 @@ app.use((err, _req, res, _next) => {
 });
 
 async function start() {
-  if (!process.env.MONGO_URI) throw new Error('Thiếu MONGO_URI trong file .env');
   if (!process.env.PAGE_VIEWS_MONGO_URI) throw new Error('Thiếu PAGE_VIEWS_MONGO_URI trong file .env (database page views riêng)');
   try {
-    await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 10000 });
+    const gameMongoUri = String(process.env.MONGO_URI || '').trim();
+    if (gameMongoUri) {
+      await mongoose.connect(gameMongoUri, { serverSelectionTimeoutMS: 10000 });
+    } else {
+      console.warn('MONGO_URI chưa cấu hình; database minigame bị tắt, service chỉ phục vụ thống kê.');
+    }
     await pageViewsConnection.openUri(process.env.PAGE_VIEWS_MONGO_URI, { serverSelectionTimeoutMS: 10000 });
     await PageView.createIndexes();
     await AnalyticsSnapshot.createIndexes();
@@ -514,7 +523,7 @@ async function start() {
       const flushTimer = setInterval(() => flushPageViewCounters().catch(error => console.error('Flush page views thất bại:', error.message)), PAGE_VIEWS_FLUSH_INTERVAL_MS);
       flushTimer.unref();
     }
-    console.log(`Đã kết nối MongoDB Atlas; page views cache: ${redisReady ? 'Redis' : 'MongoDB trực tiếp'}`);
+    console.log(`Đã kết nối MongoDB thống kê; database minigame: ${gameMongoUri ? 'bật' : 'tắt'}; page views cache: ${redisReady ? 'Redis' : 'MongoDB trực tiếp'}`);
     app.listen(PORT, '0.0.0.0', () => console.log(`YTC Quiz API chạy tại http://0.0.0.0:${PORT}`));
   } catch (error) {
     if (error.message && error.message.toLowerCase().includes('bad auth')) {
