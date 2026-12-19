@@ -243,6 +243,10 @@ const footerHTML = `
             <span class="contact-icon">${icon("globe")}</span>
             <span><strong>Website UNETI:</strong> <a href="https://uneti.edu.vn" target="_blank" rel="noopener">uneti.edu.vn</a></span>
           </li>
+          <li>
+            <span class="contact-icon">${icon("globe")}</span>
+            <span><strong>Cổng thông tin số Đoàn TN UNETI:</strong> <a href="https://tuoitre.uneti.edu.vn/" target="_blank" rel="noopener">https://tuoitre.uneti.edu.vn/</a></span>
+          </li>
         </ul>
       </div>
 
