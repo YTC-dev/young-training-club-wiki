@@ -991,10 +991,19 @@ body.modal-open { overflow: hidden; }
 .leaderboard-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:11px; }
 .leaderboard-heading h3 { margin:0; }
 .leaderboard-refresh { border:1px solid rgba(114,220,247,.35); border-radius:8px; padding:6px 9px; color:#bdefff; background:rgba(114,220,247,.08); font-size:9px; font-weight:900; letter-spacing:.5px; cursor:pointer; }
+.leaderboard-refresh:hover { color:#10294f; border-color:#72dcf7; background:#72dcf7; }
+.leaderboard-refresh:focus-visible { outline:3px solid #ffc94f; outline-offset:3px; }
 .leaderboard-list { list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; padding:0; margin:0; counter-reset:leaderboard-rank; }
 .leaderboard-list li { counter-increment:leaderboard-rank; display:grid; grid-template-columns:28px minmax(0,1fr) auto; align-items:center; gap:8px; min-width:0; padding:9px 10px; border:1px solid rgba(255,255,255,.08); border-radius:10px; color:#e4efff; background:rgba(255,255,255,.055); font-size:12px; }
 .leaderboard-list li::before { content:counter(leaderboard-rank,decimal-leading-zero); color:#72dcf7; font-weight:900; }
+.leaderboard-list li:nth-child(1) { border-color:rgba(255,201,79,.48); background:linear-gradient(110deg,rgba(255,201,79,.13),rgba(255,255,255,.055)); }
+.leaderboard-list li:nth-child(1)::before { color:#ffc94f; }
+.leaderboard-list li:nth-child(2)::before { color:#c8d8ec; }
+.leaderboard-list li:nth-child(3)::before { color:#d99a72; }
 .leaderboard-list .leaderboard-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; }
+.leaderboard-entry-meta { display:flex; align-items:center; gap:7px; min-width:0; }
+.leaderboard-entry-meta .history-mode { flex:0 0 auto; margin:0; }
+.leaderboard-entry-meta small { overflow:hidden; color:#a9bdd7; font-size:10px; text-overflow:ellipsis; white-space:nowrap; }
 .leaderboard-list .record-score { color:#ffc94f; font-weight:900; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .leaderboard-list .record-empty { display:block; grid-column:1 / -1; }
 .leaderboard-status { min-height:15px; margin:9px 0 0; color:#9db5d6; font-size:10px; }
@@ -1725,17 +1734,16 @@ html {
       <div class="record-column"><h3>HIGHSCORE</h3><ol id="highscoreList" class="highscore-list"><li class="record-empty">Chưa có kỷ lục</li></ol></div>
       <div class="record-column"><h3>LỊCH SỬ CHƠI</h3><div id="historyList" class="history-list"><div class="record-empty">Chưa có lượt chơi</div></div></div>
       <div class="record-column leaderboard-column regular-leaderboard-column">
-        <div class="leaderboard-heading"><h3>LEADERBOARD REGULAR</h3><button class="leaderboard-refresh" type="button" onclick="loadLeaderboard()" aria-label="Làm mới leaderboard Regular">LÀM MỚI</button></div>
-        <ol id="leaderboardList" class="leaderboard-list"><li class="record-empty">Đang tải leaderboard Regular…</li></ol>
+        <div class="leaderboard-heading"><h3>TOP ĐIỂM CÁ NHÂN · REGULAR</h3><button class="leaderboard-refresh" type="button" onclick="loadLeaderboard()" aria-label="Cập nhật top điểm Regular">CẬP NHẬT</button></div>
+        <ol id="leaderboardList" class="leaderboard-list"><li class="record-empty">Chưa có điểm trong chế độ này</li></ol>
         <p id="leaderboardStatus" class="leaderboard-status" aria-live="polite"></p>
       </div>
       <div class="record-column leaderboard-column expert-leaderboard-column">
-        <div class="leaderboard-heading"><h3>LEADERBOARD EXPERT</h3><button class="leaderboard-refresh" type="button" onclick="loadExpertLeaderboard()" aria-label="Làm mới leaderboard Expert">LÀM MỚI</button></div>
-        <ol id="expertLeaderboardList" class="leaderboard-list"><li class="record-empty">Đang tải leaderboard Expert…</li></ol>
+        <div class="leaderboard-heading"><h3>TOP ĐIỂM CÁ NHÂN · EXPERT</h3><button class="leaderboard-refresh" type="button" onclick="loadExpertLeaderboard()" aria-label="Cập nhật top điểm Expert">CẬP NHẬT</button></div>
+        <ol id="expertLeaderboardList" class="leaderboard-list"><li class="record-empty">Chưa có điểm trong chế độ này</li></ol>
         <p id="expertLeaderboardStatus" class="leaderboard-status" aria-live="polite"></p>
       </div>
     </div>
-    <div class="record-column exp-leaderboard-column"><div class="leaderboard-heading"><h3>LEADERBOARD EXP</h3><button class="leaderboard-refresh" type="button" onclick="YTC_EXP?.loadLeaderboard()">LÀM MỚI</button></div><ol id="expLeaderboardList" class="exp-leaderboard-list"><li class="record-empty">Đang tải leaderboard EXP…</li></ol><p id="expLeaderboardStatus" class="leaderboard-status" aria-live="polite"></p></div>
     <p class="records-message" id="recordsMessage" aria-live="polite"></p>
   </section>
 
@@ -1930,9 +1938,6 @@ html {
    Lưu trong localStorage của thiết bị. Thiết bị chưa có dữ liệu = bắt đầu từ đầu.
    ============================================================ */
 const DB_KEY = 'ytcQuizRaceDB_v2';
-// Khi API đã deploy, đặt window.YTC_QUIZ_API_BASE_URL trước script game.
-const QUIZ_API_BASE_URL = String(window.YTC_QUIZ_API_BASE_URL || 'https://young-training-club-wiki.onrender.com').replace(/\/$/, '');
-window.QUIZ_API_BASE_URL = QUIZ_API_BASE_URL;
 const LEGACY = { profile:'ytcQuizRacePlayerProfile', profiles:'ytcQuizRacePlayerProfiles', history:'ytcQuizRaceHistory', highscores:'ytcQuizRaceHighscores', idb:'ytcQuizRaceDatabase' };
 const MAX_RESULTS = 100;
 let profileStartPending = false;
@@ -1998,10 +2003,20 @@ function loadPlayerDb() {
   return d;
 }
 function savePlayerDb() {
+  if (playerDbSaveTimer) { clearTimeout(playerDbSaveTimer); playerDbSaveTimer = null; }
   const write = () => localStorage.setItem(DB_KEY, JSON.stringify(playerDb));
   try { write(); return true; } catch {}
   try { Object.values(playerDb.players).forEach(p => trimResults(p, 30)); write(); return true; } catch { return false; }
 }
+let playerDbSaveTimer = null;
+function schedulePlayerDbSave() {
+  if (playerDbSaveTimer) return;
+  playerDbSaveTimer = setTimeout(() => {
+    playerDbSaveTimer = null;
+    savePlayerDb();
+  }, 250);
+}
+window.addEventListener('pagehide', () => { if (playerDbSaveTimer) savePlayerDb(); });
 function rankResults(list) { return list.slice().sort((a, b) => (b.score || 0) - (a.score || 0) || (b.step || 0) - (a.step || 0) || (b.correct || 0) - (a.correct || 0)); }
 function trimResults(p, max) {
   if (p.results.length <= max) return;
@@ -2151,7 +2166,6 @@ function openExp() {
   refreshPlayerUI();
   window.YTC_EXP?.reconcileStats?.();
   window.YTC_EXP?.render();
-  window.YTC_EXP?.loadLeaderboard();
   document.getElementById('expModal').classList.add('show');
   document.body.classList.add('modal-open');
 }
@@ -2183,14 +2197,8 @@ function copyPlayerId() {
   try { navigator.clipboard.writeText(p.id).then(done, fail); } catch { fail(); }
 }
 function logoutPlayer() {
-  if (document.getElementById('gameScreen').classList.contains('active')) {
-    const m = document.getElementById('profileMessage'); if (m) m.textContent = 'Hãy kết thúc ván chơi và về màn hình chính trước khi đăng xuất.';
-    return;
-  }
-  playerDb.currentId = null;
-  savePlayerDb();
-  closeProfile();
-  openPlayerGate();
+  const m = document.getElementById('profileMessage');
+  if (m) m.textContent = 'Chế độ khách không có tài khoản để đăng xuất. Dữ liệu chỉ lưu trên thiết bị này.';
 }
 function ensurePlayerName() {
   if (currentPlayer()) return true;
@@ -2214,13 +2222,7 @@ function openPlayerGate(msg) {
 function closePlayerGate() { document.getElementById('playerGate').classList.add('is-hidden'); document.body.classList.remove('name-gate-open'); }
 function finishLogin(p, status) {
   setCurrentPlayer(p);
-  const expSync = window.YTC_EXP?.syncFromCloud(p);
-  if (expSync && typeof expSync.then === 'function') {
-    expSync.then(() => { window.YTC_EXP?.event('login'); window.YTC_EXP?.loadLeaderboard(); }).catch(() => { window.YTC_EXP?.event('login'); window.YTC_EXP?.loadLeaderboard(); });
-  } else {
-    window.YTC_EXP?.event('login');
-    window.YTC_EXP?.loadLeaderboard();
-  }
+  window.YTC_EXP?.event('login');
   closePlayerGate();
   document.getElementById('startScreen').classList.add('active');
   const text = status === 'restored' ? 'Đã vào lại — khôi phục ID, tên và kỷ lục của ' + (p.name || p.id) + '.'
@@ -2231,55 +2233,12 @@ function finishLogin(p, status) {
 }
 function continueAsLastPlayer() { const p = currentPlayer(); if (p) finishLogin(p, 'restored'); }
 
-async function syncPlayerFromCloud() {
-  const p = currentPlayer(), m = document.getElementById('profileMessage');
-  if (!p) return;
-  if (!QUIZ_API_BASE_URL) { if (m) m.textContent = 'Chưa cấu hình API online.'; return; }
-  if (m) m.textContent = 'Đang đồng bộ dữ liệu từ máy chủ...';
-  try {
-    const resp = await fetch(`${QUIZ_API_BASE_URL}/api/results/player/${encodeURIComponent(p.id)}`);
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    const data = await resp.json();
-    if (Array.isArray(data.results)) {
-      data.results.forEach(rec => mergeResult(p, rec));
-      trimResults(p, MAX_RESULTS);
-      p.updatedAt = nowIso();
-      savePlayerDb();
-      refreshPlayerUI();
-    }
-    if (window.YTC_EXP) {
-      await window.YTC_EXP.syncFromCloud(p);
-      await window.YTC_EXP.loadLeaderboard();
-    }
-    if (m) m.textContent = `Đồng bộ thành công! Hiện có ${p.results.length} kết quả và đã cập nhật EXP.`;
-  } catch (err) {
-    if (m) m.textContent = 'Không thể đồng bộ từ máy chủ (vui lòng kiểm tra mạng).';
-  }
+function syncPlayerFromCloud() {
+  const m = document.getElementById('profileMessage');
+  if (m) m.textContent = 'Đã chuyển sang chế độ offline; tiến trình được lưu trên thiết bị này.';
 }
 
-function syncPlayerBackground(p) {
-  if (!p || !p.id || !QUIZ_API_BASE_URL) return;
-  fetch(`${QUIZ_API_BASE_URL}/api/results/player/${encodeURIComponent(p.id)}`)
-    .then(r => r.ok ? r.json() : null)
-    .then(data => {
-      if (data && Array.isArray(data.results) && data.results.length > 0) {
-        let changed = false;
-        data.results.forEach(rec => {
-          const key = r => r.recordId || (p.id + '|' + r.playedAt);
-          if (!p.results.some(r => key(r) === key(rec))) {
-            p.results.push({ ...rec, playerId: p.id });
-            changed = true;
-          }
-        });
-        if (changed) {
-          trimResults(p, MAX_RESULTS);
-          savePlayerDb();
-          refreshPlayerUI();
-        }
-      }
-    })
-    .catch(() => {});
-}
+function syncPlayerBackground() { /* Local-only mode: intentionally no network sync. */ }
 
 async function submitPlayerGate(e) {
   e?.preventDefault();
@@ -2295,27 +2254,6 @@ async function submitPlayerGate(e) {
     return;
   }
 
-  // Nếu người dùng nhập ID và máy này chưa có dữ liệu -> Tra cứu hồ sơ từ máy chủ online
-  if (normId && !playerDb.players[normId] && QUIZ_API_BASE_URL) {
-    if (m) m.textContent = 'Đang tìm kiếm hồ sơ trên máy chủ...';
-    try {
-      const resp = await fetch(`${QUIZ_API_BASE_URL}/api/results/player/${encodeURIComponent(normId)}`);
-      if (resp.ok) {
-        const data = await resp.json();
-        if (Array.isArray(data.results) && data.results.length > 0) {
-          const playerName = normName || data.results[0].playerName || 'Người chơi';
-          const p = ensureMigratedPlayer(normId, playerName);
-          data.results.forEach(rec => mergeResult(p, rec));
-          savePlayerDb();
-          finishLogin(p, 'restored');
-          return;
-        }
-      }
-    } catch (err) {
-      console.warn('Lỗi kiểm tra ID online:', err);
-    }
-  }
-
   // Nếu người dùng chủ động đặt cả ID và tên mới
   if (normId && !playerDb.players[normId] && normName.length >= 2) {
     const p = ensureMigratedPlayer(normId, normName);
@@ -2327,32 +2265,36 @@ async function submitPlayerGate(e) {
   const r = loginPlayer(rawId, rawName);
   const errors = {
     'need-name': 'Vui lòng nhập tên người chơi (ít nhất 2 ký tự).',
-    'unknown-id': 'Không tìm thấy dữ liệu cho ID đó trên thiết bị hoặc máy chủ. Vui lòng kiểm tra lại ID, hoặc nhập tên để bắt đầu.',
+    'unknown-id': 'Không tìm thấy dữ liệu cho ID đó trên thiết bị. Vui lòng kiểm tra lại ID, hoặc nhập tên để bắt đầu.',
     'mismatch': 'ID này có trên thiết bị nhưng tên không khớp. Hãy nhập đúng tên hoặc để trống ô tên.',
     'ambiguous': 'Có nhiều người chơi trùng tên trên thiết bị này. Hãy nhập thêm ID để vào đúng hồ sơ.'
   };
   if (errors[r.status]) { if (m) m.textContent = errors[r.status]; (r.status === 'ambiguous' || r.status === 'mismatch' ? idI : nameI)?.focus(); return; }
   finishLogin(r.player, r.status);
 }
-window.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('startScreen').classList.remove('active');
+window.addEventListener('DOMContentLoaded', async () => {
+  await playerDbReady;
   document.getElementById('gameScreen').classList.remove('active');
-  refreshPlayerUI();
-  if (currentPlayer()) { autoEnterLastPlayer(); }
-  else {
-    openPlayerGate();
-    playerDbReady.then(() => { if (currentPlayer()) autoEnterLastPlayer(); else refreshPlayerUI(); });
+
+  // Reuse the device's active local profile to preserve its history and EXP.
+  // On a new device, create a local-only guest profile without asking for a name or ID.
+  let player = currentPlayer();
+  if (!player) {
+    player = createPlayer('Khách');
+    setCurrentPlayer(player);
   }
-});
-function autoEnterLastPlayer() {
-  const p = currentPlayer(); if (!p) return;
+
   closePlayerGate();
   document.getElementById('startScreen').classList.add('active');
   const status = document.getElementById('recordsMessage');
-  if (status) status.textContent = 'Chào mừng ' + (p.name || 'bạn') + ' quay lại — ID: ' + p.id;
+  if (status) status.textContent = 'Bạn đang chơi ở chế độ khách. Tiến trình được lưu trên thiết bị này.';
   refreshPlayerUI();
-  syncPlayerBackground(p);
-}
+  renderRecords();
+  window.YTC_EXP?.ensureExp(player);
+  window.YTC_EXP?.reconcileStats(player);
+  window.YTC_EXP?.event('login');
+  window.YTC_EXP?.render();
+});
 
 /* ============================================================
    QUESTION POOL — Easy to edit/add more questions
@@ -3896,53 +3838,26 @@ function goNext() {
    LOCAL RECORDS — highscore & play history
    ============================================================ */
 function formatRecordDate(iso) { try { return new Intl.DateTimeFormat('vi-VN', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }).format(new Date(iso)); } catch { return iso; } }
-async function loadLeaderboard() {
-  const list = document.getElementById('leaderboardList');
-  const status = document.getElementById('leaderboardStatus');
+function renderLocalLeaderboard(listId, statusId, modes, title) {
+  const list = document.getElementById(listId);
+  const status = document.getElementById(statusId);
   if (!list) return;
-  list.innerHTML = '<li class="record-empty">Đang tải leaderboard Regular…</li>';
-  if (status) status.textContent = '';
-  try {
-    let response = await fetch(`${QUIZ_API_BASE_URL}/api/results?view=regular-leaderboard&limit=20`, { cache:'no-store' });
-    let data;
-    if (response.ok) {
-      data = await response.json();
-    }
-    // Fallback nếu máy chủ API chưa triển khai view=regular-leaderboard
-    if (!data || !Array.isArray(data.leaderboard)) {
-      const fallbackResp = await fetch(`${QUIZ_API_BASE_URL}/api/results?view=leaderboard&mode=regular&limit=20`, { cache:'no-store' });
-      if (fallbackResp.ok) {
-        data = await fallbackResp.json();
-      }
-    }
-    const entries = (data && Array.isArray(data.leaderboard)) ? data.leaderboard : [];
-    list.innerHTML = entries.length ? entries.map(item => `<li><span class="leaderboard-name" title="${escapeHtml(item.playerName || 'Người chơi')}">${escapeHtml(item.playerName || 'Người chơi')}</span><span class="record-score">${Number(item.maxScore || 0).toLocaleString('vi-VN')} điểm</span></li>`).join('') : '<li class="record-empty">Chưa có kết quả Regular online</li>';
-    if (status) status.textContent = entries.length ? `Top ${entries.length} người chơi Regular (Classic & VS) · ${entries.reduce((sum, item) => sum + Number(item.totalGamesPlayed || 0), 0).toLocaleString('vi-VN')} ván` : 'Leaderboard Regular sẽ hiện khi có kết quả được đồng bộ.';
-  } catch (error) {
-    console.warn('Không tải được leaderboard Regular:', error);
-    list.innerHTML = '<li class="record-empty">Chưa tải được leaderboard Regular.</li>';
-    if (status) status.textContent = 'Kiểm tra kết nối máy chủ rồi bấm Làm mới.';
-  }
+  const player = currentPlayer();
+  const results = Array.isArray(player?.results) ? player.results : [];
+  const entries = rankResults(results.filter(item => modes.includes(item.mode))).slice(0, 20);
+  list.innerHTML = entries.length
+    ? entries.map(item => { const tag = modeTagFor(item.mode); return `<li><span class="leaderboard-entry-meta" title="Top điểm cá nhân của ${escapeHtml(player?.name || 'Khách')} trên thiết bị này"><b class="history-mode ${tag.cls}">${tag.label}</b><small>${item.correct || 0}/${item.total || 0} câu đúng</small></span><span class="record-score">${Number(item.score || 0).toLocaleString('vi-VN')} điểm</span></li>`; }).join('')
+    : '<li class="record-empty">Chưa có điểm trong chế độ này</li>';
+  if (status) status.textContent = entries.length
+    ? `Top ${entries.length} lượt điểm ${title} trên thiết bị này`
+    : 'Chơi một ván để lưu điểm tại đây.';
+}
+function loadLeaderboard() {
+  renderLocalLeaderboard('leaderboardList', 'leaderboardStatus', ['classic', 'vs'], 'Regular');
 }
 const loadRegularLeaderboard = loadLeaderboard;
-async function loadExpertLeaderboard() {
-  const list = document.getElementById('expertLeaderboardList');
-  const status = document.getElementById('expertLeaderboardStatus');
-  if (!list) return;
-  list.innerHTML = '<li class="record-empty">Đang tải leaderboard Expert…</li>';
-  if (status) status.textContent = '';
-  try {
-    const response = await fetch(`${QUIZ_API_BASE_URL}/api/results?view=expert-leaderboard&limit=20`, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    const entries = Array.isArray(data.leaderboard) ? data.leaderboard : [];
-    list.innerHTML = entries.length ? entries.map(item => `<li><span class="leaderboard-name" title="${escapeHtml(item.playerName || 'Người chơi')}">${escapeHtml(item.playerName || 'Người chơi')}</span><span class="record-score">${Number(item.maxScore || 0).toLocaleString('vi-VN')} điểm</span></li>`).join('') : '<li class="record-empty">Chưa có kết quả Expert online</li>';
-    if (status) status.textContent = entries.length ? `Top ${entries.length} người chơi Expert · ${entries.reduce((sum, item) => sum + Number(item.totalGamesPlayed || 0), 0).toLocaleString('vi-VN')} ván` : 'Leaderboard Expert sẽ hiện khi có kết quả được đồng bộ.';
-  } catch (error) {
-    console.warn('Không tải được leaderboard Expert:', error);
-    list.innerHTML = '<li class="record-empty">Chưa tải được leaderboard Expert.</li>';
-    if (status) status.textContent = 'Kiểm tra kết nối máy chủ rồi bấm Làm mới.';
-  }
+function loadExpertLeaderboard() {
+  renderLocalLeaderboard('expertLeaderboardList', 'expertLeaderboardStatus', ['expert'], 'Expert');
 }
 function renderRecords() {
   const p = currentPlayer(), list = p ? p.results : [], name = p && p.name ? p.name : 'Người chơi';
@@ -3960,6 +3875,8 @@ function renderRecords() {
     const totalSteps = modeStepsFor(item.mode);
     return `<div class="history-item"><span><strong>${escapeHtml(name)} · ${Number(item.score).toLocaleString('vi-VN')} điểm</strong><br><b class="history-mode ${modeTag.cls}">${modeTag.label}</b> · ${item.step}/${totalSteps} ô · ${item.correct}/${item.total} đúng</span><span>${formatRecordDate(item.playedAt)}</span></div>`;
   }).join('') : '<div class="record-empty">Chưa có lượt chơi</div>';
+  loadLeaderboard();
+  loadExpertLeaderboard();
 }
 // Helper: trả về class/label cho badge chế độ
 function modeTagFor(mode) {
@@ -3986,9 +3903,8 @@ function saveRunRecord() {
   const reached = Boolean(state.reachedFinish || (state.mode === 'vs' && (state.vs?.playerFinished || state.step >= BOARD_SIZE)) || (state.mode === 'classic' && state.step >= BOARD_SIZE) || (state.mode === 'expert' && state.step >= EXPERT_BOARD_SIZE));
   state.reachedFinish = reached;
   const record = { recordId: profile.id + '-' + Date.now() + '-' + Math.random().toString(36).slice(2,7), playerId: profile.id, playerName: profile.name || 'Người chơi', score: state.score, step: state.step, correct: state.correctCount, total: state.questions.length, mode: state.mode, botScore: state.mode === 'vs' ? state.vs.botScore : null, botCorrect: state.mode === 'vs' ? state.vs.botCorrect : null, stealCorrect: state.mode === 'vs' ? state.vs.stealCorrect : null, stealOpportunities: state.mode === 'vs' ? state.vs.stealOpportunities : null, botStealCorrect: state.mode === 'vs' ? state.vs.botStealCorrect : null, botStealOpportunities: state.mode === 'vs' ? state.vs.botStealOpportunities : null, reachedFinish: reached, companions: state.companions.slice(), botCompanion: state.mode === 'vs' ? state.vs.botCompanion : null, botCompanions: state.mode === 'vs' ? state.vs.botCompanions.slice() : [], penaltyCount: state.mode === 'expert' ? (state.penaltyAppliedCount || 0) : null, totalPenalty: state.mode === 'expert' ? (state.totalPenalty || 0) : null, boardSize: currentBoardSize(), playedAt: new Date().toISOString() };
-  let expPromise = null;
   if (window.YTC_EXP) {
-    expPromise = window.YTC_EXP.finishRun({ ...record, playerWon: state.mode === 'vs' && state.score > state.vs.botScore });
+    window.YTC_EXP.finishRun({ ...record, playerWon: state.mode === 'vs' && state.score > state.vs.botScore });
   }
   profile.results.push(record);
   trimResults(profile, MAX_RESULTS);
@@ -4001,23 +3917,6 @@ function saveRunRecord() {
   if (state.mode === 'expert' && result) {
     const pen = state.totalPenalty || 0;
     if (pen > 0) result.textContent += ' (Expert: đã bị trừ ' + pen.toLocaleString('vi-VN') + ' điểm do ' + (state.penaltyAppliedCount || 0) + ' lần sai ở vùng nguy hiểm.)';
-  }
-  if (saved && QUIZ_API_BASE_URL) {
-    if (result) result.textContent += ' Đang đồng bộ lên máy chủ…';
-    const resultPromise = fetch(`${QUIZ_API_BASE_URL}/api/results`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(record), keepalive: true
-    });
-    Promise.allSettled([resultPromise, expPromise]).then(([resResult]) => {
-      const ok = resResult && resResult.status === 'fulfilled' && resResult.value && resResult.value.ok;
-      if (ok && result) result.textContent += ' Đã lưu online.';
-      loadLeaderboard();
-      loadExpertLeaderboard();
-      window.YTC_EXP?.loadLeaderboard();
-    }).catch(error => {
-      console.warn('Không đồng bộ được kết quả lên API:', error);
-      if (result) result.textContent += ' Chưa đồng bộ online; bản local vẫn được giữ.';
-    });
   }
 }
 function clearRecords() {
@@ -4169,7 +4068,6 @@ renderRecords();
 renderCompanionIntro();
 loadLeaderboard();
 loadExpertLeaderboard();
-window.YTC_EXP?.loadLeaderboard();
 </script>
 <script>
 /* ===== Visual overhaul helpers (chỉ trang trí, không thay đổi logic game) ===== */
