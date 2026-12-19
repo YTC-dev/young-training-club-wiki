@@ -11,7 +11,7 @@ Examples:
   PowerShell:
     $env:GOATCOUNTER_SITE = 'ytc-dev.goatcounter.com'
     $env:GOATCOUNTER_API_TOKEN = '...'
-    $env:ANALYTICS_API_URL = 'https://young-training-club-wiki-1.onrender.com'
+    $env:ANALYTICS_API_URL = 'https://young-training-club-wiki.onrender.com'
     $env:ANALYTICS_INGEST_TOKEN = '...'
     python .\refresh_analytics_snapshot.py
 
