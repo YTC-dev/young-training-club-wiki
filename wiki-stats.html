@@ -1694,8 +1694,6 @@
         emptyTitle: 'Chưa có dữ liệu click event',
         emptyMessage: 'Hệ thống chưa ghi nhận lượt liên kết trong trang Hoạt động.'
       });
-      renderRankingTable('tbody-articles', WIKI_STATS_DATA.rankings.articles, { name: 'Bài viết', meta: 'Nhóm nội dung' });
-
       const ANALYTICS_FILES = [
         'Asset/analytics-legacy.json',
         'Asset/analytics-current.json'
@@ -1716,8 +1714,11 @@
       const isWikiArticle = item => {
         const path = normalisePath(item?.url || item?.trackUrl).toLowerCase();
         return Boolean(path) && !path.startsWith('member/') && !path.startsWith('contest/')
-          && !path.startsWith('event/') && path !== 'member.html';
+          && !path.startsWith('event/') && path !== 'member.html'
+          && path !== 'index.html' && path !== 'wiki-stats.html';
       };
+
+      renderRankingTable('tbody-articles', WIKI_STATS_DATA.rankings.articles.filter(isWikiArticle), { name: 'Bài viết', meta: 'Nhóm nội dung' });
 
       function mergeAnalyticsRankings(legacy, current, group) {
         const merged = new Map();
