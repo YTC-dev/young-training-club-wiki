@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "source": "goatcounter",
-  "updatedAt": "2026-12-20T07:33:46+00:00",
+  "updatedAt": "2026-12-20T18:42:28+00:00",
   "period": {
     "from": "2026-11-20",
     "to": "2026-12-20"
   },
   "yesterday": {
-    "date": "2026-12-18",
-    "from": "2026-12-18T17:00:00Z",
-    "to": "2026-12-19T17:00:00Z"
+    "date": "2026-12-19",
+    "from": "2026-12-19T17:00:00Z",
+    "to": "2026-12-20T17:00:00Z"
   },
   "metrics": {
-    "pageviews": 250,
-    "visitors": 13,
-    "visitorsYesterday": 13,
-    "visitorsPeriod": 250,
-    "sourceTotal": 250,
+    "pageviews": 251,
+    "visitors": 9,
+    "visitorsYesterday": 9,
+    "visitorsPeriod": 251,
+    "sourceTotal": 251,
     "sourceTotalEvents": 4
   },
   "events": {
