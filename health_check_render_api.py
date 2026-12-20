@@ -16,7 +16,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-DEFAULT_BASE_URL = "https://young-training-club-wiki-1.onrender.com"
+DEFAULT_BASE_URL = "https://young-training-club-wiki.onrender.com"
 DEFAULT_TIMEOUT = 15
 
 
