@@ -25,7 +25,7 @@ const BASE = window.location.protocol === "file:"
 // deployments that use a different backend without editing this file.
 const API_CONFIG = Object.freeze({
   localPageViewsBaseUrl: "http://localhost:3000",
-  productionPageViewsBaseUrl: "https://young-training-club-wiki.onrender.com"
+  productionPageViewsBaseUrl: "https://young-training-club-wiki-pmuy.onrender.com"
 });
 
 function getPageViewsApiBaseUrl() {

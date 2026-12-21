@@ -2,7 +2,7 @@
   const dialog = document.getElementById('ytc-rating-dialog');
   const trigger = document.querySelector('.footer-rating-trigger');
   if (!dialog || !trigger) return;
-  const apiBase = String(window.YTC_PAGE_VIEWS_API_BASE_URL || window.YTC_QUIZ_API_BASE_URL || (location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'http://localhost:3000' : 'https://young-training-club-wiki.onrender.com')).replace(/\/+$/, '');
+  const apiBase = String(window.YTC_PAGE_VIEWS_API_BASE_URL || window.YTC_QUIZ_API_BASE_URL || (location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'http://localhost:3000' : 'https://young-training-club-wiki-pmuy.onrender.com')).replace(/\/+$/, '');
   const choices = [...dialog.querySelectorAll('[data-rating]')];
   const submit = dialog.querySelector('.ytc-rating-submit');
   const status = dialog.querySelector('.ytc-rating-status');

@@ -4246,7 +4246,7 @@
     const operatingEl = document.getElementById('homeKpiOperatingDays');
     if (operatingEl) operatingEl.textContent = `${formatNum(operatingDays)}`;
 
-    const apiBase = 'https://young-training-club-wiki.onrender.com';
+    const apiBase = 'https://young-training-club-wiki-pmuy.onrender.com';
     try {
       const [summaryResponse, topResponse] = await Promise.all([
         fetch(`${apiBase}/api/page-views?all=1`, { cache: 'no-store' }),
