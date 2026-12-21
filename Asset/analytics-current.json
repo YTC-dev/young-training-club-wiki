@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "source": "goatcounter",
-  "updatedAt": "2026-12-20T18:42:28+00:00",
+  "updatedAt": "2026-12-21T01:27:49+00:00",
   "period": {
-    "from": "2026-11-20",
-    "to": "2026-12-20"
+    "from": "2026-11-21",
+    "to": "2026-12-21"
   },
   "yesterday": {
     "date": "2026-12-19",
@@ -12,11 +12,11 @@
     "to": "2026-12-20T17:00:00Z"
   },
   "metrics": {
-    "pageviews": 251,
+    "pageviews": 255,
     "visitors": 9,
     "visitorsYesterday": 9,
-    "visitorsPeriod": 251,
-    "sourceTotal": 251,
+    "visitorsPeriod": 255,
+    "sourceTotal": 255,
     "sourceTotalEvents": 4
   },
   "events": {
@@ -497,7 +497,7 @@
         "meta": "Trang chính",
         "url": "index.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/index.html",
-        "views": 29,
+        "views": 30,
         "visitors": 0
       },
       {
@@ -505,7 +505,7 @@
         "meta": "Hệ thống Wiki",
         "url": "wiki-stats.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html",
-        "views": 21,
+        "views": 22,
         "visitors": 0
       },
       {
@@ -521,7 +521,7 @@
         "meta": "Giới thiệu",
         "url": "about.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/about.html",
-        "views": 14,
+        "views": 15,
         "visitors": 0
       },
       {
