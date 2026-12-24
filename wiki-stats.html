@@ -1410,7 +1410,7 @@
     <div class="container fade-in">
       <div class="section-header">
         <h2 class="section-title">3. Content Ranking</h2>
-        <p class="section-desc">Bảng xếp hạng hồ sơ, cuộc thi, liên kết sự kiện được click và các trang Wiki được xem nhiều nhất</p>
+        <p class="section-desc">Bảng xếp hạng hồ sơ, cuộc thi và các trang Wiki được xem nhiều nhất</p>
       </div>
 
       <div class="stats-card ranking-shell">
@@ -1420,9 +1420,6 @@
           </button>
           <button type="button" role="tab" class="ranking-tab" id="tab-contests" aria-selected="false" tabindex="-1">
             Top 3 Cuộc thi <span class="ranking-tab-badge">3</span>
-          </button>
-          <button type="button" role="tab" class="ranking-tab" id="tab-events" aria-selected="false" tabindex="-1">
-            Top 5 Sự kiện <span class="ranking-tab-badge">5</span>
           </button>
           <button type="button" role="tab" class="ranking-tab" id="tab-articles" aria-selected="false" tabindex="-1">
             Top 5 Bài viết <span class="ranking-tab-badge">5</span>
@@ -1466,26 +1463,6 @@
                   </tr>
                 </thead>
                 <tbody id="tbody-contests"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 3: Top 5 Sự kiện -->
-        <div role="tabpanel" class="ranking-panel" id="panel-events" aria-labelledby="tab-events" hidden="until-found">
-          <div class="ranking-panel-box">
-            <div tabindex="0" role="region" aria-labelledby="caption-events" class="table-wrapper">
-              <table class="ranking-table">
-              <caption id="caption-events" data-caption-note="Gộp tổng lượt click các liên kết trong từng sự kiện">Top 5 Sự kiện được click nhiều nhất</caption>
-                <thead>
-                  <tr>
-                    <th>Hạng</th>
-                    <th>Sự kiện</th>
-                    <th>Lượt click</th>
-                    <th>Liên kết</th>
-                  </tr>
-                </thead>
-                <tbody id="tbody-events"></tbody>
               </table>
             </div>
           </div>
@@ -1916,7 +1893,7 @@
         }
       }
 
-      loadStaticAnalytics().then(loadMongoAnalytics).then(loadLivePageViews);
+      loadStaticAnalytics().then(loadLivePageViews);
 
       // Accessible Tabs + Arrow Navigation + hidden="until-found" sync
       const tablist = document.querySelector('.ranking-tablist');

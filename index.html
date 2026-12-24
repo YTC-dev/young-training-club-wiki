@@ -3340,6 +3340,19 @@
       box-shadow: 0 11px 24px rgba(9, 131, 254, .32);
     }
 
+    .welcome-feature-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .welcome-feature-links .workshop-register-btn,
+    .welcome-feature-links .review-y2026-intro-link {
+      flex: 1 1 190px;
+      justify-content: center;
+      margin-top: 0;
+    }
+
     @media (max-width: 650px) {
       #welcomeScreen { padding: 16px; }
       .workshop-popup {
@@ -3367,20 +3380,16 @@
 <div id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="workshopTitle">
   <div class="workshop-popup">
     <div class="workshop-popup-poster">
-      <img src="Workshop/UnlockPotential.jpg" alt="Poster workshop Unlock Potential - Khai mở tiềm năng">
+      <img src="Event/Image/WorkshopUnlockPotential_Day1.jpg" alt="Hình ảnh Workshop UNLOCK POTENTIAL – Ngày 1">
     </div>
     <section class="workshop-popup-content">
-      <p class="workshop-popup-eyebrow">Young Training Club trân trọng giới thiệu</p>
-      <h1 id="workshopTitle">WORKSHOP: UNLOCK POTENTIAL <span>KHAI MỞ TIỀM NĂNG</span></h1>
-      <p class="workshop-popup-description">Đăng kí ngay để cùng đồng hành trên hành trình phát triển bản thân!</p>
-      <p class="workshop-deadline">Thời hạn đăng ký: 08h00, ngày 18/12/2026</p>
-      <div class="workshop-countdown" id="workshopCountdown" role="timer" aria-label="Thời gian còn lại để đăng ký">
-        <div class="workshop-countdown-unit"><strong data-countdown-days>--</strong><span>Ngày</span></div>
-        <div class="workshop-countdown-unit"><strong data-countdown-hours>--</strong><span>Giờ</span></div>
-        <div class="workshop-countdown-unit"><strong data-countdown-minutes>--</strong><span>Phút</span></div>
-        <div class="workshop-countdown-unit"><strong data-countdown-seconds>--</strong><span>Giây</span></div>
+      <p class="workshop-popup-eyebrow">Nhìn lại hành trình YTC 2026</p>
+      <h1 id="workshopTitle">WORKSHOP RECAP <span>UNLOCK POTENTIAL &amp; REVIEW YTC 2026</span></h1>
+      <p class="workshop-popup-description">Cùng nhìn lại Workshop UNLOCK POTENTIAL — hành trình thấu hiểu bản thân và bắt đầu phát triển từ chính mình — rồi khám phá những dấu ấn, hoạt động và khoảnh khắc đáng nhớ của YTC trong năm 2026.</p>
+      <div class="welcome-feature-links">
+        <a class="workshop-register-btn" href="https://web.facebook.com/share/p/1JTg8Z4mw3/" target="_blank" rel="noopener noreferrer">Đọc recap workshop</a>
+        <a class="review-y2026-intro-link" href="ReviewYTC2026.html">Xem Review YTC 2026 →</a>
       </div>
-      <a class="workshop-register-btn" href="https://forms.gle/p7j3zyfbmeuhm7Ex7" target="_blank" rel="noopener noreferrer">Đăng ký tham gia</a>
       <label class="welcome-check"><input type="checkbox" id="welcomeHideCheckbox"> Không hiện lần sau</label>
     </section>
   </div>
@@ -3782,8 +3791,30 @@
 <section class="events-grid events-grid-2">
 
   <article class="event-card fade-in">
+    <a class="event-card__media" href="https://web.facebook.com/share/p/1Lt8iJ3FuW/" target="_blank" rel="noopener">
+      <img src="Event/Image/GianhSinh2026.jpg" alt="🎄 [RECAP] GIÁNG SINH AN LÀNH CÙNG YTC – GẮN KẾT YÊU THƯƠNG 🎄" loading="lazy">
+    </a>
+    <div class="event-card__body">
+      <h3 class="event-card__title">🎄 [RECAP] GIÁNG SINH AN LÀNH CÙNG YTC – GẮN KẾT YÊU THƯƠNG 🎄</h3>
+      <p class="event-card__meta"><b>Thời gian:</b> Ngày 24/12/2026</p>
+      <a class="event-card__link" href="https://web.facebook.com/share/p/1Lt8iJ3FuW/" target="_blank" rel="noopener" data-ytc-goatcounter-click data-ytc-content-type="article" data-ytc-content-id="www-facebook-com-share-p-1nettywwfd" data-ytc-content-title="Www Facebook Com Share P 1Nettywwfd">Xem tại đây</a>
+    </div>
+  </article>
+
+  <article class="event-card fade-in">
+    <a class="event-card__media" href="https://www.facebook.com/share/p/1FR1SfuATU/" target="_blank" rel="noopener">
+      <img src="Event/Image/WorkshopUnlockPotential_Day1.jpg" alt="💌 RECAP | WORKSHOP UNLOCK POTENTIAL: THẤU HIỂU BẢN THÂN – BẮT ĐẦU HÀNH TRÌNH PHÁT TRIỂN TỪ CHÍNH MÌNH" loading="lazy">
+    </a>
+    <div class="event-card__body">
+      <h3 class="event-card__title">💌 RECAP | WORKSHOP UNLOCK POTENTIAL: THẤU HIỂU BẢN THÂN – BẮT ĐẦU HÀNH TRÌNH PHÁT TRIỂN TỪ CHÍNH MÌNH</h3>
+      <p class="event-card__meta"><b>Thời gian:</b> Ngày 24/12/2026</p>
+      <a class="event-card__link" href="https://web.facebook.com/share/p/1JTg8Z4mw3/" target="_blank" rel="noopener" data-ytc-goatcounter-click data-ytc-content-type="article" data-ytc-content-id="www-facebook-com-share-p-1nettywwfd" data-ytc-content-title="Www Facebook Com Share P 1Nettywwfd">Xem tại đây</a>
+    </div>
+  </article>
+
+  <article class="event-card fade-in">
     <a class="event-card__media" href="https://web.facebook.com/share/p/1ADYDaKSwr/" target="_blank" rel="noopener">
-      <img src="Event/Image/TrungBaySanPhamUNETIBoCongThuong2026.jpg" alt="✨ RECAP | TUỔI TRẺ UNETI – KẾT NỐI GIÁ TRỊ TRUYỀN THỐNG, TIÊN PHONG KIẾN TẠO KHÔNG GIAN SỐ ✨" loading="lazy">
+      <img src="Event/Image/TrungBaySanPhamUNETIBoCongThuong2026.jpg" alt="🎊 YTC VINH DỰ ĐỒNG HÀNH CÙNG UNETI TẠI KHÔNG GIAN TRƯNG BÀY SẢN PHẨM KHOA HỌC CÔNG NGHỆ VÀ ĐỔI MỚI SÁNG TẠO TRONG KHUÔN KHỔ HỘI NGHỊ TỔNG KẾT NGÀNH CÔNG THƯƠNG NĂM 2026 🎊 " loading="lazy">
     </a>
     <div class="event-card__body">
       <h3 class="event-card__title">🎊 YTC VINH DỰ ĐỒNG HÀNH CÙNG UNETI TẠI KHÔNG GIAN TRƯNG BÀY SẢN PHẨM KHOA HỌC CÔNG NGHỆ VÀ ĐỔI MỚI SÁNG TẠO TRONG KHUÔN KHỔ HỘI NGHỊ TỔNG KẾT NGÀNH CÔNG THƯƠNG NĂM 2026 🎊 </h3>
@@ -3845,28 +3876,6 @@
       <h3 class="event-card__title">🌟 [RECAP] CLB ĐÀO TẠO KỸ NĂNG TRẺ (YTC) ĐỒNG HÀNH CÙNG LỄ TRAO GIẢI THƯỞNG VINFUTURE 2026 🌟</h3>
       <p class="event-card__meta"><b>Thời gian:</b> Ngày 09/12/2026</p>
       <a class="event-card__link" href="https://www.facebook.com/share/p/1BUr9wvSW3/" target="_blank" rel="noopener" data-ytc-goatcounter-click data-ytc-content-type="article" data-ytc-content-id="www-facebook-com-share-p-158vkyfxakt" data-ytc-content-title="Www Facebook Com Share P 158Vkyfxakt">Xem tại đây</a>
-    </div>
-  </article>
-
-  <article class="event-card fade-in">
-    <a class="event-card__media" href="https://www.facebook.com/share/p/158VkYFXakT/" target="_blank" rel="noopener">
-      <img src="Event/Image/ChungKet_CuocThiPLVSDNLTKVHQ_2026.jpg" alt="✨ RECAP | YTC ĐỒNG HÀNH CÙNG VÒNG CHUNG KẾT CUỘC THI TÌM HIỂU PHÁP LUẬT NĂM 2026 ✨" loading="lazy">
-    </a>
-    <div class="event-card__body">
-      <h3 class="event-card__title">✨ RECAP | YTC ĐỒNG HÀNH CÙNG VÒNG CHUNG KẾT CUỘC THI TÌM HIỂU PHÁP LUẬT NĂM 2026 ✨</h3>
-      <p class="event-card__meta"><b>Thời gian:</b> Ngày 03/12/2026</p>
-      <a class="event-card__link" href="https://www.facebook.com/share/p/158VkYFXakT/" target="_blank" rel="noopener" data-ytc-goatcounter-click data-ytc-content-type="article" data-ytc-content-id="www-facebook-com-share-p-158vkyfxakt" data-ytc-content-title="Www Facebook Com Share P 158Vkyfxakt">Xem tại đây</a>
-    </div>
-  </article>
-
-  <article class="event-card fade-in">
-    <a class="event-card__media" href="https://www.facebook.com/share/p/1Dxmbk4E5p/" target="_blank" rel="noopener">
-      <img src="Event/Image/20_11_2026.jpg" alt="YTC | TRI ÂN NHỮNG NGƯỜI LÁI ĐÒ THẦM LẶNG – CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11" loading="lazy">
-    </a>
-    <div class="event-card__body">
-      <h3 class="event-card__title">🌷YTC | TRI ÂN NHỮNG NGƯỜI LÁI ĐÒ THẦM LẶNG – CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM 20/11🌷</h3>
-      <p class="event-card__meta"><b>Thời gian:</b> Ngày 20/11/2026</p>
-      <a class="event-card__link" href="https://www.facebook.com/share/p/1Dxmbk4E5p/" target="_blank" rel="noopener" data-ytc-goatcounter-click data-ytc-content-type="article" data-ytc-content-id="www-facebook-com-share-p-1dxmbk4e5p" data-ytc-content-title="Www Facebook Com Share P 1Dxmbk4E5P">Xem tại đây</a>
     </div>
   </article>
 
