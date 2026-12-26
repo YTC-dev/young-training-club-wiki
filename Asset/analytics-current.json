@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "source": "goatcounter",
-  "updatedAt": "2026-12-25T20:46:46+00:00",
+  "updatedAt": "2026-12-26T00:52:11+00:00",
   "period": {
-    "from": "2026-11-25",
-    "to": "2026-12-25"
+    "from": "2026-11-26",
+    "to": "2026-12-26"
   },
   "yesterday": {
     "date": "2026-12-24",
