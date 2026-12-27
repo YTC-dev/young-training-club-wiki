@@ -583,13 +583,19 @@ function initMiniProfileExport() {
   trigger.innerHTML = '<svg class="profile-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 18v3h14v-3"/></svg> Lưu mini profile';
   trigger.setAttribute('aria-haspopup', 'dialog');
 
-  const fontOptionsHtml = Object.entries(MINI_PROFILE_FONTS).map(([key, font], index) => `
+  const fontOptionsHtml = Object.entries(MINI_PROFILE_FONTS).map(([key, font]) => {
+    const cssFont = getMiniProfileFontStack(font).replace(/"/g, "'");
+    const isDefault = key === 'inter';
+    return `
           <label class="mini-profile-font">
-            <input type="radio" name="mini-profile-font" value="${key}"${index === 0 ? ' checked' : ''}>
-            <span class="mini-profile-font__sample" style="font-family: ${font.stack}">Aa</span>
-            <strong style="font-family: ${font.stack}">${font.label}</strong>
-            <small>${font.description}</small>
-          </label>`).join('');
+            <input type="radio" name="mini-profile-font" value="${key}"${isDefault ? ' checked' : ''}>
+            <span class="mini-profile-font__sample" style="font-family: ${cssFont}">Aa</span>
+            <span class="mini-profile-font__meta">
+              <strong style="font-family: ${cssFont}">${font.label}</strong>
+              <small>${font.description}</small>
+            </span>
+          </label>`;
+  }).join('');
 
   const dialog = document.createElement('dialog');
   dialog.className = 'mini-profile-dialog';
@@ -719,56 +725,84 @@ function downloadMiniProfile(blob, fileName) {
 }
 
 const MINI_PROFILE_FONTS = {
+  system: {
+    id: 'mini-profile-system-font',
+    label: 'Segoe UI',
+    description: 'Mặc định trên web',
+    weights: [],
+    cssUrl: null,
+    alias: null,
+    stack: "'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif"
+  },
   inter: {
     id: 'mini-profile-inter-font',
     label: 'Inter',
     familyName: 'Inter',
-    description: 'Hiện đại',
+    alias: 'YTC Card Inter',
+    description: 'Hiện đại, sắc nét',
     weights: [400, 500, 600, 700, 800],
     cssUrl: 'https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap',
-    stack: "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"
+    stack: "'YTC Card Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"
   },
   playfair: {
     id: 'mini-profile-playfair-font',
     label: 'Playfair Display',
     familyName: 'Playfair Display',
-    description: 'Thanh lịch',
+    alias: 'YTC Card Playfair Display',
+    description: 'Thanh lịch, có chân',
     weights: [400, 500, 600, 700, 800],
     cssUrl: 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..800&display=swap',
-    stack: "'Playfair Display', Georgia, 'Times New Roman', serif"
+    stack: "'YTC Card Playfair Display', Georgia, 'Times New Roman', serif"
   },
   quicksand: {
     id: 'mini-profile-quicksand-font',
     label: 'Quicksand',
     familyName: 'Quicksand',
-    description: 'Bo tròn',
+    alias: 'YTC Card Quicksand',
+    description: 'Trẻ trung, bo tròn',
     weights: [400, 500, 600, 700],
     cssUrl: 'https://fonts.googleapis.com/css2?family=Quicksand:wght@400..700&display=swap',
-    stack: "'Quicksand', 'Segoe UI', system-ui, -apple-system, sans-serif"
+    stack: "'YTC Card Quicksand', 'Segoe UI', system-ui, -apple-system, sans-serif"
   }
 };
 
+function getMiniProfileFontStack(fontConfig = MINI_PROFILE_FONTS.inter) {
+  return fontConfig.stack;
+}
+
+const miniProfileFontPromises = new Map();
+
 function ensureMiniProfileFontStylesheet(fontConfig = MINI_PROFILE_FONTS.inter) {
-  const existing = document.getElementById(fontConfig.id);
-  if (existing) {
-    if (existing.dataset.loaded === 'true' || existing.dataset.failed === 'true') return Promise.resolve();
-    return new Promise(resolve => {
-      existing.addEventListener('load', resolve, { once: true });
-      existing.addEventListener('error', resolve, { once: true });
-    });
+  if (!fontConfig.cssUrl || !fontConfig.alias) return Promise.resolve();
+  if (miniProfileFontPromises.has(fontConfig.id)) {
+    return miniProfileFontPromises.get(fontConfig.id);
   }
-  return new Promise(resolve => {
-    const link = document.createElement('link');
-    link.id = fontConfig.id;
-    link.rel = 'stylesheet';
-    link.href = fontConfig.cssUrl;
-    link.addEventListener('load', () => { link.dataset.loaded = 'true'; resolve(); }, { once: true });
-    link.addEventListener('error', () => { link.dataset.failed = 'true'; resolve(); }, { once: true });
-    document.head.appendChild(link);
-  });
+  const promise = (async () => {
+    try {
+      const response = await fetch(fontConfig.cssUrl);
+      if (!response.ok) throw new Error(`Font CSS HTTP ${response.status}`);
+      const cssText = await response.text();
+      // Rewrite font-family to an isolated alias so the page's own CSS ('Inter', system-ui, ...) never changes
+      const escapedFamily = fontConfig.familyName.replace(/[.*+?^${}()|[\]\\]/g, ch => '\\' + ch);
+      const isolatedCss = cssText.replace(
+        new RegExp(`font-family\\s*:\\s*(['"]?)${escapedFamily}\\1`, 'g'),
+        () => `font-family: '${fontConfig.alias}'`
+      );
+      const style = document.createElement('style');
+      style.id = fontConfig.id;
+      style.textContent = isolatedCss;
+      document.head.appendChild(style);
+    } catch (error) {
+      console.warn('Không thể tải font mini profile:', fontConfig.label, error);
+      miniProfileFontPromises.delete(fontConfig.id);
+    }
+  })();
+  miniProfileFontPromises.set(fontConfig.id, promise);
+  return promise;
 }
 
 async function ensureMiniProfileFontsLoaded(fontConfig = MINI_PROFILE_FONTS.inter) {
+  if (!fontConfig.cssUrl || !fontConfig.alias) return;
   const loadFonts = async () => {
     await ensureMiniProfileFontStylesheet(fontConfig);
     if (!document.fonts) return;
@@ -776,7 +810,7 @@ async function ensureMiniProfileFontsLoaded(fontConfig = MINI_PROFILE_FONTS.inte
     if (typeof document.fonts.load === 'function') {
       const sampleText = 'YTC Tiếng Việt Đăâêôơư 0123';
       for (const weight of fontConfig.weights) {
-        tasks.push(document.fonts.load(`${weight} 16px '${fontConfig.familyName}'`, sampleText).catch(() => []));
+        tasks.push(document.fonts.load(`${weight} 16px '${fontConfig.alias}'`, sampleText).catch(() => []));
       }
     }
     if (typeof document.fonts.ready?.then === 'function') {
@@ -828,7 +862,7 @@ async function createMiniProfileBlob(profileHero, layout, format, fontKey = 'int
 
   const cardData = { width, height, logo, avatar, memberName, subtitle, badges, info, introduction, profileUrl, qrMatrix };
   const previousFont = MINI_PROFILE_FONT;
-  MINI_PROFILE_FONT = fontConfig.stack;
+  MINI_PROFILE_FONT = getMiniProfileFontStack(fontConfig);
   try {
     if (layout === 'portrait') {
       drawPortraitMiniProfile(context, cardData);

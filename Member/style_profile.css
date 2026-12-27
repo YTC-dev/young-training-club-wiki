@@ -1091,7 +1091,7 @@
 }
 
 .mini-profile-dialog__intro {
-  margin: 14px 0 20px;
+  margin: 10px 0 14px;
   color: #5a6f88;
   font-size: 14px;
 }
@@ -1198,27 +1198,25 @@
 }
 
 .mini-profile-dialog__fonts {
-  margin-top: 18px;
+  margin-top: 14px;
   border: 0;
 }
 
 .mini-profile-font-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
 .mini-profile-font {
-  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 12px 8px 10px;
+  gap: 10px;
+  padding: 10px 12px;
   border: 1px solid #dbe8f6;
   border-radius: 14px;
   background: #f8fbff;
-  text-align: center;
+  text-align: left;
   cursor: pointer;
   transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
 }
@@ -1230,24 +1228,30 @@
 }
 
 .mini-profile-font input {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
   accent-color: #087fe3;
 }
 
 .mini-profile-font__sample {
+  min-width: 32px;
   color: #087fe3;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.mini-profile-font__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .mini-profile-font strong {
   color: #15375e;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.25;
 }
 
@@ -1260,34 +1264,12 @@
   .mini-profile-font-grid {
     grid-template-columns: 1fr;
   }
-
-  .mini-profile-font {
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 12px;
-    padding: 10px 12px;
-    text-align: left;
-  }
-
-  .mini-profile-font input {
-    position: static;
-    flex: 0 0 auto;
-  }
-
-  .mini-profile-font__sample {
-    min-width: 34px;
-    text-align: center;
-  }
-
-  .mini-profile-font small {
-    margin-left: auto;
-  }
 }
 
 .mini-profile-dialog__format {
   display: grid;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .mini-profile-dialog__format select {
