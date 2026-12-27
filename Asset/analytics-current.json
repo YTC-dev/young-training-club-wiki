@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "goatcounter",
-  "updatedAt": "2026-12-27T09:11:21+00:00",
+  "updatedAt": "2026-12-27T16:27:55+00:00",
   "period": {
     "from": "2026-11-27",
     "to": "2026-12-27"
@@ -12,11 +12,11 @@
     "to": "2026-12-26T17:00:00Z"
   },
   "metrics": {
-    "pageviews": 292,
+    "pageviews": 293,
     "visitors": 5,
     "visitorsYesterday": 5,
-    "visitorsPeriod": 292,
-    "sourceTotal": 292,
+    "visitorsPeriod": 293,
+    "sourceTotal": 293,
     "sourceTotalEvents": 4
   },
   "events": {
