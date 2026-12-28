@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "source": "goatcounter",
-  "updatedAt": "2026-12-28T07:41:44+00:00",
+  "updatedAt": "2026-12-28T18:30:28+00:00",
   "period": {
     "from": "2026-11-28",
     "to": "2026-12-28"
   },
   "yesterday": {
-    "date": "2026-12-26",
-    "from": "2026-12-26T17:00:00Z",
-    "to": "2026-12-27T17:00:00Z"
+    "date": "2026-12-27",
+    "from": "2026-12-27T17:00:00Z",
+    "to": "2026-12-28T17:00:00Z"
   },
   "metrics": {
-    "pageviews": 295,
-    "visitors": 5,
-    "visitorsYesterday": 5,
-    "visitorsPeriod": 295,
-    "sourceTotal": 295,
+    "pageviews": 301,
+    "visitors": 8,
+    "visitorsYesterday": 8,
+    "visitorsPeriod": 301,
+    "sourceTotal": 301,
     "sourceTotalEvents": 4
   },
   "events": {
@@ -505,7 +505,7 @@
         "meta": "Hệ thống Wiki",
         "url": "wiki-stats.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html",
-        "views": 26,
+        "views": 27,
         "visitors": 0
       },
       {
@@ -525,6 +525,14 @@
         "visitors": 0
       },
       {
+        "name": "Hoạt động & Sự kiện - CLB Đào tạo Kỹ năng Trẻ",
+        "meta": "Tin tức & Hoạt động",
+        "url": "news.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/news.html",
+        "views": 16,
+        "visitors": 0
+      },
+      {
         "name": "Review YTC 2026 - Những khoảnh khắc đáng nhớ",
         "meta": "Tổng kết năm 2026",
         "url": "ReviewYTC2026.html",
@@ -533,19 +541,11 @@
         "visitors": 0
       },
       {
-        "name": "Hoạt động & Sự kiện - CLB Đào tạo Kỹ năng Trẻ",
-        "meta": "Tin tức & Hoạt động",
-        "url": "news.html",
-        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/news.html",
-        "views": 15,
-        "visitors": 0
-      },
-      {
         "name": "Ban Nhân sự - Hậu cần | CLB Đào tạo Kỹ năng Trẻ",
         "meta": "Wiki",
         "url": "NSHC.html",
         "trackUrl": "NSHC.html",
-        "views": 11,
+        "views": 13,
         "visitors": 0
       },
       {
