@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "goatcounter",
-  "updatedAt": "2026-12-28T00:33:34+00:00",
+  "updatedAt": "2026-12-28T07:41:44+00:00",
   "period": {
     "from": "2026-11-28",
     "to": "2026-12-28"
@@ -12,11 +12,11 @@
     "to": "2026-12-27T17:00:00Z"
   },
   "metrics": {
-    "pageviews": 293,
+    "pageviews": 295,
     "visitors": 5,
     "visitorsYesterday": 5,
-    "visitorsPeriod": 293,
-    "sourceTotal": 293,
+    "visitorsPeriod": 295,
+    "sourceTotal": 295,
     "sourceTotalEvents": 4
   },
   "events": {
@@ -497,7 +497,7 @@
         "meta": "Trang chính",
         "url": "index.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/index.html",
-        "views": 35,
+        "views": 36,
         "visitors": 0
       },
       {
