@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Gen Z và Cuộc sống AI trong công việc và học tập - Kiến thức YTC</title>
+  <meta name="description" content="Gen Z và cuộc sống AI trong công việc và học tập - bài viết đầu tiên của chuyên mục Kiến thức YTC.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Young Training Club (YTC)">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Gen Z và Cuộc sống AI trong công việc và học tập">
+  <meta property="og:description" content="Không ngừng học hỏi, chủ động thích nghi và kiến tạo giá trị trong thời đại AI.">
+  <meta property="og:url" content="https://ytc-dev.github.io/young-training-club-wiki/Knowledge/GenZ-AI-CuocSong.html">
+  <meta property="og:image" content="https://ytc-dev.github.io/young-training-club-wiki/Knowledge/GenZ-AI-CuocSong.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../Asset/style.css">
+  <link rel="icon" type="image/png" href="../Image/YTC-Favicon.png">
+  <script data-goatcounter="https://ytc-dev.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+    (function () {
+      var previewMode = false;
+      if (previewMode) return;
+      var unlockDate = "2027-01-01";
+      var vietnamDate = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(new Date());
+      if (vietnamDate < unlockDate) {
+        document.documentElement.dataset.episodeLocked = "true";
+      }
+    }());
+  </script>
+  <style>
+    :root {
+      --art-navy: #07164a;
+      --art-navy-deep: #040d2e;
+      --art-blue: #0b6ee8;
+      --art-cyan: #38bdf8;
+      --art-cyan-bright: #55dff5;
+      --art-ink: #0f1f3d;
+      --art-body: #253652;
+      --art-muted: #5d708c;
+      --art-line: rgba(11, 110, 232, 0.14);
+      --art-line-strong: rgba(11, 110, 232, 0.3);
+      --art-tint: #f2f8ff;
+      --art-font: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --art-scale: 1;
+    }
+
+    body {
+      font-family: var(--art-font);
+      padding-top: 76px;
+      background:
+        radial-gradient(ellipse 70% 40% at 10% 24%, rgba(56, 189, 248, 0.08), transparent 65%),
+        linear-gradient(180deg, #f6faff 0%, #f1f6fc 42%, #f7fbff 100%);
+      color: var(--art-ink);
+    }
+
+    html[data-episode-locked="true"] body {
+      overflow: hidden;
+    }
+
+    html[data-episode-locked="true"] body > *:not(.episode-lock):not(script) {
+      display: none !important;
+    }
+
+    .episode-lock {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(56, 189, 248, .24), transparent 42%),
+        linear-gradient(135deg, #040d2e, #07164a 55%, #0a2d7c);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    html[data-episode-locked="true"] .episode-lock {
+      display: grid;
+    }
+
+    .episode-lock__panel {
+      width: min(520px, 100%);
+      padding: 34px 28px;
+      border: 1px solid rgba(85, 223, 245, .35);
+      border-radius: 24px;
+      background: rgba(4, 13, 46, .72);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .36);
+      backdrop-filter: blur(14px);
+    }
+
+    .episode-lock__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      color: #55dff5;
+    }
+
+    .episode-lock__icon svg {
+      width: 42px;
+      height: 42px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .episode-lock__eyebrow {
+      margin-bottom: 8px;
+      color: #55dff5;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .episode-lock__panel h1 {
+      margin-bottom: 12px;
+      display: block;
+      padding-bottom: 0;
+      background: none;
+      -webkit-background-clip: border-box;
+      -webkit-text-fill-color: currentColor;
+      animation: none;
+      filter: none;
+      color: #ffffff;
+      font-size: clamp(1.65rem, 5vw, 2.35rem);
+      line-height: 1.2;
+    }
+
+    .episode-lock__panel p:not(.episode-lock__eyebrow) {
+      margin-bottom: 22px;
+      color: #dbeeff;
+      line-height: 1.65;
+    }
+
+    .episode-lock__panel a {
+      display: inline-flex;
+      padding: 10px 16px;
+      border: 1px solid rgba(85, 223, 245, .45);
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    body-align {
+      text-align: left;
+    }
+
+    /* Reset global style.css heading rules inside article */
+    .art-hero h1,
+    .art-main h2,
+    .art-main h3,
+    .art-rail h3 {
+      font-family: var(--art-font);
+      background: none;
+      -webkit-background-clip: border-box;
+      -webkit-text-fill-color: currentColor;
+      animation: none;
+      filter: none;
+      padding-bottom: 0;
+      display: block;
+    }
+
+    .art-main h2::after,
+    .art-hero h2::after {
+      display: none;
+      content: none;
+    }
+
+    /* ==========================================
+       READING PROGRESS BAR
+    ========================================== */
+    .art-progress {
+      position: fixed;
+      top: 76px;
+      left: 0;
+      right: 0;
+      z-index: 9990;
+      height: 3px;
+      background: rgba(11, 110, 232, 0.08);
+      pointer-events: none;
+    }
+
+    .art-progress__bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--art-blue), var(--art-cyan-bright));
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================
+       FULL-BLEED EDITORIAL HERO
+    ========================================== */
+    .art-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: clamp(460px, 60vh, 580px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 4vw, 40px) 20px clamp(68px, 8vw, 96px);
+      background: var(--art-navy-deep);
+      color: #ffffff;
+      text-align: left;
+      border-bottom: none;
+      box-shadow: none;
+    }
+
+    .art-hero::before,
+    .art-hero::after {
+      content: none;
+      display: none;
+    }
+
+    .art-hero__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+      filter: saturate(0.95) contrast(1.06);
+      z-index: -2;
+    }
+
+    .art-hero__scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(4, 13, 46, 0.62) 0%, rgba(4, 13, 46, 0.34) 38%, rgba(4, 13, 46, 0.88) 78%, rgba(4, 13, 46, 0.96) 100%),
+        linear-gradient(90deg, rgba(4, 13, 46, 0.72) 0%, rgba(4, 13, 46, 0.18) 65%, rgba(4, 13, 46, 0.48) 100%);
+      pointer-events: none;
+    }
+
+    .art-hero__top,
+    .art-hero__content {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      min-width: 0;
+    }
+
+    .art-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .art-breadcrumb a,
+    .art-breadcrumb span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .art-breadcrumb a {
+      background: rgba(7, 22, 74, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #e4f2ff;
+    }
+
+    .art-breadcrumb a:hover {
+      background: rgba(7, 22, 74, 0.8);
+      border-color: rgba(85, 223, 245, 0.65);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .art-breadcrumb span {
+      background: rgba(85, 223, 245, 0.2);
+      border: 1px solid rgba(85, 223, 245, 0.55);
+      color: #cff7ff;
+    }
+
+    .art-hero__content {
+      padding-top: clamp(64px, 12vh, 130px);
+    }
+
+    .art-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(85, 223, 245, 0.16);
+      border: 1px solid rgba(85, 223, 245, 0.45);
+      color: #cff7ff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    .art-hero h1 {
+      max-width: 820px;
+      margin: 0 0 18px;
+      color: #ffffff;
+      font-size: clamp(2rem, 4.8vw, 3.55rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .art-hero__lead {
+      max-width: 720px;
+      margin: 0;
+      color: #dbeeff;
+      font-size: clamp(0.98rem, 1.65vw, 1.14rem);
+      line-height: 1.68;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ==========================================
+       OVERLAPPING META & READER TOOLBAR
+    ========================================== */
+    .art-meta-wrap {
+      max-width: 1080px;
+      margin: -44px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .art-meta-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 26px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid var(--art-line);
+      box-shadow: 0 16px 40px rgba(7, 22, 74, 0.1);
+    }
+
+    .art-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .art-author > div {
+      text-align: left;
+    }
+
+    .art-author__avatar {
+      flex: 0 0 80px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--art-navy), var(--art-blue));
+      border: 1.5px solid rgba(11, 110, 232, 0.24);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .art-author__avatar:hover {
+      border-color: var(--art-blue);
+      box-shadow: 0 6px 16px rgba(11, 110, 232, 0.2);
+    }
+
+    .art-author__avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .art-author__name {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      text-align: left;
+      color: var(--art-navy);
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a.art-author__name:hover {
+      color: var(--art-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .art-author__profile-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e6f2ff;
+      color: var(--art-blue);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a.art-author__name:hover .art-author__profile-badge {
+      background: var(--art-blue);
+      color: #ffffff;
+    }
+
+    .art-author__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px 14px;
+      margin-top: 3px;
+      color: var(--art-muted);
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      text-align: left;
+    }
+
+    .art-author__meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .art-author__meta svg {
+      width: 14px;
+      height: 14px;
+      color: var(--art-blue);
+    }
+
+    .art-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .art-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--art-line-strong);
+      background: var(--art-tint);
+      color: var(--art-navy);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .art-tool-btn:hover {
+      background: #e1f0ff;
+      border-color: var(--art-blue);
+      color: var(--art-blue);
+      transform: translateY(-1px);
+    }
+
+    .art-tool-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .art-font-group {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 10px;
+      border: 1px solid var(--art-line-strong);
+      overflow: hidden;
+      background: var(--art-tint);
+    }
+
+    .art-font-group button {
+      height: 34px;
+      padding: 0 11px;
+      border: 0;
+      background: transparent;
+      color: var(--art-navy);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .art-font-group button:first-child {
+      border-right: 1px solid var(--art-line);
+    }
+
+    .art-font-group button:hover {
+      background: #e1f0ff;
+      color: var(--art-blue);
+    }
+
+    .art-photo-credit {
+      max-width: 1080px;
+      margin: 10px auto 0;
+      padding: 0 26px;
+      color: #70829d;
+      font-size: 0.78rem;
+      text-align: right;
+    }
+
+    /* ==========================================
+       TWO-COLUMN READING LAYOUT
+    ========================================== */
+    .art-layout {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 740px);
+      justify-content: center;
+      align-items: start;
+      gap: clamp(28px, 4vw, 56px);
+      max-width: 1080px;
+      margin: clamp(28px, 4vw, 44px) auto 0;
+      padding: 0 20px clamp(56px, 7vw, 88px);
+    }
+
+    /* STICKY LEFT RAIL / TOC */
+    .art-rail {
+      position: sticky;
+      top: 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .art-toc {
+      padding: 20px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 1px solid var(--art-line);
+      box-shadow: 0 10px 26px rgba(7, 22, 74, 0.05);
+    }
+
+    .art-toc h3 {
+      margin: 0 0 14px;
+      color: var(--art-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .art-toc ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .art-toc a {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      color: var(--art-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.38;
+      text-decoration: none;
+      border-left: 2.5px solid transparent;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .art-toc a:hover {
+      background: var(--art-tint);
+      color: var(--art-navy);
+    }
+
+    .art-toc a.is-active {
+      background: #e8f3ff;
+      color: var(--art-blue);
+      border-left-color: var(--art-blue);
+      font-weight: 700;
+    }
+
+    .art-toc__num {
+      flex: 0 0 auto;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--art-blue);
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+
+    .art-toc__label strong {
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .art-toc__label span {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: inherit;
+      opacity: 0.85;
+    }
+
+    .art-rail__top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--art-line);
+      color: var(--art-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .art-rail__top:hover {
+      background: var(--art-tint);
+      border-color: var(--art-line-strong);
+      color: var(--art-blue);
+    }
+
+    .art-rail__top svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Mobile horizontal jump bar */
+    .art-mobile-toc {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 22px;
+      scrollbar-width: none;
+    }
+
+    .art-mobile-toc::-webkit-scrollbar {
+      display: none;
+    }
+
+    .art-mobile-toc a {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--art-line-strong);
+      color: var(--art-navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .art-mobile-toc a.is-active {
+      background: var(--art-navy);
+      border-color: var(--art-navy);
+      color: #ffffff;
+    }
+
+    /* ==========================================
+       ARTICLE READING COLUMN
+    ========================================== */
+    .art-main {
+      min-width: 0;
+      padding: clamp(28px, 4.5vw, 52px);
+      border-radius: 26px;
+      background: #ffffff;
+      border: 1px solid var(--art-line);
+      box-shadow: 0 18px 46px rgba(7, 22, 74, 0.06);
+      font-size: calc(1.04rem * var(--art-scale));
+    }
+
+    .art-context {
+      position: relative;
+      margin: 0 0 36px;
+      padding: 20px 24px 22px;
+      border-left: 4px solid var(--art-blue);
+      border-radius: 0 16px 16px 0;
+      background: linear-gradient(135deg, #f0f7ff, #e8f5ff);
+      color: var(--art-body);
+      font-size: 0.98em;
+      line-height: 1.78;
+    }
+
+    .art-context__label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--art-blue);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .art-context strong {
+      color: var(--art-navy);
+    }
+
+    .art-section {
+      padding-top: 38px;
+      margin-top: 38px;
+      border-top: 1px solid var(--art-line);
+      scroll-margin-top: 108px;
+    }
+
+    .art-section:first-of-type {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
+    }
+
+    .art-section__head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .art-section__num {
+      flex: 0 0 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--art-navy), var(--art-blue));
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 8px 20px rgba(11, 110, 232, 0.24);
+    }
+
+    .art-section__titles {
+      min-width: 0;
+    }
+
+    .art-section__pillar {
+      display: block;
+      color: var(--art-blue);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .art-section h2 {
+      margin: 0;
+      color: var(--art-navy);
+      font-size: clamp(1.35rem, 2.5vw, 1.72rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .art-section p {
+      margin: 0 0 18px;
+      color: var(--art-body);
+      font-size: 1em;
+      line-height: 1.9;
+      text-wrap: pretty;
+    }
+
+    .art-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .art-layout > * {
+      min-width: 0;
+    }
+
+    .art-section p.art-dropcap::first-letter {
+      float: left;
+      padding: 5px 8px 0 0;
+      font-size: 3.1em;
+      font-weight: 800;
+      line-height: 0.84;
+      color: var(--art-navy);
+    }
+
+    .art-section p.art-highlight {
+      margin: 24px 0;
+      padding: 16px 20px;
+      border-left: 3.5px solid var(--art-cyan);
+      border-radius: 0 12px 12px 0;
+      background: #f4faff;
+      color: var(--art-navy);
+      font-size: 1.03em;
+      font-weight: 700;
+      line-height: 1.72;
+    }
+
+    .art-roles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 22px 0 24px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--art-tint);
+      border: 1px solid var(--art-line);
+    }
+
+    .art-roles__label {
+      margin-right: 4px;
+      color: var(--art-muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .art-roles span.art-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--art-line-strong);
+      color: var(--art-navy);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Editorial Pull Quote */
+    .art-quote {
+      position: relative;
+      overflow: hidden;
+      margin: 40px 0 0;
+      padding: clamp(28px, 4vw, 38px) clamp(24px, 4vw, 40px);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 92% 16%, rgba(56, 189, 248, 0.24), transparent 55%),
+        linear-gradient(135deg, #040d2e 0%, #07164a 55%, #0c398f 100%);
+      color: #ffffff;
+      text-align: center;
+      box-shadow: 0 18px 38px rgba(7, 22, 74, 0.16);
+    }
+
+    .art-quote::before {
+      content: "“";
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      font-size: 6.5rem;
+      line-height: 1;
+      font-weight: 800;
+      color: rgba(85, 223, 245, 0.2);
+      font-family: Georgia, serif;
+      pointer-events: none;
+    }
+
+    .art-quote__text {
+      position: relative;
+      margin: 0;
+      font-size: clamp(1.08rem, 2vw, 1.28rem);
+      font-weight: 700;
+      line-height: 1.65;
+      color: #ffffff;
+    }
+
+    /* Closing Statement */
+    .art-ending {
+      margin-top: 22px;
+      padding: 24px 28px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #eef7ff, #e4f4ff);
+      border: 1px solid rgba(11, 110, 232, 0.2);
+      color: var(--art-navy);
+      font-size: 1.02em;
+      font-weight: 600;
+      line-height: 1.78;
+      text-align: center;
+    }
+
+    /* Author footer box inside article */
+    .art-footer-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 38px;
+      padding-top: 28px;
+      border-top: 1px solid var(--art-line);
+    }
+
+    .art-footer-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .art-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 0;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .art-btn--navy {
+      background: var(--art-navy);
+      color: #ffffff;
+    }
+
+    .art-btn--navy:hover {
+      background: var(--art-blue);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .art-btn--outline {
+      background: var(--art-tint);
+      color: var(--art-navy);
+      border: 1px solid var(--art-line-strong);
+    }
+
+    .art-btn--outline:hover {
+      background: #e1f0ff;
+      color: var(--art-blue);
+      border-color: var(--art-blue);
+      transform: translateY(-2px);
+    }
+
+    /* Next Episode Teaser */
+    .art-next {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 22px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: #f8fbff;
+      border: 1.5px dashed rgba(11, 110, 232, 0.24);
+    }
+
+    .art-next small {
+      display: block;
+      color: var(--art-blue);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .art-next strong {
+      display: block;
+      color: var(--art-navy);
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .art-next span {
+      display: block;
+      margin-top: 2px;
+      color: var(--art-muted);
+      font-size: 0.82rem;
+    }
+
+    .art-next__pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #e6f2ff;
+      color: var(--art-blue);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* Toast feedback */
+    .art-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translate(-50%, 16px);
+      z-index: 9999;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--art-navy);
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(4, 13, 46, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .art-toast.is-shown {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Reveal animation */
+    .art-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(.16, 1, .3, 1), transform 0.55s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .art-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .art-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+      }
+
+      .art-rail {
+        display: none;
+      }
+
+      .art-mobile-toc {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 58px;
+      }
+
+      .art-progress {
+        top: 58px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .art-hero {
+        min-height: 410px;
+        padding-bottom: 64px;
+      }
+
+      .art-meta-wrap {
+        margin-top: -36px;
+        padding: 0 14px;
+      }
+
+      .art-meta-card {
+        padding: 16px 18px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .art-layout {
+        padding: 0 14px 56px;
+      }
+
+      .art-main {
+        padding: 24px 18px;
+        border-radius: 20px;
+      }
+
+      .art-section__head {
+        align-items: flex-start;
+      }
+
+      .art-section__num {
+        flex: 0 0 46px;
+        height: 46px;
+        border-radius: 13px;
+        font-size: 1.05rem;
+      }
+
+      .art-footer-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .art-footer-card__actions,
+      .art-footer-card__actions .art-btn {
+        width: 100%;
+      }
+    }
+
+    /* ==========================================
+       READING MODE SWITCHER: ĐẦY ĐỦ / DỄ HIỂU
+    ========================================== */
+    .art-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      margin: 0 0 28px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #f4f8ff;
+      border: 1px solid var(--art-line);
+    }
+
+    .art-mode-meta {
+      min-width: 0;
+    }
+
+    .art-mode-meta strong {
+      display: block;
+      color: var(--art-navy);
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .art-mode-meta span {
+      display: block;
+      margin-top: 2px;
+      color: var(--art-muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .art-mode-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: #e3efff;
+      border: 1px solid rgba(11, 110, 232, 0.14);
+      gap: 4px;
+    }
+
+    .art-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #415675;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .art-mode-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .art-mode-btn:hover {
+      color: var(--art-navy);
+    }
+
+    .art-mode-btn.is-active[data-mode-btn="full"] {
+      background: var(--art-navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(7, 22, 74, 0.22);
+    }
+
+    .art-mode-btn.is-active[data-mode-btn="easy"] {
+      background: linear-gradient(135deg, #0b6ee8, #0f766e);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(11, 110, 232, 0.26);
+    }
+
+    .art-mode-panel[hidden] {
+      display: none !important;
+    }
+
+    /* ==========================================
+       EASY / DỄ HIỂU VISUAL SUMMARY MODE
+    ========================================== */
+    .easy-view {
+      --ez-blue: #0b6ee8;
+      --ez-blue-bg: #e8f3ff;
+      --ez-teal: #0f766e;
+      --ez-teal-bg: #e6f7f5;
+      --ez-amber: #b45309;
+      --ez-amber-bg: #fef4df;
+      --ez-violet: #6d28d9;
+      --ez-violet-bg: #f1ecff;
+      --ez-rose: #be123c;
+      --ez-rose-bg: #ffedf2;
+    }
+
+    /* Semantic colored keywords */
+    .kw {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .kw--blue { background: var(--ez-blue-bg); color: var(--ez-blue); }
+    .kw--teal { background: var(--ez-teal-bg); color: var(--ez-teal); }
+    .kw--amber { background: var(--ez-amber-bg); color: var(--ez-amber); }
+    .kw--violet { background: var(--ez-violet-bg); color: var(--ez-violet); }
+    .kw--rose { background: var(--ez-rose-bg); color: var(--ez-rose); }
+
+    /* TL;DR quick banner */
+    .ez-tldr {
+      padding: 22px 24px;
+      margin-bottom: 26px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 92% 14%, rgba(56, 189, 248, 0.22), transparent 55%),
+        linear-gradient(135deg, #07164a 0%, #0d3686 60%, #0f5d7a 100%);
+      color: #ffffff;
+      box-shadow: 0 14px 32px rgba(7, 22, 74, 0.14);
+    }
+
+    .ez-tldr__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      margin-bottom: 10px;
+      border-radius: 999px;
+      background: rgba(85, 223, 245, 0.18);
+      border: 1px solid rgba(85, 223, 245, 0.42);
+      color: #bdf4ff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .ez-tldr p {
+      margin: 0 0 16px;
+      color: #eef7ff;
+      font-size: 1.02em;
+      line-height: 1.72;
+    }
+
+    .ez-tldr p strong.hl-cyan { color: #7ce8ff; }
+    .ez-tldr p strong.hl-mint { color: #86efac; }
+    .ez-tldr p strong.hl-gold { color: #fde68a; }
+    .ez-tldr p strong.hl-pink { color: #fecdd3; }
+
+    .ez-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .ez-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e6f2ff;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .ez-legend i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Quick stats row */
+    .ez-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .ez-stat {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--art-line);
+      text-align: center;
+    }
+
+    .ez-stat--blue { background: #f2f8ff; border-color: rgba(11, 110, 232, 0.2); }
+    .ez-stat--teal { background: #effaf8; border-color: rgba(15, 118, 110, 0.2); }
+    .ez-stat--violet { background: #f6f2ff; border-color: rgba(109, 40, 217, 0.2); }
+
+    .ez-stat strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ez-stat--blue strong { color: var(--ez-blue); }
+    .ez-stat--teal strong { color: var(--ez-teal); }
+    .ez-stat--violet strong { color: var(--ez-violet); }
+
+    .ez-stat span {
+      display: block;
+      margin-top: 4px;
+      color: var(--art-muted);
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    /* Color-coded Pillar Cards */
+    .ez-card {
+      padding: 24px 26px;
+      border-radius: 20px;
+      border: 1.5px solid var(--art-line);
+      background: #ffffff;
+      margin-bottom: 22px;
+      scroll-margin-top: 108px;
+    }
+
+    .ez-card--blue {
+      border-color: rgba(11, 110, 232, 0.25);
+      background: linear-gradient(180deg, #f6faff 0%, #ffffff 60%);
+    }
+
+    .ez-card--teal {
+      border-color: rgba(15, 118, 110, 0.25);
+      background: linear-gradient(180deg, #f2fbf9 0%, #ffffff 60%);
+    }
+
+    .ez-card--violet {
+      border-color: rgba(109, 40, 217, 0.24);
+      background: linear-gradient(180deg, #f7f3ff 0%, #ffffff 60%);
+    }
+
+    .ez-card__head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .ez-card__badge {
+      flex: 0 0 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ez-card--blue .ez-card__badge { background: linear-gradient(135deg, #07164a, #0b6ee8); }
+    .ez-card--teal .ez-card__badge { background: linear-gradient(135deg, #115e59, #0d9488); }
+    .ez-card--violet .ez-card__badge { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
+
+    .ez-card__kicker {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .ez-card--blue .ez-card__kicker { color: var(--ez-blue); }
+    .ez-card--teal .ez-card__kicker { color: var(--ez-teal); }
+    .ez-card--violet .ez-card__kicker { color: var(--ez-violet); }
+
+    .ez-card h2 {
+      margin: 0;
+      color: var(--art-navy);
+      font-size: clamp(1.22rem, 2.2vw, 1.48rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .ez-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .ez-list li {
+      position: relative;
+      padding: 10px 14px 10px 36px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 31, 61, 0.08);
+      color: var(--art-body);
+      font-size: 0.95em;
+      line-height: 1.62;
+    }
+
+    .ez-list li::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 18px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .ez-card--blue .ez-list li::before { background: var(--ez-blue); }
+    .ez-card--teal .ez-list li::before { background: var(--ez-teal); }
+    .ez-card--violet .ez-list li::before { background: var(--ez-violet); }
+
+    .ez-sublabel {
+      display: block;
+      margin: 16px 0 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--art-muted);
+    }
+
+    .ez-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+
+    .ez-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .ez-chip--blue { background: var(--ez-blue-bg); color: var(--ez-blue); }
+    .ez-chip--teal { background: var(--ez-teal-bg); color: var(--ez-teal); }
+    .ez-chip--amber { background: var(--ez-amber-bg); color: var(--ez-amber); }
+    .ez-chip--violet { background: var(--ez-violet-bg); color: var(--ez-violet); }
+    .ez-chip--rose { background: var(--ez-rose-bg); color: var(--ez-rose); }
+
+    /* Two-column Do/Don't & Contrast cards */
+    .ez-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .ez-box {
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+    }
+
+    .ez-box--good {
+      background: #effaf5;
+      border-color: rgba(15, 118, 110, 0.24);
+    }
+
+    .ez-box--warn {
+      background: #fff7e6;
+      border-color: rgba(180, 83, 9, 0.25);
+    }
+
+    .ez-box--risk {
+      background: #fff1f4;
+      border-color: rgba(190, 18, 60, 0.22);
+    }
+
+    .ez-box__title {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ez-box--good .ez-box__title { color: #0f766e; }
+    .ez-box--warn .ez-box__title { color: #b45309; }
+    .ez-box--risk .ez-box__title { color: #be123c; }
+
+    .ez-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--art-body);
+      font-size: 0.88em;
+      line-height: 1.62;
+    }
+
+    .ez-box li {
+      margin-bottom: 4px;
+    }
+
+    .ez-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Takeaway ribbon at bottom of each card */
+    .ez-takeaway {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.92em;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .ez-takeaway__tag {
+      flex: 0 0 auto;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .ez-card--blue .ez-takeaway { background: var(--ez-blue-bg); color: #074194; }
+    .ez-card--blue .ez-takeaway__tag { background: var(--ez-blue); }
+    .ez-card--teal .ez-takeaway { background: var(--ez-teal-bg); color: #115e59; }
+    .ez-card--teal .ez-takeaway__tag { background: var(--ez-teal); }
+    .ez-card--violet .ez-takeaway { background: var(--ez-violet-bg); color: #4c1d95; }
+    .ez-card--violet .ez-takeaway__tag { background: var(--ez-violet); }
+
+    /* Final golden keywords wall */
+    .ez-keywords {
+      padding: 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f3f9ff, #f6f2ff);
+      border: 1px solid rgba(11, 110, 232, 0.16);
+      text-align: center;
+    }
+
+    .ez-keywords h3 {
+      margin: 0 0 6px;
+      color: var(--art-navy);
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .ez-keywords p {
+      margin: 0 0 16px;
+      color: var(--art-muted);
+      font-size: 0.88em;
+    }
+
+    .ez-keywords .ez-chip-row {
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .ez-keywords .ez-chip {
+      padding: 8px 15px;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 640px) {
+      .art-mode-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .art-mode-switch {
+        width: 100%;
+      }
+
+      .art-mode-btn {
+        flex: 1 1 0;
+        justify-content: center;
+      }
+
+      .ez-stats,
+      .ez-compare {
+        grid-template-columns: 1fr;
+      }
+
+      .ez-card {
+        padding: 20px 18px;
+      }
+
+      .ez-takeaway {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .art-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .art-progress__bar {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="episode-lock" role="dialog" aria-modal="true" aria-labelledby="episode-lock-title">
+    <div class="episode-lock__panel">
+      <span class="episode-lock__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+      </span>
+      <p class="episode-lock__eyebrow">Tập 01 · Kiến thức YTC</p>
+      <h1 id="episode-lock-title">Nội dung đang được khóa</h1>
+      <p>Tập 1 sẽ được mở khóa vào <strong>00:00 ngày 01/01/2027</strong> theo giờ Việt Nam.</p>
+      <a href="../KienThucYTC.html">← Quay lại Kiến thức YTC</a>
+    </div>
+  </div>
+  <div id="nav-placeholder"></div>
+  <div id="body-align">
+  <div class="art-progress" aria-hidden="true"><div class="art-progress__bar" id="readProgressBar"></div></div>
+
+  <header class="art-hero">
+    <img class="art-hero__bg" src="GenZ-AI-CuocSong.jpg" alt="Nhóm Gen Z cùng học tập và làm việc với máy tính">
+    <div class="art-hero__scrim" aria-hidden="true"></div>
+
+    <div class="art-hero__top">
+      <nav class="art-breadcrumb" aria-label="Đường dẫn trang">
+        <a href="../KienThucYTC.html">← Quay lại Kiến thức YTC</a>
+        <span>Tập 01</span>
+      </nav>
+    </div>
+
+    <div class="art-hero__content">
+      <span class="art-kicker">Kiến thức YTC · Tập 01</span>
+      <h1>Gen Z và Cuộc sống AI trong công việc và học tập</h1>
+      <p class="art-hero__lead">Trong thời đại AI phát triển mạnh mẽ, Gen Z đang đứng trước nhiều cơ hội để học hỏi, sáng tạo và khẳng định năng lực. Điều quan trọng không nằm ở việc biết sử dụng bao nhiêu công cụ, mà ở cách chúng ta khao khát, kiên trì và chịu trách nhiệm với chính những lựa chọn của mình.</p>
+    </div>
+  </header>
+
+  <div class="art-meta-wrap">
+    <div class="art-meta-card">
+      <div class="art-author">
+        <a class="art-author__avatar" href="../Member/TranDangBinhMinh_DHTI18A1CL.html" title="Xem trang cá nhân của Trần Đặng Bình Minh">
+          <img src="../Member/Profile/TranDangBinhMinhDHTI18A1CL.jpg" alt="Ảnh đại diện Trần Đặng Bình Minh">
+        </a>
+        <div>
+          <a class="art-author__name" href="../Member/TranDangBinhMinh_DHTI18A1CL.html">
+            Trần Đặng Bình Minh - DHTI18A1CL
+            <span class="art-author__profile-badge">Profile ↗</span>
+          </a>
+          <div class="art-author__meta">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              Thành viên ban Kỹ thuật - Vận hành
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              01/01/2027
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="readTimeText">~5 phút đọc</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="art-tools" aria-label="Công cụ đọc bài">
+        <div class="art-font-group" role="group" aria-label="Chỉnh cỡ chữ">
+          <button type="button" id="fontDecBtn" title="Giảm cỡ chữ" aria-label="Giảm cỡ chữ">A−</button>
+          <button type="button" id="fontIncBtn" title="Tăng cỡ chữ" aria-label="Tăng cỡ chữ">A+</button>
+        </div>
+        <button type="button" class="art-tool-btn" id="copyLinkBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Sao chép link</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="art-layout">
+    <aside class="art-rail" aria-label="Mục lục bài viết">
+      <nav class="art-toc">
+        <h3>Trong bài viết này</h3>
+        <ol>
+          <li>
+            <a href="#sec-yearn" data-toc-link="sec-yearn" class="is-active">
+              <span class="art-toc__num">01</span>
+              <span class="art-toc__label">
+                <strong>YEARN</strong>
+                <span>Những điều bạn cần khao khát</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-tenacity" data-toc-link="sec-tenacity">
+              <span class="art-toc__num">02</span>
+              <span class="art-toc__label">
+                <strong>TENACITY</strong>
+                <span>Cơ hội bạn đang kiên trì</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#sec-consequent" data-toc-link="sec-consequent">
+              <span class="art-toc__num">03</span>
+              <span class="art-toc__label">
+                <strong>CONSEQUENT</strong>
+                <span>Hệ quả bạn đã mong đợi</span>
+              </span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+
+      <button type="button" class="art-rail__top" id="backToTopBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+        Lên đầu trang
+      </button>
+    </aside>
+
+    <div>
+      <nav class="art-mobile-toc" aria-label="Chuyển nhanh mục">
+        <a href="#sec-yearn" data-toc-link="sec-yearn" class="is-active">01 · YEARN</a>
+        <a href="#sec-tenacity" data-toc-link="sec-tenacity">02 · TENACITY</a>
+        <a href="#sec-consequent" data-toc-link="sec-consequent">03 · CONSEQUENT</a>
+      </nav>
+
+      <article class="art-main" id="articleBody" data-mode="full">
+        <div class="art-mode-bar" role="region" aria-label="Chọn chế độ đọc bài viết">
+          <div class="art-mode-meta">
+            <strong id="modeHeading">Chế độ đọc: Đầy đủ</strong>
+            <span id="modeDesc">Toàn văn bài viết gốc của tác giả (~5 phút đọc).</span>
+          </div>
+          <div class="art-mode-switch" role="tablist" aria-label="Chế độ hiển thị bài viết">
+            <button type="button" class="art-mode-btn is-active" role="tab" aria-selected="true" data-mode-btn="full">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Đầy đủ
+            </button>
+            <button type="button" class="art-mode-btn" role="tab" aria-selected="false" data-mode-btn="easy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              Dễ hiểu
+            </button>
+          </div>
+        </div>
+
+        <div id="modeFull" class="art-mode-panel">
+        <div class="art-context">
+          <span class="art-context__label">Bối cảnh</span>
+          AI trong cuộc sống hiện nay càng ngày phát triển và luôn trở thành xu hướng – thách thức của các người bạn trẻ đang học tập và làm việc.
+        </div>
+
+        <section class="art-section art-reveal" id="sec-yearn">
+          <div class="art-section__head">
+            <span class="art-section__num">01</span>
+            <div class="art-section__titles">
+              <span class="art-section__pillar">YEARN</span>
+              <h2>Những điều bạn cần khao khát</h2>
+            </div>
+          </div>
+
+          <p class="art-dropcap">Trong thời đại AI phát triển mạnh mẽ, Gen Z đang đứng trước nhiều cơ hội để học hỏi, sáng tạo và khẳng định năng lực của bản thân. Tuy nhiên, điều quan trọng không nằm ở việc bạn biết sử dụng bao nhiêu công cụ AI, mà là bạn thực sự khao khát trở thành người như thế nào.</p>
+          <p>Hãy khao khát được học hỏi những điều mới, làm chủ công nghệ và không ngừng hoàn thiện tư duy. Đừng chỉ sử dụng AI để tìm kiếm câu trả lời nhanh chóng, hãy học cách đặt câu hỏi đúng, đánh giá thông tin và biến những kiến thức nhận được thành giá trị thực tiễn.</p>
+          <p>AI có thể hỗ trợ bạn viết nội dung, phân tích dữ liệu, lập trình hay giải quyết vấn đề, nhưng sự sáng tạo, trách nhiệm và khả năng đưa ra quyết định vẫn cần được rèn luyện từ chính bạn.</p>
+          <p class="art-highlight">Hãy khao khát trở thành người biết làm chủ AI, thay vì trở thành người phụ thuộc vào AI.</p>
+        </section>
+
+        <section class="art-section art-reveal" id="sec-tenacity">
+          <div class="art-section__head">
+            <span class="art-section__num">02</span>
+            <div class="art-section__titles">
+              <span class="art-section__pillar">TENACITY</span>
+              <h2>Cơ hội bạn đang kiên trì</h2>
+            </div>
+          </div>
+
+          <p>Cơ hội không phải lúc nào cũng xuất hiện dưới hình thức một công việc tốt hay một lời mời hấp dẫn. Đôi khi, cơ hội bắt đầu từ những lần thử nghiệm, những dự án nhỏ, những kiến thức mới và cả những thất bại trong quá trình học tập.</p>
+          <p>Đối với Gen Z, AI đang mở ra một môi trường làm việc hoàn toàn mới. Một người biết sử dụng AI có thể tối ưu thời gian, xử lý nhiều nhiệm vụ và nâng cao hiệu suất. Nhưng lợi thế thực sự không đến từ việc sử dụng công cụ đơn thuần, mà đến từ khả năng kết hợp công nghệ với chuyên môn và tư duy cá nhân.</p>
+          <p>Hãy kiên trì phát triển những kỹ năng mà AI khó có thể thay thế hoàn toàn: tư duy phản biện, giao tiếp, làm việc nhóm, giải quyết vấn đề, khả năng thích nghi và sự thấu hiểu con người.</p>
+          <p>Đừng ngại bắt đầu với những công cụ mới. Hãy thử ứng dụng AI vào việc quản lý công việc, xây dựng kế hoạch, nghiên cứu tài liệu hoặc phát triển những dự án cá nhân. Mỗi lần thử nghiệm là một cơ hội để bạn hiểu rõ hơn về công nghệ và chính năng lực của mình.</p>
+          <p>Tuy nhiên, hãy luôn giữ thái độ chủ động. Đừng mặc định mọi thông tin AI cung cấp đều chính xác. Hãy kiểm chứng nguồn dữ liệu, bảo vệ thông tin cá nhân, tôn trọng bản quyền và chịu trách nhiệm với sản phẩm cuối cùng do mình tạo ra.</p>
+          <p>Trong môi trường làm việc hiện đại, người có lợi thế không nhất thiết là người biết nhiều công cụ nhất, mà là người biết lựa chọn công cụ phù hợp, phối hợp hiệu quả với đồng nghiệp và tạo ra kết quả có giá trị.</p>
+          <p>Sự kiên trì còn nằm ở việc không ngừng cập nhật kiến thức. Công nghệ hôm nay có thể thay đổi vào ngày mai, nhưng tinh thần học hỏi và khả năng thích nghi sẽ luôn là nền tảng quan trọng cho sự phát triển lâu dài.</p>
+          <p class="art-highlight">Đừng chỉ chờ đợi cơ hội trong thời đại AI. Hãy kiên trì học hỏi, thử nghiệm và tự tạo ra cơ hội cho chính mình.</p>
+        </section>
+
+        <section class="art-section art-reveal" id="sec-consequent">
+          <div class="art-section__head">
+            <span class="art-section__num">03</span>
+            <div class="art-section__titles">
+              <span class="art-section__pillar">CONSEQUENT</span>
+              <h2>Hệ quả bạn đã mong đợi</h2>
+            </div>
+          </div>
+
+          <p>Mọi lựa chọn hôm nay đều góp phần định hình kết quả của ngày mai. Khi bạn lựa chọn học hỏi, kiên trì và chủ động thích nghi với AI, những thay đổi tích cực sẽ dần xuất hiện trong cách bạn học tập, làm việc và phát triển bản thân.</p>
+          <p>Bạn có thể hoàn thành công việc hiệu quả hơn, tiếp cận kiến thức nhanh hơn, mở rộng khả năng sáng tạo và tự tin hơn khi đối mặt với những nhiệm vụ mới. Quan trọng hơn, bạn sẽ hình thành tư duy làm việc hiện đại: biết tận dụng công nghệ, biết đánh giá kết quả và biết chịu trách nhiệm với những quyết định của mình.</p>
+          <p>Ngược lại, nếu chỉ phụ thuộc vào AI mà thiếu đi tư duy độc lập, bạn có thể đánh mất khả năng tự giải quyết vấn đề và trở nên bị động trước những thay đổi. Công nghệ không tự động tạo nên thành công; chính cách con người sử dụng công nghệ mới quyết định giá trị mà nó mang lại.</p>
+          <p>Vì vậy, hãy xem AI là một người cộng sự hỗ trợ, không phải người thay thế hoàn toàn khả năng tư duy của bạn. Hãy để công nghệ giúp bạn tiến xa hơn, nhưng đừng quên xây dựng năng lực để tự mình bước tiếp.</p>
+          <p class="art-highlight">Thành quả bạn mong đợi không đến từ những gì AI có thể làm thay bạn, mà đến từ những gì bạn có thể làm tốt hơn nhờ AI.</p>
+          <p>Đối với các thành viên YTC, AI đang mở ra rất nhiều cơ hội để hỗ trợ công việc ở các mảng như Nhân sự, MC, Design, Video, Content và nhiều hoạt động khác. Mỗi thành viên đều có thể chủ động tận dụng những công cụ này để tối ưu quy trình làm việc, nâng cao hiệu suất và hoàn thành các deadline một cách tốt nhất.</p>
+          <div class="art-roles" aria-label="Các mảng công việc tại YTC">
+            <span class="art-roles__label">Ứng dụng tại YTC:</span>
+            <span class="art-chip">Nhân sự</span>
+            <span class="art-chip">MC</span>
+            <span class="art-chip">Design</span>
+            <span class="art-chip">Video</span>
+            <span class="art-chip">Content</span>
+          </div>
+          <p>Tuy nhiên, hãy nhớ rằng AI là công cụ hỗ trợ, không phải người làm thay bạn tất cả mọi thứ. Đừng quá phụ thuộc hay giao phó toàn bộ nhiệm vụ cho AI mà bỏ qua cơ hội rèn luyện, tích lũy kinh nghiệm và phát triển kỹ năng của chính mình. Hãy biết cách kết hợp khả năng cá nhân với sức mạnh công nghệ để tạo ra những sản phẩm thực sự có giá trị.</p>
+          <p>Vì vậy, hãy luôn nắm chắc mục tiêu, trách nhiệm và định hướng phát triển của mình trên từng vai trò khi là một thành viên YTC nhé!</p>
+        </section>
+
+        <blockquote class="art-quote art-reveal">
+          Hãy để AI trở thành công cụ mở rộng năng lực của bạn – không phải lời thay thế cho tư duy, trách nhiệm và sự sáng tạo của chính bạn.
+        </blockquote>
+        </div>
+
+        <!-- CHẾ ĐỘ DỄ HIỂU: Ý CHÍNH & TỪ KHÓA -->
+        <div id="modeEasy" class="art-mode-panel easy-view" hidden>
+          <div class="ez-tldr">
+            <span class="ez-tldr__eyebrow">Nắm nhanh trong 30 giây</span>
+            <p>
+              AI không thay thế tư duy của bạn. Hãy <strong class="hl-cyan">làm chủ công nghệ</strong> thay vì
+              <strong class="hl-gold">phụ thuộc</strong>, kiên trì rèn <strong class="hl-mint">kỹ năng con người</strong> và luôn
+              <strong class="hl-pink">chịu trách nhiệm</strong> với kết quả do chính mình tạo ra.
+            </p>
+            <div class="ez-legend" aria-label="Ý nghĩa màu từ khóa">
+              <span><i style="background:#38bdf8"></i>Tư duy &amp; Làm chủ</span>
+              <span><i style="background:#2dd4bf"></i>Hành động &amp; Kỹ năng</span>
+              <span><i style="background:#fbbf24"></i>Lưu ý cần tránh</span>
+              <span><i style="background:#a78bfa"></i>Kết quả &amp; Giá trị</span>
+              <span><i style="background:#fb7185"></i>Vai trò &amp; Trách nhiệm</span>
+            </div>
+          </div>
+
+          <div class="ez-stats">
+            <div class="ez-stat ez-stat--blue">
+              <strong>Y · T · C</strong>
+              <span>3 trụ cột cốt lõi</span>
+            </div>
+            <div class="ez-stat ez-stat--teal">
+              <strong>06</strong>
+              <span>Kỹ năng AI khó thay thế</span>
+            </div>
+            <div class="ez-stat ez-stat--violet">
+              <strong>05</strong>
+              <span>Mảng YTC ứng dụng ngay</span>
+            </div>
+          </div>
+
+          <!-- 01 YEARN -->
+          <section class="ez-card ez-card--blue" id="easy-yearn" data-section-key="sec-yearn">
+            <div class="ez-card__head">
+              <span class="ez-card__badge">01</span>
+              <div>
+                <span class="ez-card__kicker">YEARN · Khao khát</span>
+                <h2>Những điều bạn cần khao khát</h2>
+              </div>
+            </div>
+
+            <ul class="ez-list">
+              <li>Điều quan trọng không phải biết <span class="kw kw--blue">bao nhiêu công cụ AI</span>, mà là bạn muốn trở thành <span class="kw kw--violet">người như thế nào</span>.</li>
+              <li>Đừng chỉ dùng AI lấy câu trả lời nhanh → hãy học <span class="kw kw--blue">đặt câu hỏi đúng</span>, <span class="kw kw--amber">đánh giá thông tin</span> và tạo <span class="kw kw--violet">giá trị thực tiễn</span>.</li>
+              <li>AI hỗ trợ tốt về kỹ thuật, nhưng <span class="kw kw--rose">sáng tạo, trách nhiệm &amp; quyết định</span> vẫn phải rèn từ chính bạn.</li>
+            </ul>
+
+            <span class="ez-sublabel">AI có thể hỗ trợ bạn</span>
+            <div class="ez-chip-row">
+              <span class="ez-chip ez-chip--blue">Viết nội dung</span>
+              <span class="ez-chip ez-chip--blue">Phân tích dữ liệu</span>
+              <span class="ez-chip ez-chip--blue">Lập trình</span>
+              <span class="ez-chip ez-chip--blue">Giải quyết vấn đề</span>
+            </div>
+
+            <div class="ez-takeaway">
+              <span class="ez-takeaway__tag">Chốt ý</span>
+              <span>Khao khát làm chủ AI — thay vì trở thành người phụ thuộc vào AI.</span>
+            </div>
+          </section>
+
+          <!-- 02 TENACITY -->
+          <section class="ez-card ez-card--teal" id="easy-tenacity" data-section-key="sec-tenacity">
+            <div class="ez-card__head">
+              <span class="ez-card__badge">02</span>
+              <div>
+                <span class="ez-card__kicker">TENACITY · Kiên trì</span>
+                <h2>Cơ hội bạn đang kiên trì</h2>
+              </div>
+            </div>
+
+            <ul class="ez-list">
+              <li>Cơ hội không chỉ là công việc tốt — nó bắt đầu từ <span class="kw kw--teal">thử nghiệm</span>, <span class="kw kw--teal">dự án nhỏ</span>, kiến thức mới và cả <span class="kw kw--amber">thất bại</span>.</li>
+              <li>Lợi thế thật sự = <span class="kw kw--blue">AI</span> + <span class="kw kw--teal">Chuyên môn</span> + <span class="kw kw--violet">Tư duy cá nhân</span>.</li>
+              <li>Người nổi bật nhất không phải biết nhiều công cụ nhất, mà biết <span class="kw kw--teal">chọn đúng công cụ</span> và <span class="kw kw--violet">phối hợp tạo kết quả</span>.</li>
+            </ul>
+
+            <span class="ez-sublabel">6 kỹ năng AI khó thay thế hoàn toàn</span>
+            <div class="ez-chip-row">
+              <span class="ez-chip ez-chip--teal">Tư duy phản biện</span>
+              <span class="ez-chip ez-chip--blue">Giao tiếp</span>
+              <span class="ez-chip ez-chip--violet">Làm việc nhóm</span>
+              <span class="ez-chip ez-chip--teal">Giải quyết vấn đề</span>
+              <span class="ez-chip ez-chip--amber">Thích nghi</span>
+              <span class="ez-chip ez-chip--rose">Thấu hiểu con người</span>
+            </div>
+
+            <div class="ez-compare">
+              <div class="ez-box ez-box--good">
+                <span class="ez-box__title">Nên chủ động thử</span>
+                <ul>
+                  <li>Quản lý công việc &amp; lập kế hoạch</li>
+                  <li>Nghiên cứu tài liệu nhanh hơn</li>
+                  <li>Phát triển dự án cá nhân</li>
+                  <li>Liên tục cập nhật kiến thức mới</li>
+                </ul>
+              </div>
+              <div class="ez-box ez-box--warn">
+                <span class="ez-box__title">Luôn lưu ý kiểm soát</span>
+                <ul>
+                  <li>Đừng mặc định AI luôn chính xác</li>
+                  <li>Kiểm chứng lại nguồn dữ liệu</li>
+                  <li>Bảo vệ thông tin cá nhân &amp; bản quyền</li>
+                  <li>Chịu trách nhiệm sản phẩm cuối cùng</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="ez-takeaway">
+              <span class="ez-takeaway__tag">Chốt ý</span>
+              <span>Đừng chỉ chờ cơ hội — hãy kiên trì học, thử nghiệm và tự tạo cơ hội.</span>
+            </div>
+          </section>
+
+          <!-- 03 CONSEQUENT -->
+          <section class="ez-card ez-card--violet" id="easy-consequent" data-section-key="sec-consequent">
+            <div class="ez-card__head">
+              <span class="ez-card__badge">03</span>
+              <div>
+                <span class="ez-card__kicker">CONSEQUENT · Hệ quả</span>
+                <h2>Hệ quả bạn đã mong đợi</h2>
+              </div>
+            </div>
+
+            <div class="ez-compare">
+              <div class="ez-box ez-box--good">
+                <span class="ez-box__title">Khi chủ động làm chủ AI</span>
+                <ul>
+                  <li>Hoàn thành công việc hiệu quả hơn</li>
+                  <li>Tiếp cận kiến thức nhanh hơn</li>
+                  <li>Mở rộng sáng tạo &amp; tự tin hơn</li>
+                  <li>Hình thành tư duy làm việc hiện đại</li>
+                </ul>
+              </div>
+              <div class="ez-box ez-box--risk">
+                <span class="ez-box__title">Khi phụ thuộc hoàn toàn AI</span>
+                <ul>
+                  <li>Dần mất khả năng tự giải quyết vấn đề</li>
+                  <li>Thiếu đi tư duy độc lập</li>
+                  <li>Trở nên bị động trước thay đổi</li>
+                  <li>Bỏ lỡ cơ hội rèn kỹ năng thật</li>
+                </ul>
+              </div>
+            </div>
+
+            <span class="ez-sublabel">Áp dụng thực tế cho thành viên YTC</span>
+            <div class="ez-chip-row">
+              <span class="ez-chip ez-chip--rose">Nhân sự</span>
+              <span class="ez-chip ez-chip--amber">MC</span>
+              <span class="ez-chip ez-chip--violet">Design</span>
+              <span class="ez-chip ez-chip--teal">Video</span>
+              <span class="ez-chip ez-chip--blue">Content</span>
+            </div>
+
+            <ul class="ez-list">
+              <li>Tận dụng AI để <span class="kw kw--violet">tối ưu quy trình</span>, nâng hiệu suất và hoàn thành <span class="kw kw--blue">deadline</span> tốt nhất.</li>
+              <li>Không giao phó toàn bộ cho AI — hãy nắm chắc <span class="kw kw--rose">mục tiêu, trách nhiệm &amp; định hướng</span> ở từng vai trò tại YTC.</li>
+            </ul>
+
+            <div class="ez-takeaway">
+              <span class="ez-takeaway__tag">Chốt ý</span>
+              <span>Thành quả đến từ thứ bạn làm tốt hơn nhờ AI — không phải thứ AI làm thay bạn.</span>
+            </div>
+          </section>
+
+          <div class="ez-keywords">
+            <h3>5 từ khóa vàng cần nhớ</h3>
+            <p>Chỉ cần nhớ đúng 5 cụm này sau khi đọc xong Tập 01:</p>
+            <div class="ez-chip-row">
+              <span class="ez-chip ez-chip--blue">Chủ động</span>
+              <span class="ez-chip ez-chip--teal">Kiên trì</span>
+              <span class="ez-chip ez-chip--amber">Kiểm chứng</span>
+              <span class="ez-chip ez-chip--rose">Trách nhiệm</span>
+              <span class="ez-chip ez-chip--violet">Giá trị thật</span>
+            </div>
+            <button type="button" class="art-btn art-btn--navy" id="switchToFullBtn">Đọc bản Đầy đủ để cảm nhận trọn vẹn →</button>
+          </div>
+        </div>
+
+        <div class="art-footer-card">
+          <div class="art-author">
+            <a class="art-author__avatar" href="../Member/TranDangBinhMinh_DHTI18A1CL.html" title="Xem trang cá nhân của Trần Đặng Bình Minh">
+              <img src="../Member/Profile/TranDangBinhMinhDHTI18A1CL.jpg" alt="Ảnh đại diện Trần Đặng Bình Minh">
+            </a>
+            <div>
+              <a class="art-author__name" href="../Member/TranDangBinhMinh_DHTI18A1CL.html">
+                Trần Đặng Bình Minh - DHTI18A1CL
+                <span class="art-author__profile-badge">Xem profile ↗</span>
+              </a>
+              <div class="art-author__meta">
+                <span>Chia sẻ bởi thành viên ban Kỹ thuật - Vận hành · YTC</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="art-footer-card__actions">
+            <button type="button" class="art-btn art-btn--outline" id="copyLinkBtnBottom">Chia sẻ bài viết</button>
+            <a class="art-btn art-btn--navy" href="../KienThucYTC.html">← Quay lại Kiến thức YTC</a>
+          </div>
+        </div>
+
+        <div class="art-next">
+          <div>
+            <small>Tiếp theo trong series</small>
+            <strong>Kiến thức YTC · Tập 02</strong>
+            <span>Dự kiến ra mắt vào Thứ Sáu – tuần đầu tiên tháng 02/2027 (05/02/2027)</span>
+          </div>
+          <span class="art-next__pill">Sắp ra mắt</span>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="art-toast" id="artToast" role="status" aria-live="polite"></div>
+  </div>
+  <footer><div id="footer-placeholder"></div></footer>
+  <script src="../Asset/script.js"></script>
+  <script src="../Asset/goatcounter-click-tracking.example.js" defer></script>
+  <script>
+    (function () {
+      const progressBar = document.getElementById('readProgressBar');
+      const articleBody = document.getElementById('articleBody');
+      const readTimeText = document.getElementById('readTimeText');
+      const toast = document.getElementById('artToast');
+
+      // 1. Mode switcher (Đầy đủ / Dễ hiểu) + dynamic reading time
+      const modeButtons = Array.from(document.querySelectorAll('[data-mode-btn]'));
+      const modeFull = document.getElementById('modeFull');
+      const modeEasy = document.getElementById('modeEasy');
+      const modeHeading = document.getElementById('modeHeading');
+      const modeDesc = document.getElementById('modeDesc');
+      const tocLinks = Array.from(document.querySelectorAll('[data-toc-link]'));
+      let currentMode = 'full';
+
+      const estimateWords = (el) => {
+        if (!el) return 0;
+        const clone = el.cloneNode(true);
+        clone.querySelectorAll('script, style').forEach(n => n.remove());
+        return (clone.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+      };
+      const fullMins = Math.max(2, Math.round(estimateWords(modeFull) / 220));
+      const easyMins = Math.max(2, Math.round(estimateWords(modeEasy) / 220));
+
+      const setActiveToc = (key) => {
+        tocLinks.forEach(link => {
+          link.classList.toggle('is-active', link.getAttribute('data-toc-link') === key);
+        });
+      };
+
+      const applyMode = (mode, scrollToArticle = false) => {
+        currentMode = mode === 'easy' ? 'easy' : 'full';
+        const isEasy = currentMode === 'easy';
+        if (articleBody) articleBody.dataset.mode = currentMode;
+        if (modeFull) modeFull.hidden = isEasy;
+        if (modeEasy) modeEasy.hidden = !isEasy;
+
+        modeButtons.forEach(btn => {
+          const active = btn.getAttribute('data-mode-btn') === currentMode;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        if (readTimeText) {
+          readTimeText.textContent = `~${isEasy ? easyMins : fullMins} phút đọc`;
+        }
+        if (modeHeading) {
+          modeHeading.textContent = isEasy ? 'Chế độ đọc: Dễ hiểu' : 'Chế độ đọc: Đầy đủ';
+        }
+        if (modeDesc) {
+          modeDesc.textContent = isEasy
+            ? `Bản tóm tắt trực quan: ý chính & từ khóa tô màu (~${easyMins} phút đọc).`
+            : `Toàn văn bài viết gốc của tác giả (~${fullMins} phút đọc).`;
+        }
+
+        setActiveToc('sec-yearn');
+        updateProgress();
+
+        try {
+          const url = new URL(window.location.href);
+          if (isEasy) url.searchParams.set('mode', 'de-hieu');
+          else url.searchParams.delete('mode');
+          window.history.replaceState({}, '', url);
+        } catch {}
+
+        if (scrollToArticle && articleBody) {
+          const top = articleBody.getBoundingClientRect().top + window.scrollY - 96;
+          window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        }
+      };
+
+      // 2. Reading progress bar
+      const updateProgress = () => {
+        if (!progressBar || !articleBody) return;
+        const rect = articleBody.getBoundingClientRect();
+        const total = Math.max(1, articleBody.offsetHeight - window.innerHeight * 0.65);
+        const passed = Math.min(total, Math.max(0, -rect.top + 120));
+        progressBar.style.width = `${(passed / total) * 100}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+
+      modeButtons.forEach(btn => {
+        btn.addEventListener('click', () => applyMode(btn.getAttribute('data-mode-btn')));
+      });
+      document.getElementById('switchToFullBtn')?.addEventListener('click', () => applyMode('full', true));
+
+      // TOC smooth jump works for both Đầy đủ and Dễ hiểu
+      const easyTargetMap = {
+        'sec-yearn': 'easy-yearn',
+        'sec-tenacity': 'easy-tenacity',
+        'sec-consequent': 'easy-consequent'
+      };
+      tocLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          const key = link.getAttribute('data-toc-link');
+          const targetId = currentMode === 'easy' ? easyTargetMap[key] : key;
+          const target = document.getElementById(targetId);
+          if (target) {
+            e.preventDefault();
+            setActiveToc(key);
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Initialize mode from URL query (?mode=de-hieu)
+      const params = new URLSearchParams(window.location.search);
+      applyMode(params.get('mode') === 'de-hieu' ? 'easy' : 'full');
+
+      // 3. Scroll-spy for TOC (tracks active mode sections)
+      const observedSections = Array.from(document.querySelectorAll('.art-section[id], .ez-card[data-section-key]'));
+      if ('IntersectionObserver' in window && observedSections.length) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const panel = entry.target.closest('.art-mode-panel');
+            if (panel && panel.hidden) return;
+            const key = entry.target.getAttribute('data-section-key') || entry.target.id;
+            setActiveToc(key);
+          });
+        }, { rootMargin: '-22% 0px -62% 0px', threshold: 0 });
+        observedSections.forEach(sec => spy.observe(sec));
+      }
+
+      // 4. Scroll reveal
+      const reveals = document.querySelectorAll('.art-reveal');
+      if ('IntersectionObserver' in window) {
+        const rev = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              rev.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(el => rev.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('is-visible'));
+      }
+
+      // 5. Font size toggle
+      let scale = 1;
+      const applyScale = () => {
+        document.documentElement.style.setProperty('--art-scale', scale.toFixed(2));
+      };
+      document.getElementById('fontDecBtn')?.addEventListener('click', () => {
+        scale = Math.max(0.9, scale - 0.08);
+        applyScale();
+      });
+      document.getElementById('fontIncBtn')?.addEventListener('click', () => {
+        scale = Math.min(1.24, scale + 0.08);
+        applyScale();
+      });
+
+      // 6. Copy link + toast
+      let toastTimer;
+      const showToast = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('is-shown');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 2400);
+      };
+
+      const copyLink = async () => {
+        const url = window.location.href;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url);
+          } else {
+            const tmp = document.createElement('textarea');
+            tmp.value = url;
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            tmp.remove();
+          }
+          showToast('Đã sao chép đường dẫn bài viết!');
+        } catch {
+          showToast('Không thể sao chép tự động, bạn hãy copy trên thanh địa chỉ nhé.');
+        }
+      };
+      document.getElementById('copyLinkBtn')?.addEventListener('click', copyLink);
+      document.getElementById('copyLinkBtnBottom')?.addEventListener('click', copyLink);
+
+      // 7. Back to top
+      document.getElementById('backToTopBtn')?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

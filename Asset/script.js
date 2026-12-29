@@ -81,6 +81,7 @@ const navHTML = `
         <ul class="dropdown">
           <li><a href="${BASE}/wiki.html">Tổng quan về Wiki</a></li>
           <li><a href="${BASE}/wiki-stats.html">Thống kê số liệu Wiki</a></li>
+          <li><a href="${BASE}/KienThucYTC.html">Kiến thức YTC</a></li>
         </ul>
       </li>
       <li class="has-dropdown">

@@ -177,6 +177,19 @@
           </div>
         </div>
 
+        <!-- NGƯỜI CHIA SẺ KIẾN THỨC YTC -->
+        <div class="section-card fade-in">
+          <p class="card-title">Người chia sẻ Kiến thức YTC</p>
+          <div class="knowledge-share">
+            <p class="knowledge-share__episode">Tập 1</p>
+            <p class="knowledge-share__title">Gen Z và Cuộc sống AI trong công việc và học tập</p>
+            <p class="knowledge-share__date">Ngày ra mắt: 01/01/2027</p>
+            <a class="knowledge-share__link" data-episode-lock-link href="../Knowledge/GenZ-AI-CuocSong.html">
+              <span data-episode-lock-text>Đọc tại đây →</span>
+            </a>
+          </div>
+        </div>
+
         <!-- THÀNH TỰU -->
         <div class="section-card fade-in">
           <p class="card-title">Thành tựu</p>
@@ -347,6 +360,34 @@
 </footer>
 
 <script src="../Asset/script.js"></script>
+<script>
+  (function () {
+    var previewMode = false;
+    if (previewMode) return;
+    var unlockDate = "2027-01-01";
+    var vietnamDate = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Ho_Chi_Minh",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(new Date());
+    var isLocked = vietnamDate < unlockDate;
+    var links = document.querySelectorAll("[data-episode-lock-link]");
+    var labels = document.querySelectorAll("[data-episode-lock-text]");
+
+    if (!isLocked) return;
+
+    links.forEach(function (link) {
+      link.setAttribute("aria-disabled", "true");
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+      });
+    });
+    labels.forEach(function (label) {
+      label.textContent = "Khóa đến 01/01/2027";
+    });
+  }());
+</script>
 <script src="script_profile.js"></script>
   <script>window.YTC_PAGE_VIEWS_API_BASE_URL = 'https://young-training-club-wiki-pmuy.onrender.com';</script>
   <script src="../Asset/profile-view-counter.js"></script>
