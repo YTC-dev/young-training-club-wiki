@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Workshop Unlock Potential - CLB Đào tạo Kỹ năng Trẻ</title>
+  <meta name="description" content="Workshop Unlock Potential do CLB Đào tạo Kỹ năng Trẻ tổ chức tại Hội trường HH1.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Young Training Club (YTC)">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Workshop Unlock Potential - CLB Đào tạo Kỹ năng Trẻ">
+  <meta property="og:description" content="Workshop Unlock Potential do CLB Đào tạo Kỹ năng Trẻ tổ chức.">
+  <meta property="og:url" content="https://ytc-dev.github.io/young-training-club-wiki/Workshop/UnlockPotential.html">
+  <meta property="og:image" content="https://ytc-dev.github.io/young-training-club-wiki/Workshop/UnlockPotential.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../Asset/style.css">
+  <link rel="stylesheet" href="../Contest/style_contest.css">
+  <link rel="stylesheet" href="../Contest/style_contest_polish.css">
+  <link rel="icon" type="image/png" href="../Image/YTC-Favicon.png">
+  <style>
+    .unlock-page { max-width: 1180px; margin: 0 auto; padding: 28px 22px 76px; color: #10234b; }
+    .unlock-breadcrumb { margin: 0 0 18px; color: #64748b; font-size: .9rem; }
+    .unlock-breadcrumb a { color: #1769c2; text-decoration: none; }
+    .unlock-breadcrumb a:hover { text-decoration: underline; }
+    .unlock-hero { position: relative; display: grid; grid-template-columns: minmax(260px, .82fr) minmax(0, 1.18fr); gap: clamp(28px, 5vw, 68px); align-items: center; padding: clamp(26px, 5vw, 64px); overflow: hidden; border: 1px solid #c8e1ff; border-radius: 30px; background: radial-gradient(ellipse at 88% 4%, rgba(70,184,255,.3), transparent 34%), linear-gradient(135deg, #f7fbff 0%, #e8f4ff 56%, #d9ecff 100%); box-shadow: 0 24px 70px rgba(11,56,121,.13); }
+    .unlock-hero::after { content: ""; position: absolute; width: 250px; height: 250px; right: -145px; bottom: -150px; border: 1px solid rgba(9,131,254,.2); border-radius: 50%; box-shadow: 0 0 0 28px rgba(9,131,254,.04), 0 0 0 58px rgba(9,131,254,.035); pointer-events: none; }
+    .unlock-hero__poster { position: relative; z-index: 1; max-width: 410px; margin: auto; padding: 10px; border: 1px solid rgba(255,255,255,.85); border-radius: 23px; background: rgba(255,255,255,.56); box-shadow: 0 20px 50px rgba(9,49,115,.2); transform: rotate(-2deg); }
+    .unlock-hero__poster img { display: block; width: 100%; max-height: 600px; object-fit: cover; border-radius: 15px; }
+    .unlock-hero__copy { position: relative; z-index: 1; }
+    .unlock-hero__eyebrow { display: inline-flex; align-items: center; gap: 9px; color: #075da8; font-size: .76rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .unlock-hero__eyebrow::before { content: ""; width: 25px; height: 2px; background: #0a82e8; }
+    .unlock-hero h1 { margin: 12px 0 12px; color: #071c50; font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -.055em; line-height: .98; }
+    .unlock-hero__subtitle { max-width: 38rem; margin: 0; color: #385476; font-size: clamp(1rem, 1.7vw, 1.15rem); line-height: 1.7; }
+    .unlock-status { display: inline-flex; gap: 8px; align-items: center; margin-top: 21px; padding: 8px 12px; border: 1px solid #a9d9c2; border-radius: 999px; background: #e9f8f0; color: #176444; font-size: .82rem; font-weight: 750; }
+    .unlock-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #23986a; box-shadow: 0 0 0 3px rgba(35,152,106,.13); }
+    .unlock-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; }
+    .unlock-meta div { min-width: 0; padding: 15px 16px; border: 1px solid rgba(176,203,233,.8); border-radius: 15px; background: rgba(255,255,255,.7); line-height: 1.55; }
+    .unlock-meta strong { display: block; margin-bottom: 5px; color: #477098; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+    .unlock-meta span { color: #183457; font-size: .92rem; }
+    .unlock-section, .unlock-gallery { margin-top: clamp(52px, 8vw, 92px); }
+    .unlock-section__heading, .unlock-gallery__heading { margin-bottom: 24px; }
+    .unlock-section__kicker { display: block; margin-bottom: 8px; color: #0878d1; font-size: .72rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .unlock-section h2, .unlock-gallery__heading h2 { margin: 0; color: #0b2354; font-size: clamp(1.8rem, 4vw, 2.75rem); letter-spacing: -.035em; line-height: 1.1; }
+    .unlock-section__intro { margin: 10px 0 0; color: #61738d; line-height: 1.65; }
+    .unlock-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .unlock-session { position: relative; padding: clamp(22px, 3vw, 34px); overflow: hidden; border: 1px solid #d8e5f3; border-radius: 22px; background: linear-gradient(155deg, #fff, #f8fbff); box-shadow: 0 14px 40px rgba(17,48,91,.07); }
+    .unlock-session::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #0878d1, #39c6e8); }
+    .unlock-session__number { display: inline-grid; width: 68px; height: 68px; place-items: center; margin-bottom: 18px; border-radius: 12px; background: #e6f3ff; color: #0878d1; font-size: 1.9rem; font-weight: 850; }
+    .unlock-session h3 { margin: 0 0 11px; color: #142d57; font-size: clamp(1.12rem, 2vw, 1.38rem); line-height: 1.45; }
+    .unlock-session__speaker { margin: 0 0 18px; color: #0878d1; font-size: .92rem; font-weight: 700; }
+    .unlock-session ul { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+    .unlock-session li { position: relative; padding-left: 22px; color: #455b78; line-height: 1.6; }
+    .unlock-session li::before { content: ""; position: absolute; top: .65em; left: 1px; width: 7px; height: 7px; border: 2px solid #27a3e8; border-radius: 50%; }
+    .unlock-session li strong { color: #174d85; }
+    .unlock-speakers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .unlock-speaker { margin: 0; overflow: hidden; border: 1px solid #d8e5f3; border-radius: 22px; background: #fff; box-shadow: 0 14px 40px rgba(17,48,91,.07); }
+    .unlock-speaker img { display: block; width: 100%; height: auto; }
+    .unlock-speaker figcaption { padding: 17px 20px 19px; color: #16335a; font-size: 1rem; font-weight: 800; }
+    .unlock-speaker figcaption span { display: block; margin-top: 4px; color: #61738d; font-size: .85rem; font-weight: 500; }
+    .unlock-timeline { position: relative; display: grid; gap: 5px; margin: 0; padding: 18px; overflow: hidden; list-style: none; border: 1px solid #cfe5f7; border-radius: 24px; background: radial-gradient(ellipse at 0% 0%, rgba(86,202,244,.16), transparent 38%), linear-gradient(135deg, #f0fbff, #f8fcff 55%, #eaf6ff); box-shadow: 0 16px 42px rgba(17,75,126,.08); }
+    .unlock-timeline::before { content: ""; position: absolute; top: 44px; bottom: 44px; left: 142px; width: 2px; background: linear-gradient(180deg, #efbf72, #c98136 50%, #efbf72); }
+    .unlock-timeline li { position: relative; display: grid; grid-template-columns: 100px 24px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 68px; }
+    .unlock-timeline__time { justify-self: start; padding: 7px 9px; border: 1px solid #c9e2f6; border-radius: 9px; background: rgba(255,255,255,.78); color: #286391; font-variant-numeric: tabular-nums; font-size: .83rem; font-weight: 750; white-space: nowrap; }
+    .unlock-timeline__marker { position: relative; z-index: 1; justify-self: center; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 3px; background: #d99543; box-shadow: 0 0 0 1px rgba(196,126,49,.3), 0 2px 5px rgba(140,91,34,.2); transform: rotate(45deg); transition: transform .2s ease, background-color .2s ease; }
+    .unlock-timeline__event { padding: 13px 16px; border: 1px solid rgba(193,218,239,.85); border-radius: 13px; background: rgba(255,255,255,.8); color: #15528c; font-size: .91rem; font-weight: 800; line-height: 1.5; letter-spacing: .015em; box-shadow: 0 4px 12px rgba(27,83,128,.035); transition: border-color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+    .unlock-timeline li:hover .unlock-timeline__event { transform: translateX(3px); border-color: #9dc9e9; background: #fff; box-shadow: 0 8px 18px rgba(27,83,128,.08); }
+    .unlock-timeline li:hover .unlock-timeline__marker { background: #e8a94e; transform: rotate(45deg) scale(1.15); }
+    .unlock-gallery__heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .unlock-gallery__heading p { margin: 0; color: #64748b; }
+    .unlock-gallery .gallery-block { margin: 0; padding: 16px; border: 1px solid #dce8f5; border-radius: 24px; background: linear-gradient(145deg, #f6fbff, #fff); box-shadow: 0 14px 40px rgba(17,48,91,.07); }
+    .unlock-gallery .gallery-block-title { color: #10245b; }
+    .unlock-gallery .gallery-nav button { border-radius: 50%; }
+    @media (max-width: 760px) {
+      .unlock-page { padding: 20px 14px 54px; }
+      .unlock-hero { grid-template-columns: 1fr; gap: 26px; padding: 22px; border-radius: 22px; }
+      .unlock-hero__poster { width: min(74%, 330px); }
+      .unlock-hero h1 { font-size: clamp(2.8rem, 14vw, 4.3rem); }
+      .unlock-meta { grid-template-columns: 1fr 1fr; }
+      .unlock-content { grid-template-columns: 1fr; }
+      .unlock-speakers { grid-template-columns: 1fr; }
+      .unlock-timeline::before { left: 104px; }
+      .unlock-timeline li { grid-template-columns: 74px 20px minmax(0, 1fr); gap: 10px; min-height: 76px; }
+      .unlock-timeline { gap: 6px; padding: 12px 10px; border-radius: 18px; }
+      .unlock-timeline::before { top: 34px; bottom: 34px; }
+      .unlock-timeline__time { padding: 6px 5px; font-size: .72rem; }
+      .unlock-timeline__event { padding: 11px 12px; font-size: .82rem; }
+      .unlock-gallery__heading { display: block; }
+      .unlock-gallery__heading p { margin-top: 8px; }
+    }
+    @media (max-width: 440px) { .unlock-meta { grid-template-columns: 1fr; } .unlock-meta div { padding: 13px 14px; } }
+    @media (prefers-reduced-motion: reduce) { .unlock-hero__poster { transform: none; } .unlock-timeline__event, .unlock-timeline__marker { transition: none; } }
+  </style>
+</head>
+<body>
+  <div id="nav-placeholder"></div>
+
+  <main class="unlock-page">
+    <nav class="unlock-breadcrumb" aria-label="Điều hướng">
+      <a href="../HoiThao.html">Quay lại trang Hội thảo</a>
+    </nav>
+
+    <section class="unlock-hero" aria-labelledby="unlockTitle">
+      <div class="unlock-hero__poster">
+        <img src="UnlockPotential.jpg" alt="Poster Workshop Unlock Potential">
+      </div>
+      <div class="unlock-hero__copy">
+        <span class="unlock-hero__eyebrow">Workshop</span>
+        <h1 id="unlockTitle">Unlock Potential</h1>
+        <p class="unlock-hero__subtitle">Một buổi gặp gỡ để hiểu mình rõ hơn, xác định hướng đi và giữ nhịp hành động trên hành trình phát triển bản thân.</p>
+        <span class="unlock-status">Workshop đã diễn ra · 19.12.2026</span>
+        <div class="unlock-meta">
+          <div><strong>Thời gian</strong><span>15H00 · 19/12/2026</span></div>
+          <div><strong>Đăng ký</strong><span>15–18/12/2026</span></div>
+          <div><strong>Địa điểm</strong><span>Hội trường HH1, Trường Đại học Kinh Tế - Kỹ Thuật Công Nghiệp, cơ sở 454 Minh Khai, Hà Nội</span></div>
+          <div><strong>Khách mời</strong><span>ThS. Nguyễn Thanh Nhàn và anh Đỗ Nam Thắng</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="unlock-section" aria-labelledby="timelineTitle">
+      <div class="unlock-section__heading">
+        <span class="unlock-section__kicker">Lịch trình trong ngày</span>
+        <h2 id="timelineTitle">Timeline chương trình</h2>
+        <p class="unlock-section__intro">Các hoạt động chính tại Unlock Potential.</p>
+      </div>
+      <ol class="unlock-timeline">
+        <li><time class="unlock-timeline__time" datetime="14:00">14H00 – 14H30</time><span class="unlock-timeline__marker" aria-hidden="true"></span><span class="unlock-timeline__event">Đón tiếp, check-in, ổn định hội trường</span></li>
+        <li><time class="unlock-timeline__time" datetime="14:30">14H30 – 14H45</time><span class="unlock-timeline__marker" aria-hidden="true"></span><span class="unlock-timeline__event">Khai mạc, giới thiệu, khởi động và kết nối</span></li>
+        <li><time class="unlock-timeline__time" datetime="14:45">14H45 – 16H15</time><span class="unlock-timeline__marker" aria-hidden="true"></span><span class="unlock-timeline__event">Khám phá và thấu hiểu bản thân</span></li>
+        <li><time class="unlock-timeline__time" datetime="16:15">16H15 – 16H20</time><span class="unlock-timeline__marker" aria-hidden="true"></span><span class="unlock-timeline__event">Văn nghệ</span></li>
+        <li><time class="unlock-timeline__time" datetime="16:20">16H20 – 17H00</time><span class="unlock-timeline__marker" aria-hidden="true"></span><span class="unlock-timeline__event">Rào cản và phương pháp khắc phục</span></li>
+        <li><time class="unlock-timeline__time" datetime="17:00">17H00 – 17H30</time><span class="unlock-timeline__marker" aria-hidden="true"></span><span class="unlock-timeline__event">Tổng kết, giao lưu cùng diễn giả</span></li>
+      </ol>
+    </section>
+
+    <section class="unlock-section" aria-labelledby="speakersTitle">
+      <div class="unlock-section__heading">
+        <span class="unlock-section__kicker">Gặp gỡ khách mời</span>
+        <h2 id="speakersTitle">Diễn giả đồng hành</h2>
+        <p class="unlock-section__intro">Hai diễn giả chia sẻ góc nhìn và kinh nghiệm tại Unlock Potential.</p>
+      </div>
+      <div class="unlock-speakers">
+        <figure class="unlock-speaker">
+          <img src="UnlockPotential/CoNguyenThanhNhan.jpg" alt="Poster giới thiệu diễn giả Nguyễn Thanh Nhàn: Thạc sĩ Luật, chuyên gia đào tạo và coaching">
+          <figcaption>ThS. Nguyễn Thanh Nhàn<span>Thạc sĩ Luật · Chuyên gia đào tạo và coaching</span></figcaption>
+        </figure>
+        <figure class="unlock-speaker">
+          <img src="UnlockPotential/AnhDoNamThang.jpg" alt="Poster giới thiệu diễn giả Đỗ Nam Thắng, Giám đốc Kinh doanh Lepoca English chi nhánh Tây Sơn">
+          <figcaption>Anh Đỗ Nam Thắng<span>Giám đốc Kinh doanh Lepoca English · Chi nhánh Tây Sơn</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="unlock-section" aria-labelledby="workshopContentTitle">
+      <div class="unlock-section__heading">
+        <span class="unlock-section__kicker">Hai phiên chia sẻ</span>
+        <h2 id="workshopContentTitle">Nội dung workshop</h2>
+        <p class="unlock-section__intro">Nhìn lại những chủ đề và góc nhìn được chia sẻ tại Unlock Potential.</p>
+      </div>
+      <div class="unlock-content">
+        <article class="unlock-session">
+        <span class="unlock-session__number">01</span>
+        <h3>Thấu hiểu bản thân, phát triển tiềm năng và kỹ năng cần thiết</h3>
+        <p class="unlock-session__speaker">ThS. Nguyễn Thanh Nhàn</p>
+        <ul>
+          <li><strong>Vì sao cần thấu hiểu bản thân?</strong></li>
+          <li>Khám phá bản thân qua “Bánh xe cuộc đời”</li>
+          <li>Các góc nhìn: Tam giác nguồn lực, chỉ số đường đời và chỉ số sứ mệnh</li>
+        </ul>
+        </article>
+        <article class="unlock-session">
+        <span class="unlock-session__number">02</span>
+        <h3>Nâng cao mục tiêu, duy trì hành động và trưởng thành trên mọi hành trình</h3>
+        <p class="unlock-session__speaker">Anh Đỗ Nam Thắng</p>
+        <ul>
+        <li><strong>Thiết lập mục tiêu rõ ràng và phù hợp</strong></li>
+        <li>Duy trì hành động để tiến bộ qua từng chặng đường</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="unlock-gallery" aria-labelledby="galleryTitle">
+      <div class="unlock-gallery__heading">
+        <div><span class="unlock-section__kicker">Khoảnh khắc sự kiện</span><h2 id="galleryTitle">Nhìn lại workshop</h2></div>
+        <p>Unlock Potential · 19.12.2026</p>
+      </div>
+      <div class="gallery-block">
+        <div class="gallery-track-wrapper">
+          <div class="gallery-track">
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0001.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0007.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0024.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0041.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0045.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0058.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0068.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0074.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0079.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0082.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0104.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0107.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0146.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0152.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0172.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_0182.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_2188.JPG" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_2190.JPG" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_2195.JPG" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_2196.JPG" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_2204.JPG" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_2210.JPG" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_2250.JPG" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_9930.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_9976.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_9982.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_9984.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/IMG_9986.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/anh%20Thắng/IMG_0108.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/anh%20Thắng/IMG_0122.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/anh%20Thắng/IMG_0133.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/anh%20Thắng/IMG_2235.JPG" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/anh%20Thắng/IMG_2241.JPG" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/anh%20Thắng/IMG_9990.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/Cô%20Nhàn/IMG_0153.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/Cô%20Nhàn/IMG_0156.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/Cô%20Nhàn/IMG_0183.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/Cô%20Nhàn/IMG_2219.JPG" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+            <div class="gallery-item"><img src="UnlockPotential/Cô%20Nhàn/IMG_9971.jpg" alt="Workshop Unlock Potential"><div class="gallery-caption"></div></div>
+          </div>
+        </div>
+        <div class="gallery-nav">
+          <button class="galPrev" aria-label="Ảnh trước">&#8592;</button>
+          <button class="galNext" aria-label="Ảnh tiếp">&#8594;</button>
+        </div>
+        <div class="gallery-dots"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div id="footer-placeholder"></div></footer>
+  <script src="../Asset/script.js"></script>
+  <script src="../Contest/script_contest.js"></script>
+  <script src="../Asset/goatcounter-click-tracking.example.js" defer></script>
+</body>
+</html>
