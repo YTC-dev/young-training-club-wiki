@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "source": "goatcounter",
-  "updatedAt": "2026-12-29T23:02:11+00:00",
+  "updatedAt": "2026-12-30T03:37:44+00:00",
   "period": {
-    "from": "2026-11-29",
-    "to": "2026-12-29"
+    "from": "2026-11-30",
+    "to": "2026-12-30"
   },
   "yesterday": {
     "date": "2026-12-28",
@@ -12,11 +12,11 @@
     "to": "2026-12-29T17:00:00Z"
   },
   "metrics": {
-    "pageviews": 311,
+    "pageviews": 312,
     "visitors": 10,
     "visitorsYesterday": 10,
-    "visitorsPeriod": 311,
-    "sourceTotal": 311,
+    "visitorsPeriod": 312,
+    "sourceTotal": 312,
     "sourceTotalEvents": 4
   },
   "events": {
@@ -625,7 +625,7 @@
         "meta": "Wiki",
         "url": "KienThucYTC.html",
         "trackUrl": "KienThucYTC.html",
-        "views": 1,
+        "views": 2,
         "visitors": 0
       }
     ],
