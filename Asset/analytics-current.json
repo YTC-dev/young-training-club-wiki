@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "source": "goatcounter",
-  "updatedAt": "2026-12-30T03:37:44+00:00",
+  "updatedAt": "2026-12-31T15:36:11+00:00",
   "period": {
-    "from": "2026-11-30",
-    "to": "2026-12-30"
+    "from": "2026-12-01",
+    "to": "2026-12-31"
   },
   "yesterday": {
-    "date": "2026-12-28",
-    "from": "2026-12-28T17:00:00Z",
-    "to": "2026-12-29T17:00:00Z"
+    "date": "2026-12-29",
+    "from": "2026-12-29T17:00:00Z",
+    "to": "2026-12-30T17:00:00Z"
   },
   "metrics": {
-    "pageviews": 312,
+    "pageviews": 331,
     "visitors": 10,
     "visitorsYesterday": 10,
-    "visitorsPeriod": 312,
-    "sourceTotal": 312,
+    "visitorsPeriod": 331,
+    "sourceTotal": 331,
     "sourceTotalEvents": 4
   },
   "events": {
@@ -497,7 +497,7 @@
         "meta": "Trang chính",
         "url": "index.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/index.html",
-        "views": 37,
+        "views": 40,
         "visitors": 0
       },
       {
@@ -505,7 +505,7 @@
         "meta": "Hệ thống Wiki",
         "url": "wiki-stats.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/wiki-stats.html",
-        "views": 28,
+        "views": 29,
         "visitors": 0
       },
       {
@@ -513,7 +513,7 @@
         "meta": "Wiki",
         "url": "MCLT.html",
         "trackUrl": "MCLT.html",
-        "views": 21,
+        "views": 22,
         "visitors": 0
       },
       {
@@ -521,6 +521,14 @@
         "meta": "Tin tức & Hoạt động",
         "url": "news.html",
         "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/news.html",
+        "views": 18,
+        "visitors": 0
+      },
+      {
+        "name": "Review YTC 2026 - Những khoảnh khắc đáng nhớ",
+        "meta": "Tổng kết năm 2026",
+        "url": "ReviewYTC2026.html",
+        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/ReviewYTC2026.html",
         "views": 18,
         "visitors": 0
       },
@@ -533,11 +541,11 @@
         "visitors": 0
       },
       {
-        "name": "Review YTC 2026 - Những khoảnh khắc đáng nhớ",
-        "meta": "Tổng kết năm 2026",
-        "url": "ReviewYTC2026.html",
-        "trackUrl": "https://ytc-dev.github.io/young-training-club-wiki/ReviewYTC2026.html",
-        "views": 17,
+        "name": "Hội thảo YTC - CLB Đào tạo Kỹ năng Trẻ",
+        "meta": "Wiki",
+        "url": "HoiThao.html",
+        "trackUrl": "HoiThao.html",
+        "views": 16,
         "visitors": 0
       },
       {
@@ -545,14 +553,14 @@
         "meta": "Wiki",
         "url": "NSHC.html",
         "trackUrl": "NSHC.html",
-        "views": 13,
+        "views": 15,
         "visitors": 0
       },
       {
-        "name": "Hội thảo YTC - CLB Đào tạo Kỹ năng Trẻ",
+        "name": "Ban Truyền thông | CLB Đào tạo Kỹ năng Trẻ",
         "meta": "Wiki",
-        "url": "HoiThao.html",
-        "trackUrl": "HoiThao.html",
+        "url": "TT.html",
+        "trackUrl": "TT.html",
         "views": 11,
         "visitors": 0
       },
@@ -561,14 +569,6 @@
         "meta": "Wiki",
         "url": "KTVH.html",
         "trackUrl": "KTVH.html",
-        "views": 10,
-        "visitors": 0
-      },
-      {
-        "name": "Ban Truyền thông | CLB Đào tạo Kỹ năng Trẻ",
-        "meta": "Wiki",
-        "url": "TT.html",
-        "trackUrl": "TT.html",
         "views": 10,
         "visitors": 0
       },
@@ -597,6 +597,14 @@
         "visitors": 0
       },
       {
+        "name": "Kiến thức YTC - CLB Đào tạo Kỹ năng Trẻ",
+        "meta": "Wiki",
+        "url": "KienThucYTC.html",
+        "trackUrl": "KienThucYTC.html",
+        "views": 5,
+        "visitors": 0
+      },
+      {
         "name": "Tuyển thành viên Gen 15.1 - CLB Đào tạo Kỹ năng Trẻ",
         "meta": "Tuyển thành viên",
         "url": "joinus.html",
@@ -621,10 +629,10 @@
         "visitors": 0
       },
       {
-        "name": "Kiến thức YTC - CLB Đào tạo Kỹ năng Trẻ",
+        "name": "Gen Z và Cuộc sống AI trong công việc và học tập - Kiến thức YTC",
         "meta": "Wiki",
-        "url": "KienThucYTC.html",
-        "trackUrl": "KienThucYTC.html",
+        "url": "Knowledge/GenZ-AI-CuocSong.html",
+        "trackUrl": "Knowledge/GenZ-AI-CuocSong.html",
         "views": 2,
         "visitors": 0
       }
