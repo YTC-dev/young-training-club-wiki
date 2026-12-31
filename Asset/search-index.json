@@ -133,6 +133,13 @@
         "type":  "page"
     },
     {
+        "title":  "Workshop Unlock Potential - Khai mở tiềm năng",
+        "url":  "Workshop/UnlockPotential.html",
+        "section":  "Hội thảo",
+        "text":  "Workshop Unlock Potential Khai mở tiềm năng Workshop đã diễn ra ngày 19/12/2026 tại Hội trường HH1, Trường Đại học Kinh tế - Kỹ thuật Công nghiệp, cơ sở 454 Minh Khai, Hà Nội. Diễn giả Nguyễn Thanh Nhàn và Đỗ Nam Thắng. Nội dung: khám phá và thấu hiểu bản thân, Bánh xe cuộc đời, tam giác nguồn lực, chỉ số đường đời, chỉ số sứ mệnh, nâng cao mục tiêu, duy trì hành động và phát triển bản thân. Timeline chương trình: đón tiếp check-in, khai mạc, khám phá bản thân, văn nghệ, phương pháp khắc phục rào cản, tổng kết và giao lưu. Poster diễn giả và hình ảnh workshop.",
+        "type":  "page"
+    },
+    {
         "title":  "Trang chủ - CLB Đào tạo Kỹ năng Trẻ",
         "url":  "index.html",
         "section":  "Trang chính",
@@ -1381,15 +1388,15 @@
     {
         "title":  "🩸RECAP NGÀY HỘI HIẾN MÁU \"GIỌT HỒNG UNETI 2025 LẦN 2\" 🩸",
         "url":  "news.html#global-search-activity-recap-ngay-hoi-hien-mau-giot-hong-uneti-2025-lan-2",
-        "section":  "Hoạt động · 🗓 14/12/2025",
-        "text":  "🩸RECAP NGÀY HỘI HIẾN MÁU \"GIỌT HỒNG UNETI 2025 LẦN 2\" 🩸. 🗓 14/12/2025 🩸RECAP NGÀY HỘI HIẾN MÁU \"GIỌT HỒNG UNETI 2025 LẦN 2\" 🩸 🗓 14/12/2025 🩸RECAP NGÀY HỘI HIẾN MÁU \"GIỌT HỒNG UNETI 2025 LẦN 2\" 🩸 ↗ Xem chi tiết",
+        "section":  "Hoạt động · 14/12/2025",
+        "text":  "🩸RECAP NGÀY HỘI HIẾN MÁU \"GIỌT HỒNG UNETI 2025 LẦN 2\" 🩸. 14/12/2025 🩸RECAP NGÀY HỘI HIẾN MÁU \"GIỌT HỒNG UNETI 2025 LẦN 2\" 🩸 🗓 14/12/2025 🩸RECAP NGÀY HỘI HIẾN MÁU \"GIỌT HỒNG UNETI 2025 LẦN 2\" 🩸 ↗ Xem chi tiết",
         "type":  "detail"
     },
     {
         "title":  "🎉 RECAP YTC HỖ TRỢ ĐẠI HỘI CÔNG ĐOÀN UNETI LẦN XII 🎉",
         "url":  "news.html#global-search-activity-recap-ytc-ho-tro-dai-hoi-cong-doan-uneti-lan-xii-2025",
-        "section":  "Hoạt động · 🗓 09/12/2025",
-        "text":  "🎉 RECAP YTC HỖ TRỢ ĐẠI HỘI CÔNG ĐOÀN UNETI LẦN XII 🎉. 🗓 09/12/2025 🎉 RECAP YTC HỖ TRỢ ĐẠI HỘI CÔNG ĐOÀN UNETI LẦN XII 🎉 🗓 09/12/2025 🎉 RECAP YTC HỖ TRỢ ĐẠI HỘI CÔNG ĐOÀN UNETI LẦN XII 🎉 ↗ Xem chi tiết",
+        "section":  "Hoạt động · 09/12/2025",
+        "text":  "🎉 RECAP YTC HỖ TRỢ ĐẠI HỘI CÔNG ĐOÀN UNETI LẦN XII 🎉. 09/12/2025 🎉 RECAP YTC HỖ TRỢ ĐẠI HỘI CÔNG ĐOÀN UNETI LẦN XII 🎉 🗓 09/12/2025 🎉 RECAP YTC HỖ TRỢ ĐẠI HỘI CÔNG ĐOÀN UNETI LẦN XII 🎉 ↗ Xem chi tiết",
         "type":  "detail"
     },
     {
@@ -1566,6 +1573,22 @@
         "section":  "Thành viên",
         "text":  "Trần Xuân Uyên. Thành viên. Trần Xuân Uyên, thành viên của CLB Đào Tạo Kỹ Năng Trẻ, hoạt động tại Ban MC - Lễ tân. Thành viên. DHDL18A2HN. MC - Lễ tân",
         "description":  "Trần Xuân Uyên, thành viên của CLB Đào Tạo Kỹ Năng Trẻ, hoạt động tại Ban MC - Lễ tân.",
+        "type":  "detail"
+    },
+    {
+        "title":  "Lê Ngọc Nga",
+        "url":  "Member/LeNgocNga_DHDT20A5HN.html",
+        "section":  "Thành viên",
+        "text":  "Lê Ngọc Nga. Thành viên. Lê Ngọc Nga, thành viên của CLB Đào Tạo Kỹ Năng Trẻ, hoạt động tại Ban Nhân sự - Hậu cần. Thành viên. DHDT20A5HN. Nhân sự - Hậu cần",
+        "description":  "Lê Ngọc Nga, thành viên của CLB Đào Tạo Kỹ Năng Trẻ, hoạt động tại Ban Nhân sự - Hậu cần.",
+        "type":  "detail"
+    },
+    {
+        "title":  "Vũ Thị Hồng Gấm",
+        "url":  "Member/VuThiHongGam_DHVD20A2HN.html",
+        "section":  "Thành viên",
+        "text":  "Vũ Thị Hồng Gấm. Thành viên. Vũ Thị Hồng Gấm, thành viên của CLB Đào Tạo Kỹ Năng Trẻ, hoạt động tại Ban Nhân sự - Hậu cần. Thành viên. DHVD20A2HN. Nhân sự - Hậu cần",
+        "description":  "Vũ Thị Hồng Gấm, thành viên của CLB Đào Tạo Kỹ Năng Trẻ, hoạt động tại Ban Nhân sự - Hậu cần.",
         "type":  "detail"
     },
     {

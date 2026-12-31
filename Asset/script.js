@@ -21,6 +21,23 @@ const BASE = window.location.protocol === "file:"
     ? "/young-training-club-wiki"
     : "";
 
+function getVietnamDateKey(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(now);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  return Number(`${values.year}${values.month}${values.day}`);
+}
+
+function getYtcLogoFileName(now = new Date()) {
+  return getVietnamDateKey(now) >= 20270101
+    ? "YTC_Long_Logo_2027.png"
+    : "YTC_Long_Logo.png";
+}
+
 // Central API configuration. Page-specific globals remain supported for
 // deployments that use a different backend without editing this file.
 const API_CONFIG = Object.freeze({
@@ -67,7 +84,7 @@ const navHTML = `
 
     <div class="logo">
       <a href="${BASE}/index.html">
-        <img src="${BASE}/Image/YTC_Long_Logo.png"
+        <img src="${BASE}/Image/${getYtcLogoFileName()}"
              alt="YTC - CLB Đào tạo Kỹ năng trẻ"
              class="responsive-img">
       </a>
