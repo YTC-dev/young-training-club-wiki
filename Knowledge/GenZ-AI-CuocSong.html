@@ -157,6 +157,7 @@
     .art-hero h1,
     .art-main h2,
     .art-main h3,
+    .art-podcast h2,
     .art-rail h3 {
       font-family: var(--art-font);
       background: none;
@@ -169,7 +170,8 @@
     }
 
     .art-main h2::after,
-    .art-hero h2::after {
+    .art-hero h2::after,
+    .art-podcast h2::after {
       display: none;
       content: none;
     }
@@ -708,6 +710,34 @@
       border: 1px solid var(--art-line);
       box-shadow: 0 18px 46px rgba(7, 22, 74, 0.06);
       font-size: calc(1.04rem * var(--art-scale));
+    }
+
+    .art-podcast {
+      margin: 0 0 24px;
+      padding: clamp(20px, 3vw, 28px);
+      border: 1px solid var(--art-line-strong);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #f0f7ff, #e8f5ff);
+      box-shadow: 0 14px 34px rgba(7, 22, 74, 0.06);
+    }
+
+    .art-podcast h2 {
+      margin: 0 0 8px;
+      color: var(--art-navy);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      line-height: 1.25;
+    }
+
+    .art-podcast p {
+      margin: 0 0 16px;
+      color: var(--art-body);
+      line-height: 1.65;
+    }
+
+    .art-podcast audio {
+      display: block;
+      width: 100%;
+      border-radius: 999px;
     }
 
     .art-context {
@@ -1769,6 +1799,15 @@
         <a href="#sec-tenacity" data-toc-link="sec-tenacity">02 · TENACITY</a>
         <a href="#sec-consequent" data-toc-link="sec-consequent">03 · CONSEQUENT</a>
       </nav>
+
+      <section class="art-podcast" aria-labelledby="podcastTitle">
+        <h2 id="podcastTitle">Nghe podcast bài viết</h2>
+        <p>Bản audio của bài viết “Gen Z và cuộc sống AI trong công việc và học tập”.</p>
+        <audio controls preload="metadata" aria-label="Podcast Gen Z và cuộc sống AI trong công việc và học tập">
+          <source src="./GenZ-AI-CuocSong.wav" type="audio/wav">
+          Trình duyệt của bạn không hỗ trợ phát audio.
+        </audio>
+      </section>
 
       <article class="art-main" id="articleBody" data-mode="full">
         <div class="art-mode-bar" role="region" aria-label="Chọn chế độ đọc bài viết">

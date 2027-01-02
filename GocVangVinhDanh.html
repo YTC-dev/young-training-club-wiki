@@ -54,6 +54,98 @@
       color: #7b5a00;
     }
 
+    /* Danh sách Sinh viên 5 tốt khi chưa có ảnh */
+    .five-good-heading h2 {
+      color: #0b4fa3;
+    }
+
+    .five-good-heading .label {
+      background: linear-gradient(135deg, #0878db, #2f9cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .five-good-block {
+      border: 1px solid rgba(9, 131, 254, 0.16);
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f7fbff, #edf7ff);
+      box-shadow: 0 10px 28px rgba(9, 82, 151, 0.08);
+      padding: 20px;
+    }
+
+    .five-good-block .gallery-block-title {
+      border-left: 4px solid #0983fe;
+      color: #075aa8;
+      background: linear-gradient(90deg, rgba(9, 131, 254, 0.1), rgba(9, 131, 254, 0));
+      padding: 10px 14px;
+      border-radius: 6px;
+    }
+
+    .five-good-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 18px;
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+    }
+
+    .five-good-item {
+      position: relative;
+      overflow: hidden;
+      padding: 14px 16px 14px 22px;
+      border: 1px solid rgba(9, 131, 254, 0.42);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2f9cff, #0878db 55%, #075aa8);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(9, 131, 254, 0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .five-good-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.45));
+    }
+
+    .five-good-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 20px rgba(9, 131, 254, 0.14);
+    }
+
+    .five-good-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .five-good-link:hover {
+      color: #dff3ff;
+      text-decoration: underline;
+    }
+
+    .five-good-role {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 640px) {
+      .five-good-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Hero-meta: đổi màu chữ và icon sang vàng */
     .hero-meta-item {
       color: #ffffff;
@@ -276,6 +368,56 @@
       <div class="honor-info-banner">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
         <p>Góc Vàng Vinh Danh lưu giữ những khoảnh khắc xuất sắc của thành viên YTC qua các hoạt động, sự kiện và chương trình nổi bật. Ảnh sẽ được cập nhật thêm sau từng hoạt động.</p>
+      </div>
+
+      <hr class="section-divider">
+
+      <!-- ===================================================
+           SECTION MỚI — Sinh viên 5 tốt
+           =================================================== -->
+      <div class="section-heading five-good-heading" style="margin-top: 36px;">
+        <span class="label">Vinh danh cấp trường</span><br>
+        <h2>SINH VIÊN 5 TỐT</h2>
+        <p>Sinh viên 5 tốt cấp trường UNETI Năm học 2025-2026</p>
+        <p>Những thành viên YTC được Hội sinh viên UNETI vinh danh "SINH VIÊN 5 TỐT" năm học 2025–2026</p>
+      </div>
+
+      <div class="gallery-block five-good-block fade-in">
+        <h3 class="gallery-block-title">Danh sách [Đang cập nhật]</h3>
+        <ul class="five-good-list">
+          <li class="five-good-item">
+            <a class="five-good-link" href="Member/NguyenHongThanh_DHMK18A1HN.html" target="_blank" rel="noopener noreferrer">Nguyễn Hồng Thanh (DHMK18A1HN)</a>
+            <span class="five-good-role">Chủ nhiệm</span>
+          </li>
+          <li class="five-good-item">
+            <a class="five-good-link" href="Member/LeHuyenDoanTrang_DHLQ18A3HN.html" target="_blank" rel="noopener noreferrer">Lê Huyền Đoan Trang (DHLQ18A3HN)</a>
+            <span class="five-good-role">Phó chủ nhiệm</span>
+          </li>
+          <li class="five-good-item">
+            <a class="five-good-link" href="Member/BuiQuangMinh_DHDT19A3HN.html" target="_blank" rel="noopener noreferrer">Bùi Quang Minh (DHDT19A3HN)</a>
+            <span class="five-good-role">Trưởng ban Nhân sự - Hậu cần</span>
+          </li>
+          <li class="five-good-item">
+            <a class="five-good-link" href="Member/ToThuTrang_DHTN19A3HN.html" target="_blank" rel="noopener noreferrer">Tô Thu Trang (DHTN19A3HN)</a>
+            <span class="five-good-role">Trưởng ban MC - Lễ tân</span>
+          </li>
+          <li class="five-good-item">
+            <a class="five-good-link" href="Member/NguyenMinhAnh_DHQT19A1HN.html" target="_blank" rel="noopener noreferrer">Nguyễn Minh Ánh (DHQT19A1HN)</a>
+            <span class="five-good-role">Phó ban MC - Lễ tân</span>
+          </li>
+          <li class="five-good-item">
+            <a class="five-good-link" href="Member/VuXuanNhatMinh_DHMK18A1HN.html" target="_blank" rel="noopener noreferrer">Vũ Xuân Nhật Minh (DHMK18A1HN)</a>
+            <span class="five-good-role">Trưởng ban Truyền thông</span>
+          </li>
+          <li class="five-good-item">
+            <a class="five-good-link" href="Member/TranDangBinhMinh_DHTI18A1CL.html" target="_blank" rel="noopener noreferrer">Trần Đặng Bình Minh (DHTI18A1CL)</a>
+            <span class="five-good-role">Trưởng Admin Wiki / Kỹ thuật - Vận hành</span>
+          </li>
+          <li class="five-good-item">
+            Vũ Thị Thảo (DHLQ18A3HN)
+            <span class="five-good-role">Nhân sự - Hậu cần</span>
+          </li>
+        </ul>
       </div>
 
       <hr class="section-divider">
