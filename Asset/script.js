@@ -624,8 +624,51 @@ if (fadeInEls.length) {
 
 // ----- Auto page-view tracking (non-Member pages) -----
 (() => {
+  const apiBase = getPageViewsApiBaseUrl();
+  const formatCount = value => new Intl.NumberFormat("vi-VN").format(value);
+
+  const renderCounter = (container, value) => {
+    const target = container.querySelector("[data-page-view-count]") || container;
+    const total = Number(value);
+    if (!Number.isFinite(total) || total < 0) {
+      target.textContent = "—";
+      container.classList.add("is-unavailable");
+      return;
+    }
+    target.textContent = formatCount(total);
+    container.classList.remove("is-unavailable");
+  };
+
+  // Read-only counters for external pages (e.g. episode card on KienThucYTC.html)
+  document.querySelectorAll("[data-page-view-readonly]").forEach(container => {
+    const slug = String(container.getAttribute("data-page-view-readonly") || "").trim();
+    if (!slug) return;
+    const target = container.querySelector("[data-page-view-count]") || container;
+    target.textContent = "…";
+    fetch(`${apiBase}/api/page-views?page=${encodeURIComponent(slug)}`, {
+      mode: "cors",
+      cache: "no-store"
+    })
+      .then(response => {
+        if (!response.ok) throw new Error(`Page view API returned ${response.status}`);
+        return response.json();
+      })
+      .then(data => renderCounter(container, data.total_hits))
+      .catch(() => renderCounter(container, NaN));
+  });
+
   // Bỏ qua Member/* vì profile-view-counter.js đã gửi lượt xem riêng.
   if (document.querySelector("[data-profile-view-counter]")) return;
+
+  const selfCounters = Array.from(document.querySelectorAll("[data-page-view-self]"));
+  selfCounters.forEach(container => {
+    const target = container.querySelector("[data-page-view-count]") || container;
+    target.textContent = "…";
+  });
+
+  const explicitSlug = selfCounters
+    .map(el => String(el.getAttribute("data-page-view-self") || "").trim())
+    .find(Boolean);
 
   let relPath = window.location.pathname || "/";
   if (BASE && relPath.startsWith(BASE)) {
@@ -634,12 +677,23 @@ if (fadeInEls.length) {
   relPath = relPath.replace(/^\/+/, "");
   if (!relPath) relPath = "index.html";
 
-  const apiBase = getPageViewsApiBaseUrl();
+  const targetPage = explicitSlug || relPath;
+
   fetch(`${apiBase}/api/page-views`, {
     method: "POST",
     mode: "cors",
     cache: "no-store",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ page: relPath })
-  }).catch(() => {});
+    body: JSON.stringify({ page: targetPage })
+  })
+    .then(response => {
+      if (!response.ok) throw new Error(`Page view API returned ${response.status}`);
+      return response.json();
+    })
+    .then(data => {
+      selfCounters.forEach(container => renderCounter(container, data.total_hits));
+    })
+    .catch(() => {
+      selfCounters.forEach(container => renderCounter(container, NaN));
+    });
 })();
