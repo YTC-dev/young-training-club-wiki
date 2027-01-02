@@ -243,9 +243,11 @@ def build_article_ranking(legacy: dict, hits: list[dict]) -> list[dict]:
             continue
         seen.add(key)
         legacy_item = legacy_by_path.get(key, {})
+        is_knowledge_series = key.startswith("knowledge/") or key == "kienthucytc.html"
+        meta = "Kiến thức YTC" if is_knowledge_series else str(legacy_item.get("meta") or "Wiki")
         output.append({
             "name": str(item.get("title") or legacy_item.get("name") or path),
-            "meta": str(legacy_item.get("meta") or "Wiki"),
+            "meta": meta,
             "url": path,
             "trackUrl": legacy_item.get("trackUrl") or path,
             "views": hit_pageviews(item),

@@ -1471,7 +1471,9 @@
         { name: 'Nhật ký hoạt động YTC 2026', meta: 'Tin tức & Hoạt động', url: 'news.html' },
         { name: 'Cuộc thi & Sự kiện YTC', meta: 'Cuộc thi & Sự kiện', url: 'contest_event.html' },
         { name: 'Thành viên CLB Young Training Club', meta: 'Thành viên', url: 'member.html' },
-        { name: 'Thống kê số liệu Wiki', meta: 'Hệ thống Wiki', url: 'wiki-stats.html' }
+        { name: 'Thống kê số liệu Wiki', meta: 'Hệ thống Wiki', url: 'wiki-stats.html' },
+        { name: 'Kiến thức YTC - CLB Đào tạo Kỹ năng Trẻ', meta: 'Kiến thức YTC', url: 'KienThucYTC.html' },
+        { name: 'Gen Z và Cuộc sống AI trong công việc và học tập - Kiến thức YTC', meta: 'Kiến thức YTC', url: 'Knowledge/GenZ-AI-CuocSong.html' }
       ].map(item => ({ ...item, trackUrl: `${CANONICAL_BASE}/${item.url}` }));
 
       const EVENT_TRACKING_LIST = [
@@ -1638,7 +1640,22 @@
           && path !== 'index.html' && path !== 'wiki-stats.html';
       };
 
-      renderRankingTable('tbody-articles', WIKI_STATS_DATA.rankings.articles.filter(isWikiArticle), { name: 'Bài viết', meta: 'Nhóm nội dung' });
+      const isKnowledgeSeriesPath = value => {
+        const path = normalisePath(value).toLowerCase();
+        return path.startsWith('knowledge/') || path === 'kienthucytc.html';
+      };
+
+      const normalizeArticleItem = item => (
+        isKnowledgeSeriesPath(item?.url || item?.trackUrl)
+          ? { ...item, meta: 'Kiến thức YTC' }
+          : item
+      );
+
+      renderRankingTable(
+        'tbody-articles',
+        WIKI_STATS_DATA.rankings.articles.filter(isWikiArticle).map(normalizeArticleItem),
+        { name: 'Bài viết', meta: 'Nhóm nội dung' }
+      );
 
       function mergeAnalyticsRankings(legacy, current, group) {
         const merged = new Map();
@@ -1696,7 +1713,7 @@
             if (group === 'articles') {
               rankings[group] = rankings[group]
                 .filter(isWikiArticle)
-                .map((item, index) => ({ ...item, rank: index + 1 }));
+                .map((item, index) => normalizeArticleItem({ ...item, rank: index + 1 }));
               window.YTC_ARTICLE_RANKING = rankings[group];
             }
             if (rankings[group].length) {
@@ -1818,10 +1835,32 @@
               }
               continue;
             }
-            const source = Array.isArray(window.YTC_RANKING_SOURCES?.[group])
+            const baseSource = Array.isArray(window.YTC_RANKING_SOURCES?.[group])
               ? window.YTC_RANKING_SOURCES[group]
               : (Array.isArray(WIKI_STATS_DATA.rankings[group]) ? WIKI_STATS_DATA.rankings[group] : []);
-            const ranked = (group === 'articles' ? source.filter(isWikiArticle) : source)
+            let groupItems = baseSource;
+            if (group === 'articles') {
+              const byKey = new Map();
+              const addArticle = item => {
+                const path = normalisePath(item?.url || item?.trackUrl);
+                const key = path.toLowerCase();
+                if (!key || byKey.has(key)) return;
+                byKey.set(key, normalizeArticleItem({ ...item, url: path }));
+              };
+              baseSource.forEach(addArticle);
+              ARTICLE_TRACKING_LIST.forEach(addArticle);
+              (Array.isArray(topPayload.views) ? topPayload.views : []).forEach(entry => {
+                const path = normalisePath(entry?.page);
+                if (!/^knowledge\/.+\.html$/i.test(path)) return;
+                addArticle({
+                  name: path.replace(/^Knowledge\//i, '').replace(/\.html$/i, ''),
+                  meta: 'Kiến thức YTC',
+                  url: path
+                });
+              });
+              groupItems = Array.from(byKey.values()).filter(isWikiArticle);
+            }
+            const ranked = groupItems
               .map(item => ({ ...item, views: viewsByPage.get(normalisePath(item.url)) || 0 }))
               .sort((a, b) => b.views - a.views || String(a.name).localeCompare(String(b.name), 'vi'))
               .map((item, index) => ({ ...item, rank: index + 1 }));
